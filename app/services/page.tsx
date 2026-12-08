@@ -3,7 +3,9 @@ import { PageHeader } from "@/components/PageHeader";
 import { Container } from "@/components/ui/Container";
 import { ServicesGrid } from "@/components/ServicesGrid";
 import { ButtonLink } from "@/components/ui/Button";
+import { Ticker } from "@/components/home/Ticker";
 import { telHref } from "@/components/contact-bits";
+import { services } from "@/data/services";
 import { pageMetadata } from "@/lib/seo";
 
 export const metadata = pageMetadata({
@@ -17,14 +19,25 @@ export default function ServicesPage() {
   return (
     <>
       <PageHeader
+        index="02"
         eyebrow="Services"
         title="Nos services"
         intro="Véhicules d'occasion, pièces détachées et atelier : tout se passe au même endroit, à Saint-Quentin-Fallavier."
-      />
+      >
+        <p className="flex items-baseline gap-3">
+          <span className="font-xwide text-5xl leading-none text-or">{services.length}</span>
+          <span className="label-mono text-white/80">
+            services
+            <br />
+            au même endroit
+          </span>
+        </p>
+      </PageHeader>
+      <Ticker />
       <section aria-label="Liste des services" className="bg-beton py-16 sm:py-24">
         <Container>
           <ServicesGrid />
-          <div className="mt-12 flex justify-center">
+          <div className="mt-14 flex justify-center">
             <ButtonLink href={telHref} size="lg" icon={Phone}>
               Une question ? Appelez-nous
             </ButtonLink>

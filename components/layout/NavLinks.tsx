@@ -12,23 +12,28 @@ export function NavLinks() {
   const pathname = usePathname();
   return (
     <ul className="flex items-center gap-1">
-      {mainNav.map((item) => {
+      {mainNav.map((item, i) => {
         const active = isActive(pathname, item.href);
         return (
           <li key={item.href}>
             <Link
               href={item.href}
               aria-current={active ? "page" : undefined}
-              className={`group relative inline-flex h-11 items-center px-3.5 font-display text-[1.1rem] font-semibold uppercase tracking-[0.05em] transition-colors ${
-                active ? "text-europe" : "text-nuit hover:text-europe"
+              className={`group relative inline-flex h-12 items-center gap-1.5 px-3 font-wide text-[0.82rem] uppercase tracking-[0.03em] transition-colors xl:px-4 ${
+                active ? "text-europe" : "text-encre hover:text-europe"
               }`}
             >
+              <span aria-hidden className={`font-mono text-[0.62rem] font-medium ${active ? "text-europe" : "text-muted"}`}>
+                0{i}
+              </span>
               {item.label}
+              {/* Soulignement en damier qui se déroule au survol */}
               <span
                 aria-hidden
-                className={`absolute inset-x-3.5 bottom-1.5 h-0.5 origin-left rounded-full bg-europe transition-transform duration-300 ease-[var(--ease-soft)] ${
+                className={`checker absolute inset-x-3 bottom-1.5 h-[5px] origin-left transition-transform duration-300 ease-[var(--ease-snap)] xl:inset-x-4 ${
                   active ? "scale-x-100" : "scale-x-0 group-hover:scale-x-100"
                 }`}
+                style={{ ["--ck-size" as string]: "5px" }}
               />
             </Link>
           </li>

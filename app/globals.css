@@ -128,12 +128,15 @@
 /* ==========================================================================
    DAMIER
    ========================================================================== */
+/* Propriétés détaillées (pas de raccourci « background ») pour ne pas écraser
+   la couleur de fond posée par une classe utilitaire (bg-nuit, etc.) */
 .checker {
-  background: repeating-conic-gradient(var(--color-encre) 0 25%, #fff 0 50%) 0 0 / var(--ck-size, 20px)
-    var(--ck-size, 20px);
+  background-image: repeating-conic-gradient(var(--color-encre) 0 25%, #fff 0 50%);
+  background-size: var(--ck-size, 20px) var(--ck-size, 20px);
 }
 .checker-faint {
-  background: repeating-conic-gradient(rgb(255 255 255 / 0.07) 0 25%, transparent 0 50%) 0 0 / 28px 28px;
+  background-image: repeating-conic-gradient(rgb(255 255 255 / 0.07) 0 25%, transparent 0 50%);
+  background-size: 28px 28px;
 }
 
 /* Révélation « drapeau à damier » : les cases noires se remplissent,

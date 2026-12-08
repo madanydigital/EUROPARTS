@@ -270,7 +270,7 @@ export default async function VehiclePage({ params }: Props) {
 
       {/* --- Corps ------------------------------------------------------ */}
       <section aria-label="Fiche du véhicule" className="bg-beton pt-8 pb-20 sm:pt-12">
-        <Container className="grid gap-x-12 gap-y-10 lg:grid-cols-12">
+        <Container className="grid grid-cols-[minmax(0,1fr)] gap-x-12 gap-y-10 lg:grid-cols-12">
           {/* Galerie */}
           <div className="lg:col-span-7">
             <VehicleGallery photos={v.photos} alt={`${name} ${v.version}`} morphName={`vh-${v.id}`} />

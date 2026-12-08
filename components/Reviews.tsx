@@ -1,4 +1,4 @@
-import { ExternalLink, Quote, Star } from "lucide-react";
+import { ExternalLink, Star } from "lucide-react";
 import { Container } from "@/components/ui/Container";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { ButtonLink } from "@/components/ui/Button";
@@ -7,57 +7,52 @@ import { site } from "@/data/site";
 
 function Stars({ rating }: { rating: number }) {
   return (
-    <span className="flex gap-0.5" role="img" aria-label={`${rating} étoiles sur 5`}>
+    <span className="flex gap-1" role="img" aria-label={`${rating} étoiles sur 5`}>
       {Array.from({ length: 5 }, (_, i) => (
-        <Star
-          key={i}
-          aria-hidden
-          className={`size-5 ${i < rating ? "fill-europe text-europe" : "text-ligne"}`}
-          strokeWidth={1.5}
-        />
+        <Star key={i} aria-hidden className={`size-4.5 ${i < rating ? "fill-or text-or" : "text-white/25"}`} strokeWidth={1.5} />
       ))}
     </span>
   );
 }
 
-/** Avis Google réels (data/reviews.ts) + lien vers la fiche Google. */
-export function Reviews() {
+/** Avis Google réels (data/reviews.ts), présentés comme un podium. */
+export function Reviews({ index }: { index?: string }) {
   return (
-    <section aria-labelledby="avis-titre" className="py-20 sm:py-28">
-      <Container>
+    <section aria-labelledby="avis-titre" className="on-dark relative overflow-hidden bg-nuit py-20 text-white sm:py-28">
+      <div aria-hidden className="checker-faint pointer-events-none absolute inset-0 [mask-image:linear-gradient(to_bottom,#000,transparent_55%)]" />
+      <Container className="relative">
         <div className="flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
           <SectionHeading
             id="avis-titre"
+            index={index}
             eyebrow="Avis clients"
             title="Ils nous ont fait confiance"
             description="Extraits d'avis publiés par nos clients sur Google."
+            tone="dark"
           />
-          <ButtonLink href={site.googleReviewsUrl} variant="outline" trailingIcon={ExternalLink} className="self-start md:self-auto">
+          <ButtonLink href={site.googleReviewsUrl} variant="outline-light" trailingIcon={ExternalLink} className="self-start md:self-auto">
             Voir tous les avis sur Google
           </ButtonLink>
         </div>
 
-        <ul className="mt-12 grid gap-5 md:grid-cols-3">
-          {reviews.map((r) => (
-            <li key={r.author} className="reveal">
-              <figure className="group flex h-full flex-col rounded-lg border border-ligne bg-white p-6 transition-[border-color,transform] duration-300 hover:-translate-y-1 hover:border-europe-100 sm:p-7">
-                <div className="flex items-center justify-between">
-                  <Stars rating={r.rating} />
-                  <Quote aria-hidden className="size-8 text-europe-100 transition-colors group-hover:text-europe" />
-                </div>
-                <blockquote className="mt-5 flex-1 text-pretty text-[1.05rem] leading-relaxed text-anthracite">
+        <ul className="mt-14 grid gap-5 md:grid-cols-3">
+          {reviews.map((r, i) => (
+            <li key={r.author} className={`reveal ${i === 1 ? "md:-translate-y-6" : ""}`}>
+              <figure className="group relative flex h-full flex-col rounded-2xl bg-white/[0.06] p-6 ring-1 ring-white/12 backdrop-blur transition-[background-color,box-shadow] duration-300 hover:bg-white/[0.09] hover:ring-or/50 sm:p-8">
+                <span aria-hidden className="absolute -top-5 right-6 font-xwide text-7xl leading-none text-or">
+                  “
+                </span>
+                <Stars rating={r.rating} />
+                <blockquote className="mt-5 flex-1 text-pretty text-[1.05rem] leading-relaxed text-white/90">
                   <p>« {r.text} »</p>
                 </blockquote>
-                <figcaption className="mt-6 flex items-center gap-3 border-t border-ligne pt-5">
-                  <span
-                    aria-hidden
-                    className="flex size-11 items-center justify-center rounded-full bg-nuit font-display text-lg font-bold text-white"
-                  >
+                <figcaption className="mt-7 flex items-center gap-3 border-t border-white/10 pt-5">
+                  <span aria-hidden className="flex size-11 items-center justify-center rounded-full bg-or font-wide text-lg text-encre">
                     {r.author.charAt(0)}
                   </span>
                   <span className="leading-tight">
-                    <span className="block font-semibold text-nuit">{r.author}</span>
-                    <span className="block text-sm text-muted">
+                    <span className="block font-semibold text-white">{r.author}</span>
+                    <span className="label-mono mt-1 block text-[0.62rem] text-white/60">
                       {r.date} · Avis Google
                     </span>
                   </span>

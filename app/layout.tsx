@@ -7,6 +7,7 @@ import { MobileCallBar } from "@/components/layout/MobileCallBar";
 import { TestBanner } from "@/components/layout/TestBanner";
 import { JsonLd } from "@/components/JsonLd";
 import { isLive, siteUrl } from "@/lib/seo";
+import { vehicles } from "@/data/vehicles";
 
 // Archivo variable : l'axe de largeur (wdth) donne à la fois les titres étendus
 // « livrée de course » et les titres étroits, avec une seule police.
@@ -68,7 +69,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           {children}
         </main>
         <Footer />
-        <MobileCallBar />
+        <MobileCallBar vehicles={vehicles.map(({ id, marque, modele, prix }) => ({ id, marque, modele, prix }))} />
         <JsonLd />
       </body>
     </html>

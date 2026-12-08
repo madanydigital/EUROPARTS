@@ -3,7 +3,7 @@ import { Container } from "@/components/ui/Container";
 import { ButtonLink } from "@/components/ui/Button";
 import { telHref } from "@/components/contact-bits";
 
-/** Appel à l'action de fin de page. */
+/** Appel à l'action de fin de page, avec le drapeau d'arrivée en biais. */
 export function CtaFinal({
   title = "Une question sur un véhicule ou une pièce ?",
   text = "Appelez-nous ou envoyez-nous votre demande : nous vous répondons.",
@@ -13,24 +13,26 @@ export function CtaFinal({
 }) {
   return (
     <section aria-labelledby="cta-titre" className="on-dark relative overflow-hidden bg-europe text-white">
+      {/* Drapeau à damier incliné, à droite */}
       <div
         aria-hidden
-        className="pointer-events-none absolute -right-24 -bottom-24 size-[28rem] rounded-full border-[56px] border-white/[0.06]"
+        className="checker pointer-events-none absolute top-1/2 -right-40 hidden h-[140%] w-[30rem] -translate-y-1/2 rotate-[14deg] opacity-90 lg:block [mask-image:linear-gradient(to_right,transparent,#000_45%)]"
+        style={{ ["--ck-size" as string]: "56px" }}
       />
-      <Container className="relative flex flex-col gap-8 py-16 sm:py-20 lg:flex-row lg:items-center lg:justify-between">
+      <Container className="relative py-16 sm:py-24">
         <div className="reveal max-w-2xl">
-          <h2 id="cta-titre" className="text-balance font-display text-4xl font-bold uppercase leading-[0.95] sm:text-5xl">
+          <h2 id="cta-titre" className="text-balance font-wide text-[2.2rem] uppercase leading-[0.95] sm:text-6xl">
             {title}
           </h2>
-          <p className="mt-4 text-lg text-white/90">{text}</p>
-        </div>
-        <div className="reveal flex flex-col gap-3 sm:flex-row">
-          <ButtonLink href={telHref} size="lg" icon={Phone}>
-            Appeler
-          </ButtonLink>
-          <ButtonLink href="/contact#formulaire" size="lg" variant="outline-light" trailingIcon={ArrowRight}>
-            Écrire
-          </ButtonLink>
+          <p className="mt-5 text-lg text-white/90">{text}</p>
+          <div className="mt-9 flex flex-col gap-3 sm:flex-row">
+            <ButtonLink href={telHref} size="lg" icon={Phone}>
+              Appeler
+            </ButtonLink>
+            <ButtonLink href="/contact#formulaire" size="lg" variant="outline-light" trailingIcon={ArrowRight}>
+              Écrire
+            </ButtonLink>
+          </div>
         </div>
       </Container>
     </section>

@@ -28,7 +28,7 @@ export function SocialLinks({ variant = "icons", tone = "light" }: { variant?: "
                   <Icon className="size-6" />
                 </span>
                 <span>
-                  <span className="block font-display text-xl font-bold uppercase text-nuit">{label}</span>
+                  <span className="block font-wide text-base uppercase text-encre">{label}</span>
                   <span className="block text-sm text-muted">{new URL(href).hostname.replace("www.", "")}</span>
                 </span>
                 <span className="sr-only"> (s&apos;ouvre dans un nouvel onglet)</span>
@@ -39,7 +39,7 @@ export function SocialLinks({ variant = "icons", tone = "light" }: { variant?: "
                   <Icon className="size-6" />
                 </span>
                 <span>
-                  <span className="block font-display text-xl font-bold uppercase text-nuit">{label}</span>
+                  <span className="block font-wide text-base uppercase text-encre">{label}</span>
                   <Missing>lien de la page {label}</Missing>
                 </span>
               </div>

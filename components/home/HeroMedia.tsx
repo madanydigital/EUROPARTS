@@ -5,7 +5,7 @@ import { site } from "@/data/site";
 
 /**
  * Fond du hero : vidéo muette en boucle (data/site.ts > media.heroVideo).
- * Si l'utilisateur préfère réduire les animations, la vidéo reste sur l'image de repli.
+ * Si l'utilisateur préfère réduire les animations, la vidéo reste à l'arrêt.
  */
 export function HeroMedia() {
   const ref = useRef<HTMLVideoElement>(null);
@@ -25,11 +25,11 @@ export function HeroMedia() {
   }, []);
 
   if (!heroVideo) {
-    // Emplacement provisoire : trame discrète en attendant la vidéo
+    // Emplacement provisoire : lignes de vitesse discrètes en attendant la vidéo
     return (
       <div
         aria-hidden
-        className="absolute inset-0 bg-nuit-950 [background-image:repeating-linear-gradient(115deg,rgb(255_255_255/0.035)_0_2px,transparent_2px_26px)]"
+        className="absolute inset-0 [background-image:repeating-linear-gradient(112deg,rgb(255_255_255/0.028)_0_1px,transparent_1px_34px)]"
       />
     );
   }

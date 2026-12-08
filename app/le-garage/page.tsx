@@ -25,15 +25,16 @@ const pillars = [
   { icon: Wrench, title: "Atelier", text: "Mécanique, carrosserie et pneus." },
 ];
 
-// Disposition de la galerie : une grande photo, puis quatre plus petites.
+// Galerie : une grande photo, puis quatre plus petites.
 const tile = ["sm:col-span-2 sm:row-span-2", "", "", "", ""];
 
 export default function GaragePage() {
   return (
     <>
       <PageHeader
+        index="03"
         eyebrow="Le garage"
-        title="Une entreprise indépendante, depuis 2004"
+        title="Indépendant depuis 2004"
         intro={`Europarts France accueille ses clients à ${site.city}, en Isère.`}
       />
 
@@ -41,32 +42,31 @@ export default function GaragePage() {
         <Container className="grid gap-12 lg:grid-cols-12 lg:gap-16">
           <div className="lg:col-span-7">
             <SectionHeading id="qui-titre" eyebrow="Qui sommes-nous" title="Une équipe à l'écoute" />
-            <div className="reveal mt-6 space-y-4 text-lg text-pretty">
+            <div className="reveal mt-7 space-y-4 text-lg text-pretty">
               <p>
-                Créée en {site.foundingYear}, Europarts France est une entreprise automobile indépendante installée à{" "}
-                {site.city}.
+                Créée en {site.foundingYear}, Europarts France est une entreprise automobile indépendante installée à {site.city}.
               </p>
               <p>
-                Notre équipe vous accompagne avant et après l&apos;achat : choix du véhicule, reprise, démarches carte grise,
-                puis entretien à l&apos;atelier.
+                Notre équipe vous accompagne avant et après l&apos;achat : choix du véhicule, reprise, démarches carte grise, puis
+                entretien à l&apos;atelier.
               </p>
             </div>
           </div>
 
-          <dl className="reveal grid grid-cols-2 gap-px self-start overflow-hidden rounded-xl border border-ligne bg-ligne lg:col-span-5">
-            <div className="bg-white p-6">
-              <dt className="text-sm font-semibold uppercase tracking-[0.14em] text-muted">Création</dt>
-              <dd className="mt-1 font-display text-5xl font-bold text-europe">{site.foundingYear}</dd>
+          {/* Fiche d'identité, façon plaque de châssis */}
+          <dl className="reveal on-dark relative grid grid-cols-2 gap-px self-start overflow-hidden rounded-2xl bg-white/10 text-white lg:col-span-5">
+            <div aria-hidden className="checker absolute inset-x-0 top-0 h-2.5" style={{ ["--ck-size" as string]: "10px" }} />
+            <div className="bg-nuit-950 p-6 pt-8">
+              <dt className="label-mono text-white/60">Création</dt>
+              <dd className="mt-2 font-xwide text-5xl leading-none text-or">{site.foundingYear}</dd>
             </div>
-            <div className="bg-white p-6">
-              <dt className="text-sm font-semibold uppercase tracking-[0.14em] text-muted">Statut</dt>
-              <dd className="mt-1 font-display text-3xl font-bold uppercase leading-tight text-nuit">Indépendant</dd>
+            <div className="bg-nuit-950 p-6 pt-8">
+              <dt className="label-mono text-white/60">Statut</dt>
+              <dd className="mt-2 font-wide text-lg uppercase leading-tight break-words sm:text-xl">Indépendant</dd>
             </div>
-            <div className="col-span-2 bg-white p-6">
-              <dt className="text-sm font-semibold uppercase tracking-[0.14em] text-muted">Implantation</dt>
-              <dd className="mt-1 font-display text-3xl font-bold uppercase leading-tight text-nuit">
-                {site.city} (38)
-              </dd>
+            <div className="col-span-2 bg-nuit-950 p-6">
+              <dt className="label-mono text-white/60">Implantation</dt>
+              <dd className="mt-2 font-wide text-2xl uppercase leading-tight">{site.city} (38)</dd>
             </div>
           </dl>
         </Container>
@@ -75,17 +75,23 @@ export default function GaragePage() {
       <section aria-labelledby="metiers-titre" className="bg-beton py-16 sm:py-24">
         <Container>
           <SectionHeading id="metiers-titre" eyebrow="Nos métiers" title="Trois activités, un seul interlocuteur" />
-          <ul className="mt-12 grid gap-5 md:grid-cols-3">
-            {pillars.map(({ icon: Icon, title, text }) => (
-              <li key={title} className="reveal rounded-lg border border-ligne bg-white p-7">
-                <span className="flex size-14 items-center justify-center rounded-md bg-europe-50 text-europe">
-                  <Icon aria-hidden className="size-7" strokeWidth={1.75} />
+          <ol className="mt-12 grid gap-5 md:grid-cols-3">
+            {pillars.map(({ icon: Icon, title, text }, i) => (
+              <li key={title} className="reveal group relative overflow-hidden rounded-2xl bg-white p-7 ring-1 ring-ligne sm:p-8">
+                <span
+                  aria-hidden
+                  className="pointer-events-none absolute -top-6 -right-2 font-xwide text-[8rem] leading-none text-transparent transition-colors duration-500 [-webkit-text-stroke:1.5px_var(--color-ligne)] group-hover:[-webkit-text-stroke-color:var(--color-europe-100)]"
+                >
+                  {i + 1}
                 </span>
-                <h3 className="mt-6 font-display text-2xl font-bold uppercase text-nuit">{title}</h3>
-                <p className="mt-2 text-muted">{text}</p>
+                <span className="relative flex size-14 items-center justify-center rounded-lg bg-encre text-white transition-colors duration-300 group-hover:bg-europe">
+                  <Icon aria-hidden className="size-7" strokeWidth={1.6} />
+                </span>
+                <h3 className="relative mt-7 font-wide text-xl uppercase text-encre">{title}</h3>
+                <p className="relative mt-2 text-muted">{text}</p>
               </li>
             ))}
-          </ul>
+          </ol>
         </Container>
       </section>
 
@@ -99,21 +105,29 @@ export default function GaragePage() {
               </p>
             )}
           </div>
-          <ul className="mt-10 grid auto-rows-[180px] grid-cols-1 gap-3 sm:auto-rows-[200px] sm:grid-cols-4 lg:auto-rows-[220px]">
+          <ul className="mt-10 grid auto-rows-[200px] grid-cols-1 gap-3 sm:auto-rows-[210px] sm:grid-cols-4 lg:auto-rows-[240px]">
             {site.media.garagePhotos.map((photo, i) => (
-              <li key={photo.alt} className={`reveal relative overflow-hidden rounded-lg ${tile[i] ?? ""}`}>
+              <li key={photo.alt} className={`reveal relative overflow-hidden rounded-2xl ${tile[i] ?? ""}`}>
                 {photo.src ? (
                   <Image
                     src={photo.src}
                     alt={photo.alt}
                     fill
                     sizes={i === 0 ? "(min-width: 640px) 50vw, 100vw" : "(min-width: 640px) 25vw, 100vw"}
-                    className="object-cover transition-transform duration-700 hover:scale-[1.03]"
+                    className="reveal-ck object-cover transition-transform duration-700 hover:scale-[1.03]"
                   />
                 ) : (
-                  <div className="flex size-full flex-col items-center justify-center gap-3 border border-dashed border-ligne bg-beton p-4 text-center">
-                    <Camera aria-hidden className="size-9 text-muted/60" strokeWidth={1.25} />
-                    <span className="text-sm font-medium text-muted">{photo.alt}</span>
+                  // Emplacement stylisé : cadre de visée sur fond nuit, en attendant la photo
+                  <div className="on-dark checker-faint relative flex size-full flex-col items-center justify-center gap-3 bg-nuit p-5 text-center text-white">
+                    <span aria-hidden className="absolute top-4 left-4 size-6 border-t-2 border-l-2 border-or" />
+                    <span aria-hidden className="absolute top-4 right-4 size-6 border-t-2 border-r-2 border-or" />
+                    <span aria-hidden className="absolute bottom-4 left-4 size-6 border-b-2 border-l-2 border-or" />
+                    <span aria-hidden className="absolute right-4 bottom-4 size-6 border-r-2 border-b-2 border-or" />
+                    <span aria-hidden className="label-mono absolute top-5 left-1/2 -translate-x-1/2 text-[0.6rem] text-white/50">
+                      Photo {String(i + 1).padStart(2, "0")} / 05
+                    </span>
+                    <Camera aria-hidden className="size-9 text-white/60" strokeWidth={1.25} />
+                    <span className="font-wide text-sm uppercase">{photo.alt}</span>
                     <Missing>photo</Missing>
                   </div>
                 )}

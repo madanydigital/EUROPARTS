@@ -1,61 +1,137 @@
-import { ArrowRight, Phone } from "lucide-react";
+import Image from "next/image";
+import Link from "next/link";
+import { ArrowRight, ArrowUpRight, Phone } from "lucide-react";
 import { Container } from "@/components/ui/Container";
 import { ButtonLink } from "@/components/ui/Button";
 import { Missing } from "@/components/ui/Marker";
 import { HeroMedia } from "@/components/home/HeroMedia";
+import { OpenStatus } from "@/components/layout/OpenStatus";
 import { telHref } from "@/components/contact-bits";
 import { site } from "@/data/site";
+import { vehicles } from "@/data/vehicles";
+import { formatKm, formatPrice } from "@/lib/format";
 
 const d = (ms: number) => ({ ["--delay" as string]: `${ms}ms` });
+
+/** Les véhicules du moment, placés en quinconce comme sur une grille de départ. */
+function StartingGrid() {
+  const grid = vehicles.filter((v) => v.disponible).slice(0, 3);
+  if (grid.length === 0) return null;
+  return (
+    <div className="hero-in" style={d(380)}>
+      <p className="label-mono flex items-center gap-3 text-white/70">
+        <span className="text-or">Grille de départ</span>
+        <span aria-hidden className="h-px w-8 bg-white/30" />
+        Au parc en ce moment
+      </p>
+      <ul className="no-scrollbar -mx-4 mt-4 flex snap-x snap-mandatory gap-3 overflow-x-auto px-4 pb-2 lg:mx-0 lg:block lg:space-y-3 lg:overflow-visible lg:px-0">
+        {grid.map((v, i) => (
+          <li key={v.id} className={`w-[78%] shrink-0 snap-start sm:w-[46%] lg:w-auto ${i % 2 === 1 ? "lg:ml-14" : ""}`}>
+            <Link
+              href={`/vehicules/${v.id}`}
+              className="group flex items-stretch gap-4 rounded-xl bg-white/[0.06] p-2.5 ring-1 ring-white/10 backdrop-blur transition-[background-color,transform,box-shadow] duration-300 hover:-translate-y-0.5 hover:bg-white/[0.1] hover:ring-or/70 lg:hover:translate-x-1.5 lg:hover:translate-y-0"
+            >
+              <span className="relative aspect-[4/3] w-28 shrink-0 overflow-hidden rounded-lg bg-nuit sm:w-32">
+                {v.photos[0] && (
+                  <Image
+                    src={v.photos[0]}
+                    alt=""
+                    fill
+                    sizes="128px"
+                    className="object-cover transition-transform duration-700 group-hover:scale-110"
+                  />
+                )}
+                <span className="absolute top-1.5 left-1.5 rounded-[3px] bg-or px-1.5 py-0.5 font-mono text-[0.65rem] font-semibold text-encre">
+                  P{i + 1}
+                </span>
+              </span>
+              <span className="flex min-w-0 flex-1 flex-col justify-center py-1 pr-1">
+                <span className="label-mono truncate text-[0.62rem] text-white/60">
+                  {v.marque} · {v.annee}
+                </span>
+                <span className="mt-1 truncate font-wide text-lg uppercase leading-none text-white">{v.modele}</span>
+                <span className="mt-2 flex flex-wrap items-baseline gap-x-3 gap-y-0.5">
+                  <span className="font-wide text-base tabular-nums text-or">{formatPrice(v.prix)}</span>
+                  <span className="font-mono text-xs text-white/70">{formatKm(v.kilometrage)}</span>
+                </span>
+              </span>
+              <ArrowUpRight aria-hidden className="mt-1 hidden size-5 shrink-0 text-white/40 transition-[color,transform] group-hover:rotate-45 group-hover:text-or sm:block" />
+            </Link>
+          </li>
+        ))}
+      </ul>
+    </div>
+  );
+}
 
 export function Hero() {
   return (
     <>
-      <section aria-labelledby="hero-titre" className="on-dark relative isolate overflow-hidden bg-nuit text-white">
+      <section aria-labelledby="hero-titre" className="on-dark relative isolate overflow-hidden bg-nuit-950 text-white">
         <HeroMedia />
-        {/* Voile bleu nuit pour garantir la lisibilité du texte sur la vidéo */}
-        <div aria-hidden className="absolute inset-0 bg-nuit/70" />
+        {site.media.heroVideo && <div aria-hidden className="absolute inset-0 bg-nuit-950/75" />}
+        <div aria-hidden className="checker-faint pointer-events-none absolute inset-y-0 right-0 w-3/4 [mask-image:linear-gradient(to_left,#000,transparent)]" />
 
-        <Container className="relative flex min-h-[calc(100svh-8.5rem)] flex-col justify-end py-14 sm:min-h-[640px] sm:py-20 lg:min-h-[720px] lg:py-24">
+        <Container className="relative grid grid-cols-[minmax(0,1fr)] gap-12 pt-10 pb-14 sm:pt-14 lg:grid-cols-12 lg:items-end lg:gap-10 lg:pt-20 lg:pb-20">
           {!site.media.heroVideo && (
-            <div className="absolute top-6 right-4 left-4 sm:left-auto sm:right-6 lg:right-8">
+            <div className="lg:absolute lg:top-6 lg:right-8">
               <Missing>vidéo d&apos;ambiance du garage</Missing>
             </div>
           )}
 
-          <p
-            className="hero-in inline-flex items-center gap-3 text-sm font-semibold uppercase tracking-[0.22em] text-white/85"
-            style={d(0)}
-          >
-            <span aria-hidden className="h-0.5 w-8 rounded-full bg-white/70" />
-            Depuis {site.foundingYear} · {site.city}
-          </p>
+          <div className="lg:col-span-7">
+            <div className="hero-in flex flex-wrap items-center gap-x-5 gap-y-3" style={d(0)}>
+              <p className="label-mono flex items-center gap-3 text-white/80">
+                <span className="text-or">Depuis {site.foundingYear}</span>
+                <span aria-hidden className="h-px w-6 bg-white/40" />
+                {site.city}
+              </p>
+              <OpenStatus tone="dark" />
+            </div>
 
-          <h1
-            id="hero-titre"
-            className="hero-in mt-5 max-w-5xl text-balance font-display text-[2.6rem] font-bold uppercase leading-[0.92] tracking-[-0.01em] sm:text-6xl lg:text-[5.5rem]"
-            style={d(90)}
-          >
-            Véhicules d&apos;occasion garantis et pièces auto à Saint-Quentin-Fallavier
-          </h1>
+            <h1
+              id="hero-titre"
+              className="mt-6 font-narrow text-[2.9rem] uppercase leading-[0.9] sm:text-7xl lg:text-[4.3rem] xl:text-[4.9rem]"
+            >
+              <span className="line-mask">
+                <span className="line-in" style={d(80)}>
+                  Véhicules d&apos;occasion <span className="text-or">garantis</span>
+                </span>
+              </span>
+              <span className="line-mask">
+                <span className="line-in" style={d(170)}>
+                  et pièces auto
+                </span>
+              </span>
+              <span className="line-mask">
+                <span className="line-in text-white/90" style={d(260)}>
+                  à Saint-Quentin-Fallavier
+                </span>
+              </span>
+            </h1>
 
-          <p className="hero-in mt-6 max-w-xl text-pretty text-lg text-white/90 sm:text-xl" style={d(180)}>
-            Particuliers et professionnels, toutes marques, depuis {site.foundingYear}.
-          </p>
+            <p className="hero-in mt-7 max-w-xl text-pretty text-lg text-white/80 sm:text-xl" style={d(320)}>
+              Particuliers et professionnels, toutes marques, depuis {site.foundingYear}.
+            </p>
 
-          <div className="hero-in mt-9 flex flex-col gap-3 sm:flex-row" style={d(270)}>
-            <ButtonLink href="/vehicules" size="lg" trailingIcon={ArrowRight}>
-              Voir nos véhicules
-            </ButtonLink>
-            <ButtonLink href={telHref} size="lg" variant="outline-light" icon={Phone}>
-              Nous appeler
-            </ButtonLink>
+            <div className="hero-in mt-9 flex flex-col gap-3 sm:flex-row" style={d(400)}>
+              <ButtonLink href="/vehicules" size="lg" trailingIcon={ArrowRight}>
+                Voir nos véhicules
+              </ButtonLink>
+              <ButtonLink href={telHref} size="lg" variant="outline-light" icon={Phone}>
+                Nous appeler
+              </ButtonLink>
+            </div>
+          </div>
+
+          <div className="lg:col-span-5">
+            <StartingGrid />
           </div>
         </Container>
       </section>
 
-      {/* Damier des drapeaux du logo : l'unique utilisation forte du motif */}
-      <div aria-hidden className="checker checker-animated h-5" />
+      {/* Drapeau à damier en défilement : la signature du site */}
+      <div aria-hidden className="checker flag-run h-5" />
     </>
   );
 }

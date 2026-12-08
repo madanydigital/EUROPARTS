@@ -25,7 +25,7 @@ export function CarteGriseDocs() {
                     {doc.reference}
                   </span>
                 )}
-                <span className="mt-0.5 block font-display text-xl font-bold leading-tight text-nuit">{doc.title}</span>
+                <span className="mt-0.5 block font-wide text-[1.05rem] leading-tight text-encre">{doc.title}</span>
                 <span className="mt-2 flex items-center gap-1.5 text-sm text-muted">
                   {doc.source}
                   <ExternalLink aria-hidden className="size-3.5 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />

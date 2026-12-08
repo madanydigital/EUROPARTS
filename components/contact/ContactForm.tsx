@@ -167,7 +167,7 @@ export function ContactForm({
         <h3
           ref={successRef}
           tabIndex={-1}
-          className="mt-6 font-display text-3xl font-bold uppercase leading-tight text-nuit focus:outline-none"
+          className="mt-6 font-wide text-2xl uppercase leading-tight text-encre focus:outline-none"
         >
           Merci, votre demande est bien envoyée
         </h3>
@@ -323,7 +323,7 @@ export function ContactForm({
       <div className="collapse-grid" data-open={showReprise}>
         <div inert={!showReprise}>
           <div className="grid gap-5 rounded-lg border border-europe-100 bg-europe-50/60 p-4 sm:grid-cols-2 sm:p-5">
-            <p className="font-display text-lg font-bold uppercase text-nuit sm:col-span-2">Votre véhicule à reprendre</p>
+            <p className="font-wide text-base uppercase text-encre sm:col-span-2">Votre véhicule à reprendre</p>
             <Field id={fid("immatriculation", "reprise")} label="Immatriculation" required error={showReprise ? errors.immatriculation : undefined}>
               <input
                 id={fid("immatriculation", "reprise")}
@@ -359,7 +359,7 @@ export function ContactForm({
       <div className="collapse-grid" data-open={showPiece}>
         <div inert={!showPiece}>
           <div className="grid gap-5 rounded-lg border border-europe-100 bg-europe-50/60 p-4 sm:grid-cols-2 sm:p-5">
-            <p className="font-display text-lg font-bold uppercase text-nuit sm:col-span-2">La pièce recherchée</p>
+            <p className="font-wide text-base uppercase text-encre sm:col-span-2">La pièce recherchée</p>
             <Field
               id={fid("immatriculation", "piece")}
               label="Immatriculation"

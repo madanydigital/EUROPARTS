@@ -31,7 +31,7 @@ function InfoCard({ icon: Icon, title, children }: { icon: typeof MapPin; title:
         <Icon aria-hidden className="size-5" />
       </span>
       <div className="min-w-0 flex-1">
-        <h3 className="font-display text-xl font-bold uppercase text-nuit">{title}</h3>
+        <h3 className="font-wide text-base uppercase text-encre">{title}</h3>
         <div className="mt-1.5">{children}</div>
       </div>
     </div>
@@ -66,6 +66,7 @@ export default function ContactPage() {
   return (
     <>
       <PageHeader
+        index="04"
         eyebrow="Contact"
         title="Contact et accès"
         intro="Une question sur un véhicule, une pièce ou l'atelier ? Appelez-nous ou envoyez votre demande, nous vous répondons."
@@ -84,7 +85,7 @@ export default function ContactPage() {
       <section aria-labelledby="coordonnees-titre" className="bg-beton py-16 sm:py-24">
         <Container className="grid gap-12 lg:grid-cols-12 lg:gap-14">
           <div className="lg:col-span-5">
-            <h2 id="coordonnees-titre" className="font-display text-4xl font-bold uppercase leading-none text-nuit">
+            <h2 id="coordonnees-titre" className="font-wide text-3xl uppercase leading-none text-encre sm:text-4xl">
               Coordonnées
             </h2>
             <div className="mt-6 space-y-3">
@@ -117,7 +118,7 @@ export default function ContactPage() {
 
           <div id="formulaire" className="lg:col-span-7">
             <div className="rounded-xl border border-ligne bg-white p-5 shadow-[0_30px_60px_-45px_rgb(15_47_95/0.5)] sm:p-8 lg:p-10">
-              <h2 className="font-display text-4xl font-bold uppercase leading-none text-nuit">Votre demande</h2>
+              <h2 className="font-wide text-3xl uppercase leading-none text-encre sm:text-4xl">Votre demande</h2>
               <p className="mt-3 text-muted">
                 Achat, essai, reprise, pièce, atelier ou carte grise : précisez votre besoin, nous vous recontactons.
               </p>
