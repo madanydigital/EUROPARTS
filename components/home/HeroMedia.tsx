@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import { useEffect, useRef } from "react";
 import { site } from "@/data/site";
 
@@ -25,7 +26,21 @@ export function HeroMedia() {
   }, []);
 
   if (!heroVideo) {
-    // Emplacement provisoire : lignes de vitesse discrètes en attendant la vidéo
+    // Pas encore de vidéo : la photo du garage, sinon des lignes de vitesse discrètes
+    if (heroPoster) {
+      return (
+        <Image
+          src={heroPoster}
+          alt=""
+          aria-hidden
+          fill
+          preload
+          sizes="100vw"
+          className="checker-in object-cover object-[75%_88%]"
+          style={{ ["--ck" as string]: "64px" }}
+        />
+      );
+    }
     return (
       <div
         aria-hidden

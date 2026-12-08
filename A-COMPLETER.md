@@ -43,9 +43,9 @@ Les 3 véhicules sont en ligne sur le site de test (`data/vehicles.ts`). Points 
 |---|---|---|
 | **Logo haute définition** (fichier d'origine, idéalement PNG transparent ou SVG) | `public/` | `components/Logo.tsx` → `LOGO_SRC`, `LOGO_WIDTH`, `LOGO_HEIGHT`. Avec un fichier HD, la limite de 70 px pourra être levée. Affiner ensuite la palette à la pipette (`app/globals.css`, bloc `@theme`). |
 | **Vidéo d'ambiance du garage** (MP4 H.264, muette, 10 à 20 s, moins de 4 Mo si possible) et une **image de repli** (JPG) | `public/video/` | `data/site.ts` → `media.heroVideo` et `media.heroPoster` |
-| **5 photos récentes** du garage et de l'équipe (façade, showroom, atelier, magasin de pièces, équipe) | `public/garage/` | `data/site.ts` → `media.garagePhotos` (champ `src`) |
+| **2 photos manquantes** pour la galerie : atelier et équipe | `public/garage/` | `data/site.ts` → `media.garagePhotos` (champ `src`) |
 
-> **Dossier `PHOTO`** : il contient 3 photos du garage (showroom intérieur, parc, bâtiment), d'origine inconnue. Elles ne sont **pas** utilisées. Si ce sont vos photos (ou si vous avez le droit de les utiliser), copiez-les dans `public/garage/` et déclarez-les dans `media.garagePhotos`. Les photos trouvées sur Pages Jaunes ne doivent pas être utilisées.
+> **Photos du garage** (dossier `PHOTO`, fournies par Madany le 8 décembre 2026) : copiées dans `public/garage/`. La vue du parc avec l'enseigne sert de fond au haut de la page d'accueil (`media.heroPoster`) et ouvre la galerie « Le garage » avec l'espace d'accueil et le parc. **Restent à fournir : une photo de l'atelier et une photo de l'équipe** (et, si souhaité, du magasin de pièces). Sur la photo de l'enseigne, deux plaques d'immatriculation sont partiellement lisibles : à flouter si vous préférez.
 
 > Le logo avait été déplacé de `public/` vers `PHOTO/`. Une copie a été remise dans `public/logo-europarts.jpeg` : le site en a besoin à cet endroit.
 

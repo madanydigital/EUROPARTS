@@ -101,7 +101,7 @@ export default function GaragePage() {
             <SectionHeading id="galerie-titre" eyebrow="En images" title="Le garage et l'équipe" />
             {site.media.garagePhotos.some((p) => !p.src) && (
               <p>
-                <Missing>photos récentes du garage et de l&apos;équipe</Missing>
+                <Missing>photos de l&apos;atelier et de l&apos;équipe</Missing>
               </p>
             )}
           </div>
@@ -114,7 +114,7 @@ export default function GaragePage() {
                     alt={photo.alt}
                     fill
                     sizes={i === 0 ? "(min-width: 640px) 50vw, 100vw" : "(min-width: 640px) 25vw, 100vw"}
-                    className="reveal-ck object-cover transition-transform duration-700 hover:scale-[1.03]"
+                    className="reveal-ck object-cover object-[center_78%] transition-transform duration-700 hover:scale-[1.03]"
                   />
                 ) : (
                   // Emplacement stylisé : cadre de visée sur fond nuit, en attendant la photo

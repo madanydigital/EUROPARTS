@@ -57,14 +57,14 @@ const hours: OpeningDay[] = [
 const media = {
   /** Vidéo d'ambiance du hero : MP4 (H.264), muette, 10 à 20 s, idéalement < 4 Mo. Ex. "/video/hero.mp4" */
   heroVideo: null as string | null,
-  /** Image affichée avant le chargement de la vidéo. Ex. "/video/hero-poster.jpg" */
-  heroPoster: null as string | null,
+  /** Image du hero : fond de la page d'accueil tant qu'il n'y a pas de vidéo, puis image de repli de la vidéo */
+  heroPoster: "/garage/facade-parc.webp" as string | null,
   /** Galerie de la page « Le garage » : 5 photos prises sur place */
   garagePhotos: [
-    { src: null, alt: "Façade du garage Europarts France" },
-    { src: null, alt: "Showroom des véhicules d'occasion" },
+    { src: "/garage/facade-parc.webp", alt: "Le bâtiment Europarts France et son enseigne, devant le parc de véhicules" },
+    { src: "/garage/accueil-showroom.webp", alt: "L'espace d'accueil, avec un véhicule exposé à l'intérieur" },
+    { src: "/garage/parc-automobile.webp", alt: "Le parc de véhicules d'occasion" },
     { src: null, alt: "Atelier de mécanique" },
-    { src: null, alt: "Magasin de pièces détachées" },
     { src: null, alt: "L'équipe Europarts France" },
   ] as Photo[],
 };

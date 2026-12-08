@@ -69,8 +69,16 @@ export function Hero() {
     <>
       <section aria-labelledby="hero-titre" className="on-dark relative isolate overflow-hidden bg-nuit-950 text-white">
         <HeroMedia />
-        {site.media.heroVideo && <div aria-hidden className="absolute inset-0 bg-nuit-950/75" />}
-        <div aria-hidden className="checker-faint pointer-events-none absolute inset-y-0 right-0 w-3/4 [mask-image:linear-gradient(to_left,#000,transparent)]" />
+        {(site.media.heroVideo || site.media.heroPoster) && (
+          // Voile bleu nuit : opaque côté texte, plus léger à droite pour laisser voir le parc
+          <div
+            aria-hidden
+            className="absolute inset-0 bg-[linear-gradient(180deg,rgb(8_27_58/0.82)_0%,rgb(8_27_58/0.9)_60%,rgb(8_27_58/0.78)_100%)] lg:bg-[linear-gradient(90deg,var(--color-nuit-950)_0%,rgb(8_27_58/0.9)_38%,rgb(8_27_58/0.35)_75%,rgb(8_27_58/0.2)_100%)]"
+          />
+        )}
+        {!site.media.heroPoster && (
+          <div aria-hidden className="checker-faint pointer-events-none absolute inset-y-0 right-0 w-3/4 [mask-image:linear-gradient(to_left,#000,transparent)]" />
+        )}
 
         <Container className="relative grid grid-cols-[minmax(0,1fr)] gap-12 pt-10 pb-14 sm:pt-14 lg:grid-cols-12 lg:items-end lg:gap-10 lg:pt-20 lg:pb-20">
           {!site.media.heroVideo && (
