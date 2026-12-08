@@ -3,7 +3,8 @@
 Chaque élément manquant est visible sur le site, surligné en **jaune** :
 
 - `[MANQUANT : …]` : information absente ;
-- `[À VÉRIFIER : …]` : information trouvée en ligne, pas encore confirmée.
+- `[À VÉRIFIER : …]` : information trouvée en ligne ou dans une annonce, pas encore confirmée ;
+- `[À COMPLÉTER : …]` : choix ou élément à fournir (ordre des photos, vidéo…).
 
 Dès qu'une donnée est renseignée dans le fichier indiqué, le marqueur disparaît tout seul.
 
@@ -12,30 +13,49 @@ Dès qu'une donnée est renseignée dans le fichier indiqué, le marqueur dispar
 | À fournir ou confirmer | Où la renseigner | Ce qu'il faut faire |
 |---|---|---|
 | **Numéro de téléphone principal**, à choisir parmi : 04 74 94 18 42, 04 74 94 38 03, 06 74 00 50 33 | `data/site.ts` → `phones` et `primaryPhoneIndex` | Mettre `verified: true` sur chaque numéro confirmé, supprimer ceux qui ne sont plus valables, et régler `primaryPhoneIndex` (0, 1 ou 2) sur le numéro des boutons « Appeler ». |
+| **Nouveau : 04 58 17 03 31**, numéro peint sur l'enseigne du bâtiment (visible sur les photos des annonces, mention « Service carte grise ») | `data/site.ts` → `phones` | Pas ajouté au site. Demander à Salem s'il est valable et à quoi il sert (carte grise ?) avant de l'ajouter. |
 | **Adresse e-mail de contact** | `data/site.ts` → `email` | Remplacer `null` par l'adresse, entre guillemets. |
 | **E-mail pour les droits RGPD** (souvent le même) | `data/site.ts` → `legal.privacyEmail` | Remplacer `null` par l'adresse. |
 | **Lien de la page Facebook** | `data/site.ts` → `social.facebook` | Remplacer `null` par l'URL complète. |
 | Horaires du **magasin de pièces** : sont-ils les mêmes que ceux du showroom ? | `data/site.ts` → `hours` | Une seule grille d'horaires est affichée aujourd'hui. Si les horaires diffèrent, le signaler pour adapter l'affichage. |
 
-## 2. Visuels
+## 2. Véhicules (importés le 8 décembre 2026 depuis le dossier `Annonce`)
+
+Les 3 véhicules sont en ligne sur le site de test (`data/vehicles.ts`). Points ouverts, tous affichés en jaune sur les fiches :
+
+| Véhicule | Point à régler | Champ dans `data/vehicles.ts` |
+|---|---|---|
+| Les 3 | **Prix TTC ou HT ?** Les annonces ne le précisent pas. | `notes.prix` (retirer la note une fois confirmé ; ajouter `prixHT` si utile) |
+| Les 3 | **Durée et conditions de la garantie**, non précisées. | `garantie` (ex. `"12 mois"`) et `notes.garantie` |
+| Les 3 | **Ordre des photos et photo principale** : ordre provisoire = 3/4 avant, puis les autres vues. | ordre du tableau `photos`, puis retirer `notes.photos` |
+| Porsche Macan | **Contrôle technique non valide** (indiqué par l'annonce). Un véhicule vendu à un particulier doit avoir un CT de moins de 6 mois : **à régler avec Salem avant la publication du site.** | `controleTechnique` et `notes.controleTechnique` |
+| Porsche Macan | **Puissance : 252 ch** (informations clés) **ou 245 ch** (description) ? À confirmer avec la carte grise. | `puissance`, `version` et `notes.puissance` |
+| Porsche Macan | L'annonce Leboncoin compte **10 photos et une vidéo**, le dossier n'en contient que 3. | `photos`, `video`, `notes.photos`, `notes.video` |
+| Peugeot 208 | **Contrôle technique** non précisé dans l'annonce. | `controleTechnique` et `notes.controleTechnique` |
+| Peugeot 208 | **Vidéo**, si disponible. | `video` et `notes.video` |
+| Skoda Superb | **Contrôle technique** non mentionné dans l'annonce. | `controleTechnique` et `notes.controleTechnique` |
+
+> Les photos copiées depuis Leboncoin portent le filigrane « leboncoin ». Pour un rendu plus propre, remplacer par les fichiers d'origine (mêmes noms dans `public/vehicules/<id>/`).
+
+## 3. Visuels
 
 | À fournir | Où le déposer | Où le déclarer |
 |---|---|---|
 | **Logo haute définition** (fichier d'origine, idéalement PNG transparent ou SVG) | `public/` | `components/Logo.tsx` → `LOGO_SRC`, `LOGO_WIDTH`, `LOGO_HEIGHT`. Avec un fichier HD, la limite de 70 px pourra être levée. Affiner ensuite la palette à la pipette (`app/globals.css`, bloc `@theme`). |
 | **Vidéo d'ambiance du garage** (MP4 H.264, muette, 10 à 20 s, moins de 4 Mo si possible) et une **image de repli** (JPG) | `public/video/` | `data/site.ts` → `media.heroVideo` et `media.heroPoster` |
 | **5 photos récentes** du garage et de l'équipe (façade, showroom, atelier, magasin de pièces, équipe) | `public/garage/` | `data/site.ts` → `media.garagePhotos` (champ `src`) |
-| Photos des véhicules | `public/vehicules/<id-du-vehicule>/` | `data/vehicles.ts` (voir README) |
 
-> Les photos trouvées sur Pages Jaunes ne doivent **pas** être utilisées : leur auteur et leurs droits sont inconnus. Il faut des photos prises sur place.
+> **Dossier `PHOTO`** : il contient 3 photos du garage (showroom intérieur, parc, bâtiment), d'origine inconnue. Elles ne sont **pas** utilisées. Si ce sont vos photos (ou si vous avez le droit de les utiliser), copiez-les dans `public/garage/` et déclarez-les dans `media.garagePhotos`. Les photos trouvées sur Pages Jaunes ne doivent pas être utilisées.
 
-## 3. Contenus
+> Le logo avait été déplacé de `public/` vers `PHOTO/`. Une copie a été remise dans `public/logo-europarts.jpeg` : le site en a besoin à cet endroit.
+
+## 4. Contenus
 
 | À fournir | Où le renseigner |
 |---|---|
-| **Liste des véhicules en stock** : photos, marque, modèle, version, année, kilométrage, carburant, boîte, puissance, prix (et prix HT pour les utilitaires), durée de garantie, lien Leboncoin éventuel | `data/vehicles.ts` (mode d'emploi dans le README) |
-| **Partenaires de financement et de garantie** à citer, si souhaité | À transmettre : un emplacement sera ajouté à la page Services. |
+| **Partenaires de financement et de garantie** à citer, si souhaité (les annonces mentionnent une « garantie additionnelle partenaire ») | À transmettre : un emplacement sera ajouté à la page Services. |
 
-## 4. Mise en ligne
+## 5. Mise en ligne
 
 | À décider ou vérifier | Où |
 |---|---|
@@ -45,7 +65,7 @@ Dès qu'une donnée est renseignée dans le fichier indiqué, le marqueur dispar
 | **Envoi des e-mails du formulaire** : créer un compte Resend, vérifier le domaine d'envoi | Variables `RESEND_API_KEY`, `CONTACT_TO_EMAIL`, `CONTACT_FROM_EMAIL` |
 | **Passage en ligne** : retirer le noindex | Variable `NEXT_PUBLIC_SITE_LIVE=true` |
 
-## 5. Déjà vérifié (pour information)
+## 6. Déjà vérifié (pour information)
 
 - Liens officiels carte grise, contrôlés le 7 décembre 2026 (`data/documents.ts`) :
   - Cerfa 15776 → https://www.service-public.gouv.fr/particuliers/vosdroits/R20300
@@ -54,3 +74,8 @@ Dès qu'une donnée est renseignée dans le fichier indiqué, le marqueur dispar
   - ANTS → https://immatriculation.ants.gouv.fr/
 - Avis Google : 3 avis recopiés tels quels (`data/reviews.ts`).
 - Mentions légales : SIREN, RCS, TVA, capital, siège, gérant et ORIAS, tels que fournis (`data/site.ts` → `legal`).
+- Véhicules : uniquement les informations des fiches texte du dossier `Annonce` (aucune valeur ajoutée).
+
+## 7. Reprise du travail
+
+La refonte visuelle (« grille de départ ») et l'import des véhicules sont **terminés** et commités. Rien n'est en cours.

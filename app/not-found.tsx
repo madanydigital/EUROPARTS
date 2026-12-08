@@ -45,7 +45,7 @@ export default function NotFound() {
             <span aria-hidden className="flex w-8 items-end justify-center bg-europe pb-1.5 font-mono text-xs font-semibold text-white sm:w-10">
               F
             </span>
-            <span aria-hidden className="px-4 py-2 font-xwide text-4xl tracking-wide sm:px-6 sm:text-6xl">
+            <span aria-hidden className="px-3 py-2 font-xwide text-[1.85rem] tracking-wide whitespace-nowrap sm:px-6 sm:text-6xl">
               PA-404-GE
             </span>
             <span aria-hidden className="w-8 bg-europe sm:w-10" />

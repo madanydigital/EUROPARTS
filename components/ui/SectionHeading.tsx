@@ -38,6 +38,8 @@ type Props = {
   align?: "left" | "center";
   tone?: Tone;
   as?: "h1" | "h2";
+  /** Titre plus petit, pour les colonnes étroites */
+  compact?: boolean;
   className?: string;
 };
 
@@ -50,6 +52,7 @@ export function SectionHeading({
   align = "left",
   tone = "light",
   as: Tag = "h2",
+  compact = false,
   className = "",
 }: Props) {
   return (
@@ -61,7 +64,9 @@ export function SectionHeading({
       )}
       <Tag
         id={id}
-        className={`mt-4 text-balance font-wide text-[2.1rem] uppercase leading-[0.95] sm:text-5xl lg:text-[3.6rem] ${
+        className={`mt-4 text-balance font-wide uppercase leading-[0.95] ${
+          compact ? "text-[2rem] sm:text-4xl xl:text-[2.6rem]" : "text-[2.1rem] sm:text-5xl lg:text-[3.6rem]"
+        } ${
           tone === "dark" ? "text-white" : "text-encre"
         }`}
       >

@@ -151,6 +151,7 @@ export default function ContactPage() {
           <div className="lg:col-span-4">
             <SectionHeading
               id="carte-grise-titre"
+              compact
               eyebrow="Carte grise"
               title="Documents utiles"
               description="Formulaires officiels pour vos démarches d'immatriculation. Les liens ouvrent les pages officielles de l'administration."
@@ -168,6 +169,7 @@ export default function ContactPage() {
           <div className="lg:col-span-4">
             <SectionHeading
               id="reseaux-titre"
+              compact
               eyebrow="Réseaux sociaux"
               title="Suivez-nous"
               description="Retrouvez Europarts France sur les réseaux sociaux et sur notre boutique Leboncoin."

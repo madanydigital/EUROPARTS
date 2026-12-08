@@ -198,7 +198,9 @@ export function VehicleGallery({ photos, alt, morphName }: { photos: string[]; a
             >
               {photos.map((src, i) => (
                 <div key={src} className="relative h-full w-full shrink-0 snap-center">
-                  <Image src={src} alt={`${alt}, photo ${i + 1} sur ${photos.length}`} fill sizes="100vw" className="object-contain" />
+                  <div className="absolute inset-x-3 top-0 bottom-6 sm:inset-x-20 sm:bottom-10">
+                    <Image src={src} alt={`${alt}, photo ${i + 1} sur ${photos.length}`} fill sizes="100vw" className="object-contain" />
+                  </div>
                 </div>
               ))}
             </div>

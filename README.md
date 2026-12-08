@@ -51,18 +51,44 @@ export const vehicles: Vehicle[] = [
     categorie: "voiture",              // voiture | utilitaire
     photos: ["/vehicules/peugeot-308-2019/1.jpg", "/vehicules/peugeot-308-2019/2.jpg"],
     // video: "https://www.youtube.com/watch?v=XXXXXXXXXXX", // facultatif : YouTube ou fichier .mp4 dans /public
-    garantie: "12 mois",
-    disponible: true,                  // false = badge « Vendu »
-    // lienLeboncoin: "https://www.leboncoin.fr/…", // facultatif
+    garantie: "12 mois",               // null si la durée n'est pas connue (badge « Garantie » + marqueur)
+    disponible: true,                  // false = bandeau « Vendu »
+    // lienLeboncoin: "https://www.leboncoin.fr/ad/voitures/…", // facultatif
+
+    // --- Fiche détaillée (tout est facultatif) ---
+    // finition, reference, carrosserie, miseEnCirculation: "03/2019", boiteDetail: "EAT8, 8 rapports",
+    // puissanceFiscale, transmission, portes, places, critAir, couleur, interieur,
+    // caracteristiques: [{ label: "Toit", value: "Ouvrant panoramique" }],
+    // historique: ["Révision effectuée", "Double des clés"],
+    // controleTechnique: "Valide",
+    // equipements: [{ groupe: "Extérieur", items: ["Jantes aluminium", …] }, …],
+    // servicesAnnonce: ["Service carte grise sur place", …],
+
+    // --- Points incertains : affichés en jaune à côté du champ concerné ---
+    // notes: {
+    //   prix: { kind: "verify", text: "l'annonce ne précise pas si le prix est TTC ou HT" },
+    //   photos: { kind: "missing", text: "ordre d'affichage et photo principale" },
+    // },  // champs possibles : prix, puissance, garantie, controleTechnique, photos, video
   },
 ];
 ```
 
+Les trois véhicules déjà présents (Skoda Superb, Porsche Macan, Peugeot 208) servent d'exemples complets.
+
 3. Enregistrez, puis publiez (voir ci-dessous). Le véhicule apparaît automatiquement :
-   - sur l'accueil (les 3 premiers véhicules disponibles) ;
-   - sur `/vehicules`, où les filtres apparaissent dès qu'il y a du stock ;
-   - sur sa fiche `/vehicules/<id>`, avec la galerie et les boutons « Appeler » et « Demander un essai ». Le second pré-remplit le formulaire de contact.
+   - sur l'accueil, dans la « grille de départ » du haut de page et dans la section véhicules (les 3 premiers disponibles) ;
+   - sur `/vehicules`, avec les filtres (catégorie, énergie, boîte, prix maximum) et le tri ;
+   - sur sa fiche `/vehicules/<id>` : galerie (glisser au doigt, visionneuse plein écran), fiche technique, équipements en onglets, historique, services, boutons « Appeler », « Demander un essai » (pré-remplit le formulaire) et « Voir l'annonce Leboncoin ».
 4. Véhicule vendu : passez `disponible: false`, ou supprimez l'objet. Quand le tableau est vide, la page affiche le message vers Leboncoin.
+
+## Direction artistique : « grille de départ »
+
+Le logo porte des drapeaux à damier et une couronne de laurier : le site se lit comme un programme de course.
+
+- **Polices** : Archivo, variable en largeur. Les classes `font-wide` et `font-xwide` donnent les titres étendus (« livrée de course »), `font-narrow` les titres longs ; `label-mono` utilise IBM Plex Mono pour les étiquettes techniques. Tout est défini dans `app/globals.css` et `app/layout.tsx`.
+- **Couleurs** : celles du logo (bleu roi, bleu nuit, or, rouge), plus un « encre » quasi noir pour le damier et le texte fort. L'or reste réservé aux actions et aux accents sur fond foncé : jamais de texte blanc sur or.
+- **Damier** : `checker` (bandes), `checker-faint` (trame de fond), `reveal-ck` (photo révélée case par case au défilement), et la transition de page en damier (`app/template.tsx`).
+- **Mouvement** : tout passe par du CSS (révélations au défilement, bandeau défilant, transitions de page). Rien ne bouge si l'appareil demande moins d'animations (`prefers-reduced-motion`).
 
 ## Formulaire de contact
 
