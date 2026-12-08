@@ -1,0 +1,274 @@
+@import "tailwindcss";
+
+/* ==========================================================================
+   Palette Europarts : tirée du logo (à affiner à la pipette sur le fichier HD)
+   Contrastes vérifiés (WCAG AA) :
+   - blanc sur bleu nuit ........ 13,2:1
+   - bleu nuit sur or ............ 6,4:1   (boutons d'action)
+   - bleu Europarts sur blanc .... 6,1:1
+   - blanc sur bleu Europarts .... 6,1:1
+   - blanc sur rouge France ...... 5,0:1   (petits badges)
+   - gris muted sur gris béton ... 5,7:1
+   Interdit : texte blanc sur or (2,2:1).
+   ========================================================================== */
+@theme {
+  --color-europe: #1f5fbf;
+  --color-europe-700: #184c9a;
+  --color-europe-100: #dbe6f7;
+  --color-europe-50: #eef3fb;
+  --color-nuit: #0f2f5f;
+  --color-nuit-950: #0a2246;
+  --color-or: #f5a300;
+  --color-or-400: #ffb627;
+  --color-rouge: #d62828;
+  --color-beton: #f1f3f6;
+  --color-ligne: #dde2ea;
+  --color-anthracite: #2b2f36;
+  --color-muted: #59606b;
+  --color-marker: #ffe500;
+  --color-ouvert: #1a8048;
+
+  --ease-soft: cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+@theme inline {
+  --font-sans: var(--font-barlow), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-barlow-condensed), "Arial Narrow", ui-sans-serif, sans-serif;
+}
+
+/* --- Base ----------------------------------------------------------------- */
+@layer base {
+  html {
+    color-scheme: light;
+    -webkit-tap-highlight-color: transparent;
+    scroll-behavior: smooth;
+  }
+  body {
+    font-size: 1.0625rem;
+    line-height: 1.6;
+  }
+  [id] {
+    scroll-margin-top: 6.5rem;
+  }
+  ::selection {
+    background: var(--color-europe-100);
+    color: var(--color-nuit);
+  }
+
+  /* Focus visible bien marqué au clavier, jamais à la souris */
+  :focus-visible {
+    outline: 3px solid var(--color-europe);
+    outline-offset: 3px;
+    border-radius: 4px;
+  }
+  .on-dark :focus-visible {
+    outline-color: #ffffff;
+  }
+  :focus:not(:focus-visible) {
+    outline: none;
+  }
+}
+
+/* --- Marqueurs d'informations manquantes / à vérifier --------------------- */
+.marker {
+  display: inline;
+  background: var(--color-marker);
+  color: #000;
+  font-family: var(--font-sans);
+  font-weight: 700;
+  font-size: 0.82em;
+  letter-spacing: 0;
+  text-transform: none;
+  line-height: 1.5;
+  padding: 0.1em 0.4em;
+  border-radius: 3px;
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
+  box-shadow: 0 0 0 1px rgb(0 0 0 / 0.12);
+}
+
+/* --- Damier (motif des drapeaux du logo) : une seule utilisation forte ---- */
+.checker {
+  background: repeating-conic-gradient(#111418 0 25%, #ffffff 0 50%) 0 0 / 20px 20px;
+}
+
+/* --- Lien d'évitement ----------------------------------------------------- */
+.skip-link {
+  position: absolute;
+  left: 1rem;
+  top: -100px;
+  z-index: 100;
+  background: var(--color-nuit);
+  color: #fff;
+  padding: 0.75rem 1rem;
+  border-radius: 8px;
+  font-weight: 600;
+}
+.skip-link:focus {
+  top: 1rem;
+}
+
+/* --- Animations discrètes ------------------------------------------------- */
+@keyframes rise-in {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+@keyframes checker-slide {
+  from {
+    background-position: 0 0;
+  }
+  to {
+    background-position: 40px 0;
+  }
+}
+
+.hero-in {
+  animation: rise-in 0.8s var(--ease-soft) both;
+  animation-delay: var(--delay, 0ms);
+}
+.fade-in {
+  animation: fade-in 0.6s ease both;
+}
+.checker-animated {
+  animation: checker-slide 1.6s linear 1 both;
+}
+
+/* Apparition au défilement, sans JavaScript (navigateurs compatibles).
+   Ailleurs, le contenu est simplement affiché. */
+@supports (animation-timeline: view()) {
+  .reveal {
+    animation: rise-in linear both;
+    animation-timeline: view();
+    animation-range: entry 0% entry 45%;
+  }
+  /* En-tête : une ombre apparaît dès qu'on fait défiler la page */
+  .header-elevate {
+    animation: header-elevate linear both;
+    animation-timeline: scroll(root);
+    animation-range: 0 140px;
+  }
+  @keyframes header-elevate {
+    to {
+      box-shadow: 0 10px 30px -18px rgb(15 47 95 / 0.45);
+    }
+  }
+}
+
+/* Fenêtre du menu mobile */
+dialog.mobile-menu {
+  max-height: none;
+  max-width: none;
+  height: 100dvh;
+  width: min(100vw, 26rem);
+  margin: 0 0 0 auto;
+  padding: 0;
+  border: 0;
+}
+dialog.mobile-menu[open] {
+  animation: menu-in 0.32s var(--ease-soft) both;
+}
+dialog.mobile-menu::backdrop {
+  background: rgb(10 34 70 / 0.55);
+  animation: fade-in 0.3s ease both;
+}
+@keyframes menu-in {
+  from {
+    transform: translateX(32px);
+    opacity: 0;
+  }
+  to {
+    transform: none;
+    opacity: 1;
+  }
+}
+
+/* Révélation douce des champs conditionnels du formulaire */
+.collapse-grid {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 0.35s var(--ease-soft);
+}
+.collapse-grid[data-open="true"] {
+  grid-template-rows: 1fr;
+}
+.collapse-grid > * {
+  overflow: hidden;
+}
+/* Fermé : ne crée aucun espace dans la pile du formulaire */
+.collapse-grid[data-open="false"] {
+  margin-block: 0;
+}
+
+/* --- Accessibilité : respect de prefers-reduced-motion -------------------- */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    animation-delay: 0ms !important;
+    transition-duration: 0.01ms !important;
+  }
+  .reveal,
+  .hero-in {
+    animation: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+  }
+}
+
+/* --- Texte long (mentions légales, confidentialité) ----------------------- */
+.prose-legal h2 {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 1.75rem;
+  line-height: 1.1;
+  text-transform: uppercase;
+  color: var(--color-nuit);
+  margin-top: 2.75rem;
+  margin-bottom: 0.9rem;
+}
+.prose-legal h2:first-child {
+  margin-top: 0;
+}
+.prose-legal p,
+.prose-legal ul,
+.prose-legal dl {
+  margin-bottom: 1rem;
+}
+.prose-legal ul {
+  list-style: disc;
+  padding-left: 1.25rem;
+}
+.prose-legal li {
+  margin-bottom: 0.35rem;
+}
+.prose-legal a {
+  color: var(--color-europe);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.prose-legal a:hover {
+  color: var(--color-nuit);
+}
+.prose-legal strong {
+  color: var(--color-nuit);
+  font-weight: 600;
+}
