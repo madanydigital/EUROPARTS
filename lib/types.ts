@@ -67,7 +67,7 @@ export type Vehicle = {
   boite: Boite;
   /** Puissance en chevaux (ch) */
   puissance: number;
-  /** Prix TTC en euros */
+  /** Prix affiché en euros (TTC si connu : voir `notes.prix`) */
   prix: number;
   /** Prix hors taxe, utile pour les utilitaires vendus aux professionnels */
   prixHT?: number;
@@ -76,11 +76,47 @@ export type Vehicle = {
   photos: string[];
   /** URL d'une vidéo (.mp4 dans /public ou lien YouTube) */
   video?: string;
-  /** Texte du badge, ex. "12 mois" */
-  garantie: string;
+  /** Durée de garantie, ex. "12 mois". null = durée inconnue (marqueur affiché) */
+  garantie: string | null;
   disponible: boolean;
   lienLeboncoin?: string;
+
+  /* --- Fiche technique détaillée (facultatif) --------------------- */
+  finition?: string;
+  /** Référence interne du garage */
+  reference?: string;
+  /** Type de carrosserie, ex. "Break", "Berline" */
+  carrosserie?: string;
+  /** Première mise en circulation, ex. "06/2018" */
+  miseEnCirculation?: string;
+  /** Détail de la boîte, ex. "DSG, 6 rapports" */
+  boiteDetail?: string;
+  /** En CV fiscaux */
+  puissanceFiscale?: number;
+  transmission?: string;
+  portes?: number;
+  places?: number;
+  critAir?: number;
+  couleur?: string;
+  interieur?: string;
+  /** Autres informations clés de l'annonce, ex. { label: "Toit", value: "Ouvrant panoramique" } */
+  caracteristiques?: { label: string; value: string }[];
+  /** Lignes « état et historique » telles qu'écrites dans l'annonce */
+  historique?: string[];
+  /** Ex. "Non valide (indiqué par l'annonce)". Absent = non renseigné (voir `notes.controleTechnique`) */
+  controleTechnique?: string;
+  /** Équipements, par groupe (Extérieur, Intérieur et confort, Sécurité et conduite…) */
+  equipements?: { groupe: string; items: string[] }[];
+  /** Services du garage mentionnés dans l'annonce */
+  servicesAnnonce?: string[];
+  /** Points incertains, affichés sous forme de marqueurs jaunes à côté du champ concerné */
+  notes?: Partial<Record<VehicleNoteField, VehicleNote>>;
 };
+
+export type VehicleNoteField = "prix" | "puissance" | "garantie" | "controleTechnique" | "photos" | "video";
+
+/** "verify" = [À VÉRIFIER : …], "missing" = [À COMPLÉTER : …] */
+export type VehicleNote = { kind: "verify" | "missing"; text: string };
 
 /* ------------------------------------------------------------------ */
 /* Contenus                                                            */

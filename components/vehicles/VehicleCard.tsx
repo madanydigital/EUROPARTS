@@ -1,93 +1,144 @@
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowRight, Calendar, Car, Cog, Fuel, Gauge } from "lucide-react";
+import { ViewTransition } from "react";
+import { ArrowUpRight, Camera, Car } from "lucide-react";
 import type { Vehicle } from "@/lib/types";
-import { formatKm, formatPrice } from "@/lib/format";
-import { Missing } from "@/components/ui/Marker";
+import { formatNumber, formatPrice } from "@/lib/format";
+import { Missing, NoteMarker } from "@/components/ui/Marker";
 
-export function GuaranteeBadge({ garantie, className = "" }: { garantie: string; className?: string }) {
+export function GuaranteeBadge({ garantie, className = "" }: { garantie: string | null; className?: string }) {
   return (
     <span
-      className={`inline-flex items-center rounded-md bg-rouge px-2 py-1 text-xs font-bold uppercase tracking-[0.08em] text-white ${className}`}
+      className={`inline-flex items-center gap-1.5 rounded-[4px] bg-rouge px-2 py-1 font-mono text-[0.7rem] font-semibold uppercase tracking-[0.1em] text-white ${className}`}
     >
-      Garantie {garantie}
+      Garantie{garantie ? ` ${garantie}` : ""}
     </span>
   );
 }
 
-/** Carte véhicule : photo, marque, modèle, année, km, carburant, boîte, prix, badge Garantie. */
-export function VehicleCard({ vehicle: v }: { vehicle: Vehicle }) {
-  const photo = v.photos[0];
+/** Numéro de course façon plaque, en haut à gauche des cartes. */
+export function RaceNumber({ n, className = "" }: { n: number; className?: string }) {
   return (
-    <article className="group relative flex h-full flex-col overflow-hidden rounded-lg border border-ligne bg-white transition-[border-color,box-shadow,transform] duration-300 ease-[var(--ease-soft)] hover:-translate-y-1 hover:border-europe hover:shadow-[0_20px_40px_-28px_rgb(15_47_95/0.6)]">
-      <div className="relative aspect-[4/3] overflow-hidden bg-beton">
+    <span
+      aria-hidden
+      className={`inline-flex items-center rounded-[4px] bg-white/95 px-2 py-1 font-mono text-xs font-semibold tracking-[0.08em] text-encre shadow-sm ${className}`}
+    >
+      N°{String(n).padStart(2, "0")}
+    </span>
+  );
+}
+
+/**
+ * Carte véhicule : grande photo (2e photo au survol), prix et kilométrage
+ * en gros, puis les caractéristiques clés. Toute la carte est cliquable.
+ */
+export function VehicleCard({ vehicle: v, index = 0, eager = false }: { vehicle: Vehicle; index?: number; eager?: boolean }) {
+  const [photo, photo2] = v.photos;
+  const name = `${v.marque} ${v.modele}`;
+
+  return (
+    <article className="group relative flex h-full flex-col overflow-hidden rounded-xl bg-white ring-1 ring-ligne transition-[box-shadow,transform] duration-500 ease-[var(--ease-soft)] hover:-translate-y-1.5 hover:shadow-[0_30px_60px_-30px_rgb(8_27_58/0.55)] hover:ring-europe/50">
+      {/* --- Photo ----------------------------------------------------- */}
+      <div className="relative aspect-[4/3] overflow-hidden bg-asphalte">
         {photo ? (
-          <Image
-            src={photo}
-            alt={`${v.marque} ${v.modele} ${v.version}`}
-            fill
-            sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"
-            className="object-cover transition-transform duration-700 ease-[var(--ease-soft)] group-hover:scale-[1.04]"
-          />
+          <ViewTransition name={`vh-${v.id}`} share="morph" default="none">
+            <div className="reveal-ck absolute inset-0">
+              <Image
+                src={photo}
+                alt={`${name} ${v.version}`}
+                fill
+                preload={eager}
+                sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"
+                className="object-cover transition-transform duration-[900ms] ease-[var(--ease-soft)] group-hover:scale-[1.05]"
+              />
+              {photo2 && (
+                <Image
+                  src={photo2}
+                  alt=""
+                  aria-hidden
+                  fill
+                  sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"
+                  className="object-cover opacity-0 transition-opacity duration-500 group-hover:opacity-100"
+                />
+              )}
+            </div>
+          </ViewTransition>
         ) : (
           <div className="flex size-full flex-col items-center justify-center gap-3 p-4 text-center">
             <Car aria-hidden className="size-12 text-muted/50" strokeWidth={1.25} />
             <Missing>photos du véhicule</Missing>
           </div>
         )}
-        <div className="absolute top-3 left-3 flex flex-wrap gap-2">
+
+        <div className="pointer-events-none absolute inset-x-0 top-0 flex items-start justify-between p-3">
+          <RaceNumber n={index + 1} />
           <GuaranteeBadge garantie={v.garantie} />
-          {!v.disponible && (
-            <span className="inline-flex items-center rounded-md bg-nuit px-2 py-1 text-xs font-bold uppercase tracking-[0.08em] text-white">
-              Vendu
-            </span>
-          )}
         </div>
+        {v.photos.length > 0 && (
+          <span className="pointer-events-none absolute bottom-3 left-3 inline-flex items-center gap-1.5 rounded-[4px] bg-encre/80 px-2 py-1 font-mono text-[0.7rem] font-medium text-white backdrop-blur">
+            <Camera aria-hidden className="size-3.5" />
+            {v.photos.length} photo{v.photos.length > 1 ? "s" : ""}
+          </span>
+        )}
+        {!v.disponible && (
+          <span className="absolute inset-x-0 top-1/2 -translate-y-1/2 -rotate-6 bg-encre py-2 text-center font-xwide text-xl uppercase tracking-widest text-white">
+            Vendu
+          </span>
+        )}
       </div>
 
-      <div className="flex flex-1 flex-col p-5">
-        <h3 className="font-display text-2xl font-bold uppercase leading-none text-nuit">
-          <Link href={`/vehicules/${v.id}`} className="after:absolute after:inset-0">
-            {v.marque} {v.modele}
+      {/* --- Contenu --------------------------------------------------- */}
+      <div className="flex flex-1 flex-col p-5 sm:p-6">
+        <h3 className="leading-none">
+          <Link href={`/vehicules/${v.id}`} className="after:absolute after:inset-0 after:z-10 focus-visible:outline-none">
+            <span className="label-mono block text-muted">
+              {v.marque} · {v.annee}
+            </span>
+            <span className="mt-2 block font-wide text-[1.75rem] uppercase leading-[0.95] text-encre transition-colors group-hover:text-europe">
+              {v.modele}
+            </span>
           </Link>
         </h3>
-        <p className="mt-1 line-clamp-1 text-muted">{v.version}</p>
+        <p className="mt-2 line-clamp-2 text-[0.95rem] leading-snug text-muted">{v.version}</p>
 
-        <ul className="mt-4 grid grid-cols-2 gap-x-3 gap-y-2 text-[0.95rem]">
-          <li className="flex items-center gap-2">
-            <Calendar aria-hidden className="size-4 text-europe" />
-            <span className="sr-only">Année :</span>
-            {v.annee}
-          </li>
-          <li className="flex items-center gap-2">
-            <Gauge aria-hidden className="size-4 text-europe" />
-            <span className="sr-only">Kilométrage :</span>
-            {formatKm(v.kilometrage)}
-          </li>
-          <li className="flex items-center gap-2">
-            <Fuel aria-hidden className="size-4 text-europe" />
-            <span className="sr-only">Carburant :</span>
-            {v.carburant}
-          </li>
-          <li className="flex items-center gap-2">
-            <Cog aria-hidden className="size-4 text-europe" />
-            <span className="sr-only">Boîte :</span>
-            {v.boite}
-          </li>
+        {/* Prix + kilométrage : les deux chiffres qu'on cherche en premier */}
+        <dl className="mt-5 grid grid-cols-2 gap-px overflow-hidden rounded-lg bg-ligne ring-1 ring-ligne">
+          <div className="bg-white p-3">
+            <dt className="label-mono text-[0.68rem] text-muted">Prix</dt>
+            <dd className="mt-1 font-xwide text-[1.45rem] leading-none tabular-nums text-europe">{formatPrice(v.prix)}</dd>
+          </div>
+          <div className="bg-white p-3">
+            <dt className="label-mono text-[0.68rem] text-muted">Kilométrage</dt>
+            <dd className="mt-1 font-xwide text-[1.45rem] leading-none tabular-nums text-encre">
+              {formatNumber(v.kilometrage)}
+              <span className="ml-1 font-sans text-sm font-semibold text-muted">km</span>
+            </dd>
+          </div>
+        </dl>
+        {v.notes?.prix && (
+          <p className="relative z-20 mt-2 text-xs">
+            <NoteMarker note={v.notes.prix} short="TTC ou HT" />
+          </p>
+        )}
+
+        <ul className="mt-4 flex flex-wrap gap-1.5 text-sm">
+          {[v.carburant, v.boite, `${v.puissance} ch`, v.carrosserie].filter(Boolean).map((chip) => (
+            <li key={chip} className="rounded-full bg-beton px-2.5 py-1 font-medium text-anthracite">
+              {chip}
+              {chip === `${v.puissance} ch` && v.notes?.puissance && (
+                <NoteMarker note={v.notes.puissance} short="puissance" className="ml-1.5 !text-[0.68rem]" />
+              )}
+            </li>
+          ))}
         </ul>
 
-        <div className="mt-5 flex items-end justify-between gap-3 border-t border-ligne pt-4">
-          <p>
-            <span className="block font-display text-3xl font-bold leading-none text-europe">{formatPrice(v.prix)}</span>
-            {v.prixHT !== undefined && (
-              <span className="mt-1 block text-sm text-muted">soit {formatPrice(v.prixHT)} HT</span>
-            )}
-          </p>
+        <div className="mt-auto flex items-center justify-between pt-5">
+          <span className="label-mono text-encre">Voir la fiche</span>
           <span
             aria-hidden
-            className="flex size-10 items-center justify-center rounded-full bg-europe-50 text-europe transition-colors group-hover:bg-europe group-hover:text-white"
+            className="flex size-10 items-center justify-center rounded-full bg-encre text-white transition-[background-color,transform] duration-300 group-hover:rotate-45 group-hover:bg-or group-hover:text-encre"
           >
-            <ArrowRight className="size-5 transition-transform group-hover:translate-x-0.5" />
+            <ArrowUpRight className="size-5" />
           </span>
         </div>
       </div>
@@ -98,27 +149,18 @@ export function VehicleCard({ vehicle: v }: { vehicle: Vehicle }) {
 /** Emplacement de carte vide (aucun véhicule inventé). */
 export function VehicleSlot({ index }: { index: number }) {
   return (
-    <div
-      aria-hidden
-      className="flex h-full flex-col overflow-hidden rounded-lg border border-dashed border-ligne bg-white"
-    >
-      <div className="relative flex aspect-[4/3] items-center justify-center bg-beton">
-        <div className="absolute inset-0 opacity-60 [background-image:repeating-linear-gradient(135deg,#dde2ea_0_1px,transparent_1px_14px)]" />
-        <Car className="relative size-14 text-muted/40" strokeWidth={1.1} />
-        <span className="absolute top-3 left-3 font-display text-sm font-bold uppercase tracking-[0.18em] text-muted/70">
-          Emplacement {index}
-        </span>
+    <div aria-hidden className="flex h-full flex-col overflow-hidden rounded-xl border border-dashed border-ligne bg-white">
+      <div className="checker-faint relative flex aspect-[4/3] items-center justify-center bg-nuit">
+        <Car className="relative size-14 text-white/30" strokeWidth={1.1} />
+        <span className="label-mono absolute top-3 left-3 text-white/60">Emplacement {String(index).padStart(2, "0")}</span>
       </div>
       <div className="space-y-3 p-5">
         <div className="h-5 w-2/3 rounded bg-beton" />
         <div className="h-4 w-1/2 rounded bg-beton" />
         <div className="grid grid-cols-2 gap-2 pt-2">
-          <div className="h-4 rounded bg-beton" />
-          <div className="h-4 rounded bg-beton" />
-          <div className="h-4 rounded bg-beton" />
-          <div className="h-4 rounded bg-beton" />
+          <div className="h-10 rounded bg-beton" />
+          <div className="h-10 rounded bg-beton" />
         </div>
-        <div className="h-8 w-1/3 rounded bg-beton" />
       </div>
     </div>
   );

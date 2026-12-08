@@ -1,15 +1,19 @@
 @import "tailwindcss";
 
 /* ==========================================================================
-   Palette Europarts : tirée du logo (à affiner à la pipette sur le fichier HD)
-   Contrastes vérifiés (WCAG AA) :
-   - blanc sur bleu nuit ........ 13,2:1
-   - bleu nuit sur or ............ 6,4:1   (boutons d'action)
-   - bleu Europarts sur blanc .... 6,1:1
-   - blanc sur bleu Europarts .... 6,1:1
-   - blanc sur rouge France ...... 5,0:1   (petits badges)
-   - gris muted sur gris béton ... 5,7:1
-   Interdit : texte blanc sur or (2,2:1).
+   EUROPARTS FRANCE · DIRECTION ARTISTIQUE « GRILLE DE DÉPART »
+   --------------------------------------------------------------------------
+   Le logo porte des drapeaux à damier et une couronne de laurier : un
+   vocabulaire de course et de podium. Le site se lit comme un programme de
+   course / une fiche technique : sections numérotées, numéros de course,
+   données en police mono, damier comme langage de mouvement.
+
+   Palette (issue du logo). Contrastes vérifiés (WCAG AA) :
+   - blanc sur nuit ............. 13,2:1   - nuit sur or ............ 6,4:1
+   - bleu roi sur blanc ......... 6,1:1    - blanc sur bleu roi ..... 6,1:1
+   - or sur nuit-950 ............ 7,6:1    - blanc sur rouge ........ 5,0:1
+   - muted sur béton ............ 5,7:1    - encre sur blanc ........ 18:1
+   Interdit : texte blanc sur or (2,2:1), or sur blanc (2,2:1).
    ========================================================================== */
 @theme {
   --color-europe: #1f5fbf;
@@ -17,11 +21,15 @@
   --color-europe-100: #dbe6f7;
   --color-europe-50: #eef3fb;
   --color-nuit: #0f2f5f;
-  --color-nuit-950: #0a2246;
+  --color-nuit-900: #0c2650;
+  --color-nuit-950: #081b3a;
+  --color-encre: #0d1420;
   --color-or: #f5a300;
   --color-or-400: #ffb627;
+  --color-or-100: #fff1d1;
   --color-rouge: #d62828;
   --color-beton: #f1f3f6;
+  --color-asphalte: #e5e9ef;
   --color-ligne: #dde2ea;
   --color-anthracite: #2b2f36;
   --color-muted: #59606b;
@@ -29,11 +37,41 @@
   --color-ouvert: #1a8048;
 
   --ease-soft: cubic-bezier(0.2, 0.7, 0.2, 1);
+  --ease-snap: cubic-bezier(0.7, 0, 0.2, 1);
 }
 
 @theme inline {
-  --font-sans: var(--font-barlow), ui-sans-serif, system-ui, sans-serif;
-  --font-display: var(--font-barlow-condensed), "Arial Narrow", ui-sans-serif, sans-serif;
+  --font-sans: var(--font-archivo), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-archivo), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-plex-mono), ui-monospace, "SFMono-Regular", Menlo, monospace;
+}
+
+/* Largeurs de la police variable Archivo (axe wdth 62 → 125) */
+@utility font-wide {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-variation-settings: "wdth" 115;
+  letter-spacing: -0.012em;
+}
+@utility font-xwide {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-variation-settings: "wdth" 125;
+  letter-spacing: -0.02em;
+}
+@utility font-narrow {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-variation-settings: "wdth" 72;
+  letter-spacing: -0.005em;
+}
+/* Étiquettes techniques : mono, petites capitales espacées */
+@utility label-mono {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
 }
 
 /* --- Base ----------------------------------------------------------------- */
@@ -46,23 +84,22 @@
   body {
     font-size: 1.0625rem;
     line-height: 1.6;
+    font-variation-settings: "wdth" 100;
   }
   [id] {
     scroll-margin-top: 6.5rem;
   }
   ::selection {
-    background: var(--color-europe-100);
-    color: var(--color-nuit);
+    background: var(--color-or);
+    color: var(--color-encre);
   }
-
-  /* Focus visible bien marqué au clavier, jamais à la souris */
   :focus-visible {
     outline: 3px solid var(--color-europe);
     outline-offset: 3px;
     border-radius: 4px;
   }
   .on-dark :focus-visible {
-    outline-color: #ffffff;
+    outline-color: var(--color-or);
   }
   :focus:not(:focus-visible) {
     outline: none;
@@ -75,21 +112,78 @@
   background: var(--color-marker);
   color: #000;
   font-family: var(--font-sans);
+  font-variation-settings: "wdth" 100;
   font-weight: 700;
-  font-size: 0.82em;
+  font-size: 0.8rem;
   letter-spacing: 0;
   text-transform: none;
-  line-height: 1.5;
-  padding: 0.1em 0.4em;
+  line-height: 1.55;
+  padding: 0.12em 0.42em;
   border-radius: 3px;
   box-decoration-break: clone;
   -webkit-box-decoration-break: clone;
-  box-shadow: 0 0 0 1px rgb(0 0 0 / 0.12);
+  box-shadow: 0 0 0 1px rgb(0 0 0 / 0.14);
 }
 
-/* --- Damier (motif des drapeaux du logo) : une seule utilisation forte ---- */
+/* ==========================================================================
+   DAMIER
+   ========================================================================== */
 .checker {
-  background: repeating-conic-gradient(#111418 0 25%, #ffffff 0 50%) 0 0 / 20px 20px;
+  background: repeating-conic-gradient(var(--color-encre) 0 25%, #fff 0 50%) 0 0 / var(--ck-size, 20px)
+    var(--ck-size, 20px);
+}
+.checker-faint {
+  background: repeating-conic-gradient(rgb(255 255 255 / 0.07) 0 25%, transparent 0 50%) 0 0 / 28px 28px;
+}
+
+/* Révélation « drapeau à damier » : les cases noires se remplissent,
+   puis les cases blanches. Masque en 4 couches piloté par 2 propriétés. */
+@property --ck-a {
+  syntax: "<length>";
+  inherits: false;
+  initial-value: 0px;
+}
+@property --ck-b {
+  syntax: "<length>";
+  inherits: false;
+  initial-value: 0px;
+}
+@keyframes checker-in {
+  0% {
+    --ck-a: 0px;
+    --ck-b: 0px;
+    -webkit-mask-image: var(--ck-mask);
+    mask-image: var(--ck-mask);
+  }
+  55% {
+    --ck-a: var(--ck, 32px);
+    --ck-b: 0px;
+  }
+  99.9% {
+    --ck-a: var(--ck, 32px);
+    --ck-b: var(--ck, 32px);
+    -webkit-mask-image: var(--ck-mask);
+    mask-image: var(--ck-mask);
+  }
+  100% {
+    --ck-a: var(--ck, 32px);
+    --ck-b: var(--ck, 32px);
+    -webkit-mask-image: none;
+    mask-image: none;
+  }
+}
+.ck-mask,
+.reveal-ck,
+.checker-in,
+::view-transition-new(.page-enter) {
+  --ck-mask: conic-gradient(from 90deg at var(--ck-a) var(--ck-a), #0000 75%, #000 0),
+    conic-gradient(from 90deg at var(--ck-a) var(--ck-a), #0000 75%, #000 0),
+    conic-gradient(from 90deg at var(--ck-b) var(--ck-b), #0000 75%, #000 0),
+    conic-gradient(from 90deg at var(--ck-b) var(--ck-b), #0000 75%, #000 0);
+  -webkit-mask-size: calc(var(--ck, 32px) * 2) calc(var(--ck, 32px) * 2);
+  mask-size: calc(var(--ck, 32px) * 2) calc(var(--ck, 32px) * 2);
+  -webkit-mask-position: 0 0, var(--ck, 32px) var(--ck, 32px), var(--ck, 32px) 0, 0 var(--ck, 32px);
+  mask-position: 0 0, var(--ck, 32px) var(--ck, 32px), var(--ck, 32px) 0, 0 var(--ck, 32px);
 }
 
 /* --- Lien d'évitement ----------------------------------------------------- */
@@ -98,21 +192,23 @@
   left: 1rem;
   top: -100px;
   z-index: 100;
-  background: var(--color-nuit);
+  background: var(--color-encre);
   color: #fff;
   padding: 0.75rem 1rem;
-  border-radius: 8px;
+  border-radius: 6px;
   font-weight: 600;
 }
 .skip-link:focus {
   top: 1rem;
 }
 
-/* --- Animations discrètes ------------------------------------------------- */
+/* ==========================================================================
+   MOUVEMENT
+   ========================================================================== */
 @keyframes rise-in {
   from {
     opacity: 0;
-    transform: translateY(18px);
+    transform: translateY(22px);
   }
   to {
     opacity: 1;
@@ -127,49 +223,141 @@
     opacity: 1;
   }
 }
-@keyframes checker-slide {
+@keyframes line-up {
+  from {
+    transform: translateY(105%);
+  }
+  to {
+    transform: none;
+  }
+}
+@keyframes flag-run {
   from {
     background-position: 0 0;
   }
   to {
-    background-position: 40px 0;
+    background-position: calc(var(--ck-size, 20px) * 2) 0;
+  }
+}
+@keyframes marquee {
+  to {
+    transform: translateX(-50%);
+  }
+}
+@keyframes needle-drop {
+  0% {
+    transform: rotate(70deg);
+  }
+  55% {
+    transform: rotate(-58deg);
+  }
+  70% {
+    transform: rotate(-48deg);
+  }
+  100% {
+    transform: rotate(-62deg);
+  }
+}
+@keyframes blink {
+  50% {
+    opacity: 0.25;
   }
 }
 
 .hero-in {
-  animation: rise-in 0.8s var(--ease-soft) both;
+  animation: rise-in 0.9s var(--ease-soft) both;
+  animation-delay: var(--delay, 0ms);
+}
+.line-mask {
+  display: block;
+  overflow: hidden;
+  padding-bottom: 0.06em;
+  margin-bottom: -0.06em;
+}
+.line-in {
+  display: block;
+  animation: line-up 0.95s var(--ease-snap) both;
   animation-delay: var(--delay, 0ms);
 }
 .fade-in {
   animation: fade-in 0.6s ease both;
 }
-.checker-animated {
-  animation: checker-slide 1.6s linear 1 both;
+.checker-in {
+  animation: checker-in 0.9s var(--ease-snap) both;
+  animation-delay: var(--delay, 0ms);
+}
+.flag-run {
+  animation: flag-run 2.4s linear infinite;
+}
+.marquee-track {
+  animation: marquee var(--marquee-duration, 38s) linear infinite;
+}
+.marquee:hover .marquee-track,
+.marquee:focus-within .marquee-track {
+  animation-play-state: paused;
 }
 
-/* Apparition au défilement, sans JavaScript (navigateurs compatibles).
+/* Apparitions au défilement, sans JavaScript (navigateurs compatibles).
    Ailleurs, le contenu est simplement affiché. */
 @supports (animation-timeline: view()) {
-  .reveal {
-    animation: rise-in linear both;
-    animation-timeline: view();
-    animation-range: entry 0% entry 45%;
-  }
-  /* En-tête : une ombre apparaît dès qu'on fait défiler la page */
-  .header-elevate {
-    animation: header-elevate linear both;
-    animation-timeline: scroll(root);
-    animation-range: 0 140px;
-  }
-  @keyframes header-elevate {
-    to {
-      box-shadow: 0 10px 30px -18px rgb(15 47 95 / 0.45);
+  @media (prefers-reduced-motion: no-preference) {
+    .reveal {
+      animation: rise-in linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 45%;
+    }
+    .reveal-ck {
+      animation: checker-in linear both;
+      animation-timeline: view();
+      animation-range: entry 10% entry 85%;
+    }
+    .header-elevate {
+      animation: header-elevate linear both;
+      animation-timeline: scroll(root);
+      animation-range: 0 140px;
+    }
+    @keyframes header-elevate {
+      to {
+        box-shadow: 0 12px 32px -20px rgb(8 27 58 / 0.55);
+      }
+    }
+    .scroll-progress {
+      animation: grow-x linear both;
+      animation-timeline: scroll(root);
+    }
+    @keyframes grow-x {
+      from {
+        transform: scaleX(0);
+      }
+      to {
+        transform: scaleX(1);
+      }
     }
   }
 }
 
-/* Fenêtre du menu mobile */
-dialog.mobile-menu {
+/* Transitions de page (View Transitions) : la nouvelle page s'ouvre en damier */
+::view-transition-new(.page-enter) {
+  --ck: 56px;
+  animation: checker-in 640ms var(--ease-snap) both;
+}
+::view-transition-old(.page-exit) {
+  animation: page-out 320ms ease-in both;
+}
+@keyframes page-out {
+  to {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+}
+/* Image de véhicule : la vignette se transforme en photo principale */
+::view-transition-group(.morph) {
+  animation-duration: 480ms;
+  animation-timing-function: var(--ease-snap);
+}
+
+/* Fenêtres (menu mobile, filtres, visionneuse) */
+dialog.sheet {
   max-height: none;
   max-width: none;
   height: 100dvh;
@@ -178,16 +366,17 @@ dialog.mobile-menu {
   padding: 0;
   border: 0;
 }
-dialog.mobile-menu[open] {
-  animation: menu-in 0.32s var(--ease-soft) both;
+dialog.sheet[open] {
+  animation: sheet-in 0.36s var(--ease-soft) both;
 }
-dialog.mobile-menu::backdrop {
-  background: rgb(10 34 70 / 0.55);
+dialog.sheet::backdrop,
+dialog.lightbox::backdrop {
+  background: rgb(8 27 58 / 0.6);
   animation: fade-in 0.3s ease both;
 }
-@keyframes menu-in {
+@keyframes sheet-in {
   from {
-    transform: translateX(32px);
+    transform: translateX(40px);
     opacity: 0;
   }
   to {
@@ -195,8 +384,21 @@ dialog.mobile-menu::backdrop {
     opacity: 1;
   }
 }
+dialog.lightbox {
+  max-height: none;
+  max-width: none;
+  width: 100vw;
+  height: 100dvh;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: var(--color-encre);
+}
+dialog.lightbox[open] {
+  animation: fade-in 0.25s ease both;
+}
 
-/* Révélation douce des champs conditionnels du formulaire */
+/* Champs conditionnels du formulaire */
 .collapse-grid {
   display: grid;
   grid-template-rows: 0fr;
@@ -208,9 +410,16 @@ dialog.mobile-menu::backdrop {
 .collapse-grid > * {
   overflow: hidden;
 }
-/* Fermé : ne crée aucun espace dans la pile du formulaire */
 .collapse-grid[data-open="false"] {
   margin-block: 0;
+}
+
+/* Défilement horizontal sans barre visible (galeries, filtres) */
+.no-scrollbar {
+  scrollbar-width: none;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
 }
 
 /* --- Accessibilité : respect de prefers-reduced-motion -------------------- */
@@ -227,19 +436,31 @@ dialog.mobile-menu::backdrop {
     transition-duration: 0.01ms !important;
   }
   .reveal,
-  .hero-in {
+  .reveal-ck,
+  .hero-in,
+  .line-in,
+  .checker-in,
+  .marquee-track {
     animation: none !important;
     opacity: 1 !important;
     transform: none !important;
+    -webkit-mask-image: none !important;
+    mask-image: none !important;
+  }
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation: none !important;
   }
 }
 
 /* --- Texte long (mentions légales, confidentialité) ----------------------- */
 .prose-legal h2 {
   font-family: var(--font-display);
-  font-weight: 700;
-  font-size: 1.75rem;
-  line-height: 1.1;
+  font-weight: 800;
+  font-variation-settings: "wdth" 115;
+  font-size: 1.5rem;
+  line-height: 1.15;
   text-transform: uppercase;
   color: var(--color-nuit);
   margin-top: 2.75rem;

@@ -1,157 +1,225 @@
 "use client";
 
-import { useMemo, useState } from "react";
-import { RotateCcw, SlidersHorizontal } from "lucide-react";
+import { useMemo, useRef, useState } from "react";
+import { RotateCcw, SlidersHorizontal, X } from "lucide-react";
 import type { Categorie, Vehicle } from "@/lib/types";
 import { formatPrice } from "@/lib/format";
 import { VehicleCard } from "@/components/vehicles/VehicleCard";
+import { buttonClasses } from "@/components/ui/Button";
 
 type CatFilter = "tous" | Categorie;
+type Sort = "selection" | "prix-asc" | "prix-desc" | "km-asc" | "annee-desc";
 
-const selectClass =
-  "block h-12 w-full appearance-none rounded-lg border border-ligne bg-white bg-[url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20' fill='none' stroke='%231f5fbf' stroke-width='2' viewBox='0 0 24 24'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E\")] bg-[length:20px] bg-[right_12px_center] bg-no-repeat px-4 pr-10 text-base transition-colors hover:border-europe/50 focus:border-europe focus:ring-[3px] focus:ring-europe/25 focus-visible:outline-none";
+const SORTS: { value: Sort; label: string }[] = [
+  { value: "selection", label: "Notre sélection" },
+  { value: "prix-asc", label: "Prix croissant" },
+  { value: "prix-desc", label: "Prix décroissant" },
+  { value: "km-asc", label: "Kilométrage le plus bas" },
+  { value: "annee-desc", label: "Plus récents" },
+];
 
-/** Filtres simples : catégorie, carburant, boîte, prix maximum. */
+const chip = (active: boolean) =>
+  `inline-flex h-10 shrink-0 items-center gap-2 rounded-full border px-4 text-[0.92rem] font-semibold transition-[background-color,border-color,color] duration-200 ${
+    active ? "border-encre bg-encre text-white" : "border-ligne bg-white text-anthracite hover:border-encre"
+  }`;
+
+/** Filtres simples : catégorie, carburant, boîte, prix maximum, tri. */
 export function VehiclesExplorer({ vehicles, initialCategorie }: { vehicles: Vehicle[]; initialCategorie?: Categorie }) {
+  const priceCeil = useMemo(() => Math.ceil(Math.max(...vehicles.map((v) => v.prix), 0) / 1000) * 1000, [vehicles]);
+  const fuels = useMemo(() => [...new Set(vehicles.map((v) => v.carburant))].sort(), [vehicles]);
+  const gearboxes = useMemo(() => [...new Set(vehicles.map((v) => v.boite))].sort(), [vehicles]);
+
   const [cat, setCat] = useState<CatFilter>(initialCategorie ?? "tous");
   const [carburant, setCarburant] = useState("");
   const [boite, setBoite] = useState("");
-
-  const fuels = useMemo(() => [...new Set(vehicles.map((v) => v.carburant))].sort(), [vehicles]);
-  const gearboxes = useMemo(() => [...new Set(vehicles.map((v) => v.boite))].sort(), [vehicles]);
-  const priceCeil = useMemo(() => {
-    const max = Math.max(...vehicles.map((v) => v.prix), 0);
-    return Math.ceil(max / 1000) * 1000;
-  }, [vehicles]);
   const [prixMax, setPrixMax] = useState(priceCeil);
+  const [sort, setSort] = useState<Sort>("selection");
+  const sheet = useRef<HTMLDialogElement>(null);
 
-  const filtered = vehicles.filter(
-    (v) =>
-      (cat === "tous" || v.categorie === cat) &&
-      (!carburant || v.carburant === carburant) &&
-      (!boite || v.boite === boite) &&
-      v.prix <= prixMax,
-  );
+  const filtered = useMemo(() => {
+    const list = vehicles.filter(
+      (v) =>
+        (cat === "tous" || v.categorie === cat) &&
+        (!carburant || v.carburant === carburant) &&
+        (!boite || v.boite === boite) &&
+        v.prix <= prixMax,
+    );
+    const sorted = [...list];
+    if (sort === "prix-asc") sorted.sort((a, b) => a.prix - b.prix);
+    if (sort === "prix-desc") sorted.sort((a, b) => b.prix - a.prix);
+    if (sort === "km-asc") sorted.sort((a, b) => a.kilometrage - b.kilometrage);
+    if (sort === "annee-desc") sorted.sort((a, b) => b.annee - a.annee);
+    return sorted;
+  }, [vehicles, cat, carburant, boite, prixMax, sort]);
 
-  const isFiltered = cat !== "tous" || carburant || boite || prixMax < priceCeil;
+  const activeCount = (carburant ? 1 : 0) + (boite ? 1 : 0) + (prixMax < priceCeil ? 1 : 0) + (sort !== "selection" ? 1 : 0);
   const reset = () => {
     setCat("tous");
     setCarburant("");
     setBoite("");
     setPrixMax(priceCeil);
+    setSort("selection");
   };
 
-  const cats: { value: CatFilter; label: string }[] = [
-    { value: "tous", label: "Tous" },
-    { value: "voiture", label: "Voitures" },
-    { value: "utilitaire", label: "Utilitaires" },
+  const cats: { value: CatFilter; label: string; count: number }[] = [
+    { value: "tous", label: "Tous", count: vehicles.length },
+    { value: "voiture", label: "Voitures", count: vehicles.filter((v) => v.categorie === "voiture").length },
+    { value: "utilitaire", label: "Utilitaires", count: vehicles.filter((v) => v.categorie === "utilitaire").length },
   ];
+
+  /** Contrôles partagés entre la barre (ordinateur) et la fenêtre de filtres (mobile). */
+  const controls = (prefix: string) => (
+    <>
+      <fieldset>
+        <legend className="label-mono mb-2 text-muted">Énergie</legend>
+        <div className="flex flex-wrap gap-2">
+          {["", ...fuels].map((f) => (
+            <button key={f || "all"} type="button" aria-pressed={carburant === f} onClick={() => setCarburant(f)} className={chip(carburant === f)}>
+              {f || "Toutes"}
+            </button>
+          ))}
+        </div>
+      </fieldset>
+      <fieldset>
+        <legend className="label-mono mb-2 text-muted">Boîte</legend>
+        <div className="flex flex-wrap gap-2">
+          {["", ...gearboxes].map((b) => (
+            <button key={b || "all"} type="button" aria-pressed={boite === b} onClick={() => setBoite(b)} className={chip(boite === b)}>
+              {b || "Toutes"}
+            </button>
+          ))}
+        </div>
+      </fieldset>
+      <div>
+        <label htmlFor={`${prefix}-prix`} className="label-mono mb-2 flex justify-between text-muted">
+          Prix maximum
+          <span className="tabular-nums text-europe">{formatPrice(prixMax)}</span>
+        </label>
+        <input
+          id={`${prefix}-prix`}
+          type="range"
+          min={0}
+          max={priceCeil}
+          step={500}
+          value={prixMax}
+          onChange={(e) => setPrixMax(Number(e.target.value))}
+          aria-valuetext={formatPrice(prixMax)}
+          className="h-10 w-full cursor-pointer accent-europe"
+        />
+      </div>
+      <div>
+        <label htmlFor={`${prefix}-tri`} className="label-mono mb-2 block text-muted">
+          Trier par
+        </label>
+        <select
+          id={`${prefix}-tri`}
+          value={sort}
+          onChange={(e) => setSort(e.target.value as Sort)}
+          className="h-11 w-full rounded-md border border-ligne bg-white px-3 text-[0.95rem] font-medium transition-colors hover:border-encre focus:border-europe focus:ring-[3px] focus:ring-europe/25 focus-visible:outline-none"
+        >
+          {SORTS.map((s) => (
+            <option key={s.value} value={s.value}>
+              {s.label}
+            </option>
+          ))}
+        </select>
+      </div>
+    </>
+  );
 
   return (
     <div>
-      <div className="rounded-xl border border-ligne bg-white p-4 sm:p-6">
-        <div className="mb-4 flex items-center gap-2 font-display text-lg font-bold uppercase tracking-wide text-nuit">
-          <SlidersHorizontal aria-hidden className="size-5 text-europe" />
-          Filtrer
+      {/* --- Barre de filtres (collante sous l'en-tête) ----------------- */}
+      <div className="sticky top-[4.5rem] z-20 -mx-4 border-b border-ligne bg-beton/90 px-4 py-3 backdrop-blur sm:-mx-6 sm:px-6 lg:top-20 lg:mx-0 lg:rounded-xl lg:border lg:bg-white/95 lg:p-5">
+        <div className="flex items-center gap-3">
+          <div role="group" aria-label="Catégorie" className="no-scrollbar -my-1 flex flex-1 gap-2 overflow-x-auto py-1">
+            {cats.map((c) => (
+              <button key={c.value} type="button" aria-pressed={cat === c.value} onClick={() => setCat(c.value)} className={chip(cat === c.value)}>
+                {c.label}
+                <span className={`font-mono text-xs ${cat === c.value ? "text-or" : "text-muted"}`}>{c.count}</span>
+              </button>
+            ))}
+          </div>
+          <button
+            type="button"
+            onClick={() => sheet.current?.showModal()}
+            aria-haspopup="dialog"
+            className="relative inline-flex h-10 shrink-0 items-center gap-2 rounded-full bg-europe px-4 text-[0.92rem] font-semibold text-white transition-colors hover:bg-europe-700 lg:hidden"
+          >
+            <SlidersHorizontal aria-hidden className="size-4" />
+            Filtres
+            {activeCount > 0 && (
+              <span className="flex size-5 items-center justify-center rounded-full bg-or font-mono text-[0.7rem] text-encre">{activeCount}</span>
+            )}
+          </button>
         </div>
-        <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-[auto_1fr_1fr_1.4fr] lg:items-end">
-          <fieldset>
-            <legend className="mb-1.5 text-sm font-semibold text-nuit">Catégorie</legend>
-            <div className="inline-flex w-full rounded-lg bg-beton p-1 lg:w-auto">
-              {cats.map((c) => (
-                <label key={c.value} className="relative flex-1 cursor-pointer">
-                  <input
-                    type="radio"
-                    name="categorie"
-                    value={c.value}
-                    checked={cat === c.value}
-                    onChange={() => setCat(c.value)}
-                    className="peer sr-only"
-                  />
-                  <span className="flex h-10 items-center justify-center rounded-md px-4 font-display font-semibold uppercase tracking-wide text-muted transition-all duration-200 peer-checked:bg-white peer-checked:text-europe peer-checked:shadow-sm peer-focus-visible:ring-[3px] peer-focus-visible:ring-europe/40 hover:text-nuit">
-                    {c.label}
-                  </span>
-                </label>
-              ))}
-            </div>
-          </fieldset>
-
-          <div>
-            <label htmlFor="f-carburant" className="mb-1.5 block text-sm font-semibold text-nuit">
-              Carburant
-            </label>
-            <select id="f-carburant" value={carburant} onChange={(e) => setCarburant(e.target.value)} className={selectClass}>
-              <option value="">Tous</option>
-              {fuels.map((f) => (
-                <option key={f}>{f}</option>
-              ))}
-            </select>
-          </div>
-
-          <div>
-            <label htmlFor="f-boite" className="mb-1.5 block text-sm font-semibold text-nuit">
-              Boîte
-            </label>
-            <select id="f-boite" value={boite} onChange={(e) => setBoite(e.target.value)} className={selectClass}>
-              <option value="">Toutes</option>
-              {gearboxes.map((b) => (
-                <option key={b}>{b}</option>
-              ))}
-            </select>
-          </div>
-
-          <div>
-            <label htmlFor="f-prix" className="mb-1.5 flex justify-between text-sm font-semibold text-nuit">
-              Prix maximum
-              <span className="tabular-nums text-europe">{formatPrice(prixMax)}</span>
-            </label>
-            <input
-              id="f-prix"
-              type="range"
-              min={0}
-              max={priceCeil}
-              step={500}
-              value={prixMax}
-              onChange={(e) => setPrixMax(Number(e.target.value))}
-              aria-valuetext={formatPrice(prixMax)}
-              className="h-12 w-full cursor-pointer accent-europe"
-            />
-          </div>
+        <div className="mt-5 hidden gap-6 border-t border-ligne pt-5 lg:grid lg:grid-cols-[1fr_1fr_1.2fr_1fr] lg:items-start">
+          {controls("bar")}
         </div>
       </div>
 
-      <div className="mt-6 flex items-center justify-between gap-4">
-        <p aria-live="polite" className="font-semibold text-nuit">
-          {filtered.length} véhicule{filtered.length > 1 ? "s" : ""}
+      {/* --- Fenêtre de filtres (mobile) -------------------------------- */}
+      <dialog
+        ref={sheet}
+        aria-label="Filtres et tri"
+        className="sheet bg-white"
+        onClick={(e) => e.target === e.currentTarget && sheet.current?.close()}
+      >
+        <div className="flex h-full flex-col">
+          <div className="flex items-center justify-between border-b border-ligne px-5 py-4">
+            <p className="font-wide text-xl uppercase text-encre">Filtres</p>
+            <button
+              type="button"
+              onClick={() => sheet.current?.close()}
+              className="inline-flex size-11 items-center justify-center rounded-md text-encre hover:bg-beton"
+            >
+              <X aria-hidden className="size-6" />
+              <span className="sr-only">Fermer les filtres</span>
+            </button>
+          </div>
+          <div className="flex-1 space-y-7 overflow-y-auto px-5 py-6">
+            {controls("sheet")}
+          </div>
+          <div className="flex gap-3 border-t border-ligne bg-beton px-5 pt-4 pb-[calc(1rem+env(safe-area-inset-bottom))]">
+            <button type="button" onClick={reset} className={buttonClasses("outline", "md", "flex-1")}>
+              Réinitialiser
+            </button>
+            <button type="button" onClick={() => sheet.current?.close()} className={buttonClasses("primary", "md", "flex-[1.4]")}>
+              Voir {filtered.length} véhicule{filtered.length > 1 ? "s" : ""}
+            </button>
+          </div>
+        </div>
+      </dialog>
+
+      {/* --- Résultats -------------------------------------------------- */}
+      <div className="mt-8 flex items-center justify-between gap-4">
+        <p aria-live="polite" className="font-wide text-lg uppercase text-encre">
+          {filtered.length} <span className="text-muted">véhicule{filtered.length > 1 ? "s" : ""}</span>
         </p>
-        {isFiltered && (
+        {(activeCount > 0 || cat !== "tous") && (
           <button
             type="button"
             onClick={reset}
-            className="inline-flex items-center gap-1.5 rounded-md px-2 py-1 text-sm font-semibold text-europe hover:underline underline-offset-4"
+            className="label-mono inline-flex items-center gap-1.5 rounded-md px-2 py-1 text-europe hover:underline underline-offset-4"
           >
-            <RotateCcw aria-hidden className="size-4" />
-            Réinitialiser les filtres
+            <RotateCcw aria-hidden className="size-3.5" />
+            Réinitialiser
           </button>
         )}
       </div>
 
       {filtered.length > 0 ? (
-        <ul className="mt-6 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+        <ul className="mt-6 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
           {filtered.map((v) => (
             <li key={v.id} className="fade-in">
-              <VehicleCard vehicle={v} />
+              <VehicleCard vehicle={v} index={vehicles.indexOf(v)} eager={vehicles.indexOf(v) < 2} />
             </li>
           ))}
         </ul>
       ) : (
-        <div className="mt-6 rounded-lg border border-dashed border-ligne bg-white p-10 text-center">
-          <p className="font-semibold text-nuit">Aucun véhicule ne correspond à ces critères.</p>
-          <button
-            type="button"
-            onClick={reset}
-            className="mt-3 inline-flex items-center gap-1.5 font-semibold text-europe hover:underline underline-offset-4"
-          >
+        <div className="mt-6 rounded-xl border border-dashed border-ligne bg-white p-10 text-center">
+          <p className="font-semibold text-encre">Aucun véhicule ne correspond à ces critères.</p>
+          <button type="button" onClick={reset} className="mt-3 inline-flex items-center gap-1.5 font-semibold text-europe hover:underline underline-offset-4">
             <RotateCcw aria-hidden className="size-4" />
             Voir tous les véhicules
           </button>

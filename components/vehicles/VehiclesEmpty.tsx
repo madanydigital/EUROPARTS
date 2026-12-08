@@ -1,29 +1,36 @@
 import { Phone, Store } from "lucide-react";
 import { ButtonLink } from "@/components/ui/Button";
+import { FlagMark } from "@/components/ui/SectionHeading";
 import { telHref } from "@/components/contact-bits";
 import { site } from "@/data/site";
 
 export const EMPTY_STOCK_MESSAGE =
   "Notre stock est mis à jour en continu. Consultez nos annonces en cours sur Leboncoin ou appelez-nous.";
 
-/** État vide du stock : message + Leboncoin + appel. */
+/** Encart « stock » : message + Leboncoin + appel. Sert d'état vide, ou de rappel sous la liste. */
 export function VehiclesEmpty({ compact = false }: { compact?: boolean }) {
   return (
     <div
-      className={`reveal rounded-xl border border-ligne bg-white text-center ${
-        compact ? "p-6 sm:p-8" : "p-8 shadow-[0_30px_60px_-45px_rgb(15_47_95/0.5)] sm:p-12"
+      className={`reveal on-dark relative overflow-hidden rounded-2xl bg-nuit text-white ${
+        compact ? "p-6 sm:p-10" : "p-8 shadow-[0_40px_80px_-50px_rgb(8_27_58/0.8)] sm:p-12"
       }`}
     >
-      <p className={`mx-auto max-w-xl text-pretty font-medium text-nuit ${compact ? "text-lg" : "text-xl sm:text-2xl"}`}>
-        {EMPTY_STOCK_MESSAGE}
-      </p>
-      <div className="mt-7 flex flex-col justify-center gap-3 sm:flex-row">
-        <ButtonLink href={site.social.leboncoin} icon={Store}>
-          Nos annonces Leboncoin
-        </ButtonLink>
-        <ButtonLink href={telHref} variant="outline" icon={Phone}>
-          Nous appeler
-        </ButtonLink>
+      <div aria-hidden className="checker-faint pointer-events-none absolute inset-0 [mask-image:linear-gradient(to_left,#000,transparent_70%)]" />
+      <div className="relative flex flex-col gap-7 md:flex-row md:items-center md:justify-between">
+        <div className="max-w-xl">
+          <p className="label-mono flex items-center gap-2 text-or">
+            <FlagMark tone="dark" /> Stock en mouvement
+          </p>
+          <p className={`mt-3 text-pretty font-medium ${compact ? "text-lg" : "text-xl sm:text-2xl"}`}>{EMPTY_STOCK_MESSAGE}</p>
+        </div>
+        <div className="flex shrink-0 flex-col gap-3 sm:flex-row">
+          <ButtonLink href={site.social.leboncoin} icon={Store}>
+            Annonces Leboncoin
+          </ButtonLink>
+          <ButtonLink href={telHref} variant="outline-light" icon={Phone}>
+            Nous appeler
+          </ButtonLink>
+        </div>
       </div>
     </div>
   );

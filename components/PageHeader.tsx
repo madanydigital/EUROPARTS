@@ -6,75 +6,87 @@ import { Eyebrow } from "@/components/ui/SectionHeading";
 
 type Crumb = { href: string; label: string };
 
-/** En-tête des pages intérieures : fil d'Ariane, titre, introduction. */
+/**
+ * En-tête des pages intérieures, façon panneau de stand :
+ * numéro de page géant en filigrane, titre étendu qui monte ligne par ligne,
+ * fine bande à damier en défilement en bas.
+ */
 export function PageHeader({
   title,
   eyebrow,
+  index,
   intro,
   crumbs = [],
   children,
 }: {
   title: ReactNode;
   eyebrow?: string;
+  /** Numéro affiché en filigrane, ex. "02" */
+  index?: string;
   intro?: ReactNode;
   crumbs?: Crumb[];
   children?: ReactNode;
 }) {
+  const d = (ms: number) => ({ ["--delay" as string]: `${ms}ms` });
   return (
-    <section className="on-dark relative overflow-hidden bg-nuit text-white">
-      {/* Trame fine, rappel discret des lignes de marquage routier */}
-      <div
-        aria-hidden
-        className="pointer-events-none absolute inset-0 opacity-[0.06] [background-image:repeating-linear-gradient(115deg,#fff_0_1px,transparent_1px_22px)]"
-      />
-      <Container className="relative py-12 sm:py-16 lg:py-20">
-        <nav aria-label="Fil d'Ariane" className="hero-in mb-6 text-sm text-white/75">
-          <ol className="flex flex-wrap items-center gap-1.5">
+    <section className="on-dark relative overflow-hidden bg-nuit-950 text-white">
+      <div aria-hidden className="checker-faint pointer-events-none absolute inset-y-0 right-0 w-2/3 [mask-image:linear-gradient(to_left,#000_10%,transparent)]" />
+      {index && (
+        <span
+          aria-hidden
+          className="pointer-events-none absolute -right-4 -bottom-10 font-xwide text-[11rem] leading-none text-transparent select-none [-webkit-text-stroke:1.5px_rgb(255_255_255/0.14)] sm:text-[16rem] lg:-bottom-16 lg:text-[22rem]"
+        >
+          {index}
+        </span>
+      )}
+      <Container className="relative py-12 sm:py-16 lg:py-24">
+        <nav aria-label="Fil d'Ariane" className="hero-in label-mono mb-8 text-white/70">
+          <ol className="flex flex-wrap items-center gap-2">
             <li>
-              <Link href="/" className="hover:text-white hover:underline underline-offset-4">
+              <Link href="/" className="hover:text-white">
                 Accueil
               </Link>
             </li>
             {crumbs.map((c) => (
-              <li key={c.href} className="flex items-center gap-1.5">
-                <ChevronRight aria-hidden className="size-4 text-white/50" />
-                <Link href={c.href} className="hover:text-white hover:underline underline-offset-4">
+              <li key={c.href} className="flex items-center gap-2">
+                <ChevronRight aria-hidden className="size-3.5 text-white/50" />
+                <Link href={c.href} className="hover:text-white">
                   {c.label}
                 </Link>
               </li>
             ))}
-            <li className="flex items-center gap-1.5" aria-current="page">
-              <ChevronRight aria-hidden className="size-4 text-white/50" />
-              <span className="text-white">{typeof title === "string" ? title : eyebrow}</span>
+            <li className="flex items-center gap-2" aria-current="page">
+              <ChevronRight aria-hidden className="size-3.5 text-white/50" />
+              <span className="text-white">{eyebrow ?? (typeof title === "string" ? title : "")}</span>
             </li>
           </ol>
         </nav>
         {eyebrow && (
-          <div className="hero-in" style={{ ["--delay" as string]: "60ms" }}>
-            <Eyebrow tone="dark">{eyebrow}</Eyebrow>
+          <div className="hero-in" style={d(60)}>
+            <Eyebrow index={index} tone="dark">
+              {eyebrow}
+            </Eyebrow>
           </div>
         )}
-        <h1
-          className="hero-in mt-3 max-w-4xl text-balance font-display text-[2.75rem] font-bold uppercase leading-[0.92] sm:text-6xl lg:text-7xl"
-          style={{ ["--delay" as string]: "120ms" }}
-        >
-          {title}
+        <h1 className="mt-5 max-w-5xl text-balance font-wide text-[2.6rem] uppercase leading-[0.92] sm:text-6xl lg:text-[5.2rem]">
+          <span className="line-mask">
+            <span className="line-in" style={d(120)}>
+              {title}
+            </span>
+          </span>
         </h1>
         {intro && (
-          <p
-            className="hero-in mt-5 max-w-2xl text-pretty text-lg text-white/85 sm:text-xl"
-            style={{ ["--delay" as string]: "200ms" }}
-          >
+          <p className="hero-in mt-6 max-w-2xl text-pretty text-lg text-white/80 sm:text-xl" style={d(220)}>
             {intro}
           </p>
         )}
         {children && (
-          <div className="hero-in mt-8" style={{ ["--delay" as string]: "280ms" }}>
+          <div className="hero-in mt-9" style={d(300)}>
             {children}
           </div>
         )}
       </Container>
-      <div aria-hidden className="h-1 bg-europe" />
+      <div aria-hidden className="checker flag-run h-3" style={{ ["--ck-size" as string]: "12px" }} />
     </section>
   );
 }

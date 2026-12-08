@@ -9,6 +9,7 @@ const numberFormatter = new Intl.NumberFormat("fr-FR");
 
 export const formatPrice = (n: number) => priceFormatter.format(n);
 export const formatKm = (n: number) => `${numberFormatter.format(n)} km`;
+export const formatNumber = (n: number) => numberFormatter.format(n);
 
 /** "08:30" -> "8h30" */
 export function formatTime(t: string): string {

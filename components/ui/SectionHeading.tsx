@@ -1,31 +1,49 @@
 import type { ReactNode } from "react";
 
-type Props = {
-  eyebrow?: string;
-  title: ReactNode;
-  description?: ReactNode;
-  id?: string;
-  align?: "left" | "center";
-  tone?: "light" | "dark";
-  as?: "h1" | "h2";
-  className?: string;
-};
+type Tone = "light" | "dark";
 
-export function Eyebrow({ children, tone = "light" }: { children: ReactNode; tone?: "light" | "dark" }) {
+/** Petit drapeau à damier 2 × 2, signature graphique des étiquettes. */
+export function FlagMark({ className = "", tone = "light" }: { className?: string; tone?: Tone }) {
+  const a = tone === "dark" ? "#ffffff" : "var(--color-encre)";
   return (
-    <p
-      className={`inline-flex items-center gap-3 text-sm font-semibold uppercase tracking-[0.2em] ${
-        tone === "dark" ? "text-white/80" : "text-europe"
-      }`}
-    >
-      <span aria-hidden className={`h-0.5 w-7 rounded-full ${tone === "dark" ? "bg-white/60" : "bg-europe"}`} />
+    <svg aria-hidden viewBox="0 0 10 10" className={`size-2.5 shrink-0 ${className}`}>
+      <rect width="5" height="5" fill={a} />
+      <rect x="5" y="5" width="5" height="5" fill={a} />
+      <rect x="5" width="5" height="5" fill="none" />
+    </svg>
+  );
+}
+
+/** Étiquette de section façon programme de course : « 02 — Nos services ». */
+export function Eyebrow({ children, index, tone = "light" }: { children: ReactNode; index?: string; tone?: Tone }) {
+  return (
+    <p className={`label-mono flex items-center gap-3 ${tone === "dark" ? "text-white/80" : "text-europe"}`}>
+      {index ? (
+        <span className={`font-semibold ${tone === "dark" ? "text-or" : "text-encre"}`}>{index}</span>
+      ) : (
+        <FlagMark tone={tone} />
+      )}
+      <span aria-hidden className={`h-px w-8 ${tone === "dark" ? "bg-white/40" : "bg-europe/40"}`} />
       {children}
     </p>
   );
 }
 
+type Props = {
+  eyebrow?: string;
+  index?: string;
+  title: ReactNode;
+  description?: ReactNode;
+  id?: string;
+  align?: "left" | "center";
+  tone?: Tone;
+  as?: "h1" | "h2";
+  className?: string;
+};
+
 export function SectionHeading({
   eyebrow,
+  index,
   title,
   description,
   id,
@@ -35,18 +53,24 @@ export function SectionHeading({
   className = "",
 }: Props) {
   return (
-    <div className={`${align === "center" ? "mx-auto text-center" : ""} max-w-2xl ${className}`}>
-      {eyebrow && <Eyebrow tone={tone}>{eyebrow}</Eyebrow>}
+    <div className={`${align === "center" ? "mx-auto text-center [&_p]:justify-center" : ""} max-w-3xl ${className}`}>
+      {eyebrow && (
+        <Eyebrow index={index} tone={tone}>
+          {eyebrow}
+        </Eyebrow>
+      )}
       <Tag
         id={id}
-        className={`mt-3 text-balance font-display text-[2.35rem] font-bold uppercase leading-[0.95] tracking-[-0.005em] sm:text-5xl ${
-          tone === "dark" ? "text-white" : "text-nuit"
+        className={`mt-4 text-balance font-wide text-[2.1rem] uppercase leading-[0.95] sm:text-5xl lg:text-[3.6rem] ${
+          tone === "dark" ? "text-white" : "text-encre"
         }`}
       >
         {title}
       </Tag>
       {description && (
-        <p className={`mt-4 text-pretty text-lg ${tone === "dark" ? "text-white/85" : "text-muted"}`}>{description}</p>
+        <p className={`mt-5 max-w-2xl text-pretty text-lg ${tone === "dark" ? "text-white/80" : "text-muted"}`}>
+          {description}
+        </p>
       )}
     </div>
   );

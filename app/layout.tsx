@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Barlow, Barlow_Condensed } from "next/font/google";
+import { Archivo, IBM_Plex_Mono } from "next/font/google";
 import "./globals.css";
 import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
@@ -8,17 +8,20 @@ import { TestBanner } from "@/components/layout/TestBanner";
 import { JsonLd } from "@/components/JsonLd";
 import { isLive, siteUrl } from "@/lib/seo";
 
-const barlow = Barlow({
+// Archivo variable : l'axe de largeur (wdth) donne à la fois les titres étendus
+// « livrée de course » et les titres étroits, avec une seule police.
+const archivo = Archivo({
   subsets: ["latin"],
-  weight: ["400", "500", "600"],
-  variable: "--font-barlow",
+  axes: ["wdth"],
+  variable: "--font-archivo",
   display: "swap",
 });
 
-const barlowCondensed = Barlow_Condensed({
+// Données techniques : kilométrage, références, numérotation des sections
+const plexMono = IBM_Plex_Mono({
   subsets: ["latin"],
-  weight: ["600", "700"],
-  variable: "--font-barlow-condensed",
+  weight: ["400", "500", "600"],
+  variable: "--font-plex-mono",
   display: "swap",
 });
 
@@ -48,13 +51,13 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#0f2f5f",
+  themeColor: "#081b3a",
   colorScheme: "light",
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="fr" className={`${barlow.variable} ${barlowCondensed.variable}`}>
+    <html lang="fr" className={`${archivo.variable} ${plexMono.variable}`}>
       <body className="flex min-h-dvh flex-col bg-white pb-[calc(4.75rem+env(safe-area-inset-bottom))] font-sans text-anthracite antialiased md:pb-0">
         <a href="#contenu" className="skip-link">
           Aller au contenu
