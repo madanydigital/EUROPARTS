@@ -1,7 +1,7 @@
 import { Store } from "lucide-react";
 import { site } from "@/data/site";
 import { FacebookIcon, InstagramIcon, YoutubeIcon } from "@/components/icons/Social";
-import { Missing } from "@/components/ui/Marker";
+import { Missing, showMarkers } from "@/components/ui/Marker";
 
 const items = [
   { key: "instagram", label: "Instagram", href: site.social.instagram, Icon: InstagramIcon },
@@ -12,10 +12,12 @@ const items = [
 
 /** Variante compacte (icônes) pour le pied de page, ou détaillée (cartes) pour la page Contact. */
 export function SocialLinks({ variant = "icons", tone = "light" }: { variant?: "icons" | "cards"; tone?: "light" | "dark" }) {
+  // Hors phase de test, les réseaux sans lien ne sont pas affichés
+  const list = showMarkers ? items : items.filter((i) => i.href);
   if (variant === "cards") {
     return (
       <ul className="grid gap-3 sm:grid-cols-2">
-        {items.map(({ key, label, href, Icon }) => (
+        {list.map(({ key, label, href, Icon }) => (
           <li key={key}>
             {href ? (
               <a
@@ -53,7 +55,7 @@ export function SocialLinks({ variant = "icons", tone = "light" }: { variant?: "
   const dark = tone === "dark";
   return (
     <ul className="flex flex-wrap items-center gap-2">
-      {items.map(({ key, label, href, Icon }) =>
+      {list.map(({ key, label, href, Icon }) =>
         href ? (
           <li key={key}>
             <a

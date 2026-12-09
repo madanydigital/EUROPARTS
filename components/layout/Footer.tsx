@@ -69,10 +69,12 @@ export function Footer() {
               <Phone aria-hidden className="mt-1 size-4.5 shrink-0 text-white/50" />
               <PhoneLink className="text-white" />
             </li>
-            <li className="flex gap-3">
-              <Mail aria-hidden className="mt-1 size-4.5 shrink-0 text-white/50" />
-              <EmailLink className="text-white" />
-            </li>
+            {site.email && (
+              <li className="flex gap-3">
+                <Mail aria-hidden className="mt-1 size-4.5 shrink-0 text-white/50" />
+                <EmailLink className="text-white" />
+              </li>
+            )}
           </ul>
         </div>
 

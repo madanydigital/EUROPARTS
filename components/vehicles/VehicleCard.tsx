@@ -4,7 +4,7 @@ import { ViewTransition } from "react";
 import { ArrowUpRight, Camera, Car } from "lucide-react";
 import type { Vehicle } from "@/lib/types";
 import { formatNumber, formatPrice } from "@/lib/format";
-import { Missing, NoteMarker } from "@/components/ui/Marker";
+import { Missing, NoteMarker, showMarkers } from "@/components/ui/Marker";
 import { Odometer } from "@/components/motion/Odometer";
 
 export function GuaranteeBadge({ garantie, className = "" }: { garantie: string | null; className?: string }) {
@@ -43,12 +43,14 @@ export function VehicleCard({ vehicle: v, index = 0, eager = false }: { vehicle:
       <div className="relative aspect-[4/3] overflow-hidden bg-asphalte">
         {photo ? (
           <ViewTransition name={`vh-${v.id}`} share="morph" default="none">
-            <div className="reveal-ck absolute inset-0">
+            <div className="absolute inset-0">
               <Image
                 src={photo}
                 alt={`${name} ${v.version}`}
                 fill
                 preload={eager}
+                // Photo chargée tout de suite (pas de chargement différé ni d'animation d'apparition)
+                loading={eager ? undefined : "eager"}
                 sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"
                 className="object-cover transition-transform duration-[900ms] ease-[var(--ease-soft)] group-hover:scale-[1.05]"
               />
@@ -119,7 +121,7 @@ export function VehicleCard({ vehicle: v, index = 0, eager = false }: { vehicle:
             </dd>
           </div>
         </dl>
-        {v.notes?.prix && (
+        {showMarkers && v.notes?.prix && (
           <p className="relative z-20 mt-2 text-xs">
             <NoteMarker note={v.notes.prix} short="TTC ou HT" />
           </p>

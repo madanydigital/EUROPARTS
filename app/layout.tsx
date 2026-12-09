@@ -5,6 +5,7 @@ import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
 import { MobileCallBar } from "@/components/layout/MobileCallBar";
 import { TestBanner } from "@/components/layout/TestBanner";
+import { showMarkers } from "@/components/ui/Marker";
 import { JsonLd } from "@/components/JsonLd";
 import { isLive, siteUrl } from "@/lib/seo";
 import { vehicles } from "@/data/vehicles";
@@ -70,7 +71,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <a href="#contenu" className="skip-link">
           Aller au contenu
         </a>
-        {!isLive && <TestBanner />}
+        {!isLive && showMarkers && <TestBanner />}
         <Header />
         <main id="contenu" className="flex-1" tabIndex={-1}>
           {children}

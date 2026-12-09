@@ -13,6 +13,7 @@ import { CarteGriseDocs } from "@/components/CarteGriseDocs";
 import { SocialLinks } from "@/components/SocialLinks";
 import { EmailLink, PhoneLink, telHref } from "@/components/contact-bits";
 import { site } from "@/data/site";
+import { showMarkers } from "@/components/ui/Marker";
 import { addressLines, mapsDirectionsUrl } from "@/lib/format";
 import { pageMetadata } from "@/lib/seo";
 import type { Address } from "@/lib/types";
@@ -104,9 +105,11 @@ export default function ContactPage() {
                   ))}
                 </ul>
               </InfoCard>
-              <InfoCard icon={Mail} title="E-mail">
-                <EmailLink className="text-nuit" />
-              </InfoCard>
+              {(site.email || showMarkers) && (
+                <InfoCard icon={Mail} title="E-mail">
+                  <EmailLink className="text-nuit" />
+                </InfoCard>
+              )}
               <InfoCard icon={Clock} title="Horaires">
                 <OpenStatus />
                 <div className="mt-1">

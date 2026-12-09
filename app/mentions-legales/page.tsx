@@ -31,8 +31,12 @@ export default function MentionsLegalesPage() {
             N° de TVA intracommunautaire : {l.vat}
             <br />
             Téléphone : <PhoneLink />
-            <br />
-            E-mail : <EmailLink />
+            {site.email && (
+              <>
+                <br />
+                E-mail : <EmailLink />
+              </>
+            )}
           </p>
 
           <h2>Directeur de la publication</h2>

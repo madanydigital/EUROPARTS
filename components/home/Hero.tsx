@@ -3,7 +3,7 @@ import Link from "next/link";
 import { ArrowRight, ArrowUpRight, Phone } from "lucide-react";
 import { Container } from "@/components/ui/Container";
 import { ButtonLink } from "@/components/ui/Button";
-import { Missing } from "@/components/ui/Marker";
+import { Missing, showMarkers } from "@/components/ui/Marker";
 import { HeroMedia } from "@/components/home/HeroMedia";
 import { OpenStatus } from "@/components/layout/OpenStatus";
 import { telHref } from "@/components/contact-bits";
@@ -88,7 +88,7 @@ export function Hero() {
         )}
 
         <Container className="relative grid grid-cols-[minmax(0,1fr)] gap-12 pt-10 pb-14 sm:pt-14 lg:grid-cols-12 lg:items-end lg:gap-10 lg:pt-20 lg:pb-20">
-          {!site.media.heroVideo && (
+          {!site.media.heroVideo && showMarkers && (
             <div className="lg:absolute lg:top-6 lg:right-8">
               <Missing>vidéo d&apos;ambiance du garage</Missing>
             </div>

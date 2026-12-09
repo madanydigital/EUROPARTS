@@ -3,7 +3,7 @@ import { Camera, Car, Cog, Wrench } from "lucide-react";
 import { PageHeader } from "@/components/PageHeader";
 import { Container } from "@/components/ui/Container";
 import { SectionHeading } from "@/components/ui/SectionHeading";
-import { Missing } from "@/components/ui/Marker";
+import { Missing, showMarkers } from "@/components/ui/Marker";
 import { CtaFinal } from "@/components/CtaFinal";
 import { Odometer } from "@/components/motion/Odometer";
 import { site } from "@/data/site";
@@ -102,7 +102,7 @@ export default function GaragePage() {
         <Container>
           <div className="flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
             <SectionHeading id="galerie-titre" eyebrow="En images" title="Le garage et l'équipe" />
-            {site.media.garagePhotos.some((p) => !p.src) && (
+            {showMarkers && site.media.garagePhotos.some((p) => !p.src) && (
               <p>
                 <Missing>photos de l&apos;atelier et de l&apos;équipe</Missing>
               </p>

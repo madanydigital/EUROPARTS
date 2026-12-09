@@ -556,6 +556,29 @@ html[data-scrolled] .header-elevate {
 .scroll-progress {
   transform: scaleX(var(--scroll, 0));
 }
+/* Ordinateur : au défilement, la barre d'infos se replie et l'en-tête s'affine */
+.header-top {
+  grid-template-rows: 1fr;
+  transition: grid-template-rows 0.45s var(--ease-snap);
+}
+html[data-scrolled] .header-top {
+  grid-template-rows: 0fr;
+}
+@media (min-width: 64rem) {
+  .header-main {
+    transition: height 0.45s var(--ease-snap);
+  }
+  html[data-scrolled] .header-main {
+    height: 4.25rem;
+  }
+  .header-logo {
+    transform-origin: left center;
+    transition: transform 0.45s var(--ease-snap);
+  }
+  html[data-scrolled] .header-logo {
+    transform: scale(0.84);
+  }
+}
 
 /* ==========================================================================
    INTRO « FEUX DE DÉPART » (components/home/LightsOut.tsx)

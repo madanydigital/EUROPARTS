@@ -17,7 +17,7 @@ import {
 import { Container } from "@/components/ui/Container";
 import { ButtonLink } from "@/components/ui/Button";
 import { Eyebrow } from "@/components/ui/SectionHeading";
-import { NoteMarker, ToComplete, ToVerify } from "@/components/ui/Marker";
+import { NoteMarker, ToComplete, ToVerify, showMarkers } from "@/components/ui/Marker";
 import { VehicleGallery } from "@/components/vehicles/VehicleGallery";
 import { EquipmentTabs } from "@/components/vehicles/EquipmentTabs";
 import { GuaranteeBadge, VehicleCard } from "@/components/vehicles/VehicleCard";
@@ -141,7 +141,7 @@ export default async function VehiclePage({ params }: Props) {
       "Puissance",
       <>
         {v.puissance} ch
-        {v.notes?.puissance && (
+        {showMarkers && v.notes?.puissance && (
           <span className="mt-1 block">
             <ToVerify />
           </span>
@@ -154,7 +154,7 @@ export default async function VehiclePage({ params }: Props) {
   const controleTechnique = (
     <>
       {v.controleTechnique ?? (v.notes?.controleTechnique ? "Non renseigné" : "—")}
-      {v.notes?.controleTechnique && (
+      {showMarkers && v.notes?.controleTechnique && (
         <span className="mt-1 block font-normal">
           <NoteMarker note={v.notes.controleTechnique} />
         </span>
@@ -275,7 +275,7 @@ export default async function VehiclePage({ params }: Props) {
           {/* Galerie */}
           <div className="lg:col-span-7">
             <VehicleGallery photos={v.photos} alt={`${name} ${v.version}`} morphName={`vh-${v.id}`} />
-            {(v.notes?.photos || v.notes?.video) && (
+            {showMarkers && (v.notes?.photos || v.notes?.video) && (
               <p className="mt-3 flex flex-wrap gap-2 text-sm">
                 <NoteMarker note={v.notes?.photos} />
                 <NoteMarker note={v.notes?.video} />

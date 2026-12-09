@@ -1,6 +1,6 @@
 import { PageHeader } from "@/components/PageHeader";
 import { Container } from "@/components/ui/Container";
-import { Missing, ToVerify } from "@/components/ui/Marker";
+import { Missing, ToVerify, showMarkers } from "@/components/ui/Marker";
 import { site } from "@/data/site";
 import { addressOneLine } from "@/lib/format";
 import { pageMetadata } from "@/lib/seo";
@@ -67,9 +67,15 @@ export default function ConfidentialitePage() {
             limitation et de portabilité de vos données, ainsi que du droit de retirer votre consentement à tout moment.
           </p>
           <p>
-            Pour les exercer, écrivez-nous :{" "}
-            {l.privacyEmail ? <a href={`mailto:${l.privacyEmail}`}>{l.privacyEmail}</a> : <Missing>e-mail</Missing>}, ou par
-            courrier au siège social indiqué ci-dessus.
+            {l.privacyEmail || showMarkers ? (
+              <>
+                Pour les exercer, écrivez-nous :{" "}
+                {l.privacyEmail ? <a href={`mailto:${l.privacyEmail}`}>{l.privacyEmail}</a> : <Missing>e-mail</Missing>}, ou par
+                courrier au siège social indiqué ci-dessus.
+              </>
+            ) : (
+              <>Pour les exercer, écrivez-nous par courrier au siège social indiqué ci-dessus.</>
+            )}
           </p>
           <p>
             Si vous estimez que vos droits ne sont pas respectés, vous pouvez adresser une réclamation à la CNIL :{" "}

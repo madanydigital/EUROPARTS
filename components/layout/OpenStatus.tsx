@@ -49,7 +49,7 @@ function computeStatus(): { open: boolean; text: string } {
   return { open: false, text: "Fermé" };
 }
 
-export function OpenStatus({ tone = "light" }: { tone?: "light" | "dark" }) {
+export function OpenStatus({ tone = "light", size = "md" }: { tone?: "light" | "dark"; size?: "md" | "sm" }) {
   const [status, setStatus] = useState<ReturnType<typeof computeStatus> | null>(null);
 
   useEffect(() => {
@@ -60,11 +60,13 @@ export function OpenStatus({ tone = "light" }: { tone?: "light" | "dark" }) {
   }, []);
 
   // Rien côté serveur : l'heure dépend du visiteur. Hauteur réservée pour éviter un saut.
-  if (!status) return <span className="inline-block h-8" aria-hidden />;
+  if (!status) return <span className={`inline-block ${size === "sm" ? "h-6" : "h-8"}`} aria-hidden />;
 
   return (
     <span
-      className={`fade-in inline-flex h-8 items-center gap-2 rounded-full px-3 text-sm font-semibold ${
+      className={`fade-in inline-flex items-center gap-2 rounded-full font-semibold ${
+        size === "sm" ? "h-6 px-2.5 text-xs" : "h-8 px-3 text-sm"
+      } ${
         tone === "dark" ? "bg-white/10 text-white" : "bg-white text-nuit ring-1 ring-ligne"
       }`}
     >
