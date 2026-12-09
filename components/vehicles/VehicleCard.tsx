@@ -5,6 +5,7 @@ import { ArrowUpRight, Camera, Car } from "lucide-react";
 import type { Vehicle } from "@/lib/types";
 import { formatNumber, formatPrice } from "@/lib/format";
 import { Missing, NoteMarker } from "@/components/ui/Marker";
+import { Odometer } from "@/components/motion/Odometer";
 
 export function GuaranteeBadge({ garantie, className = "" }: { garantie: string | null; className?: string }) {
   return (
@@ -61,6 +62,7 @@ export function VehicleCard({ vehicle: v, index = 0, eager = false }: { vehicle:
                   className="object-cover opacity-0 transition-opacity duration-500 group-hover:opacity-100"
                 />
               )}
+              <span aria-hidden className="sheen" />
             </div>
           </ViewTransition>
         ) : (
@@ -105,12 +107,14 @@ export function VehicleCard({ vehicle: v, index = 0, eager = false }: { vehicle:
         <dl className="mt-5 grid grid-cols-2 gap-px overflow-hidden rounded-lg bg-ligne ring-1 ring-ligne">
           <div className="bg-white p-3">
             <dt className="label-mono text-[0.68rem] text-muted">Prix</dt>
-            <dd className="mt-1 font-xwide text-[1.45rem] leading-none tabular-nums text-europe">{formatPrice(v.prix)}</dd>
+            <dd className="mt-1 font-xwide text-[1.45rem] leading-none tabular-nums text-europe">
+              <Odometer value={formatPrice(v.prix)} />
+            </dd>
           </div>
           <div className="bg-white p-3">
             <dt className="label-mono text-[0.68rem] text-muted">Kilométrage</dt>
-            <dd className="mt-1 font-xwide text-[1.45rem] leading-none tabular-nums text-encre">
-              {formatNumber(v.kilometrage)}
+            <dd className="mt-1 font-xwide text-[1.45rem] leading-none whitespace-nowrap tabular-nums text-encre">
+              <Odometer value={formatNumber(v.kilometrage)} />
               <span className="ml-1 font-sans text-sm font-semibold text-muted">km</span>
             </dd>
           </div>

@@ -1,4 +1,5 @@
 import type { ReactNode } from "react";
+import { SplitWords } from "@/components/motion/SplitWords";
 
 type Tone = "light" | "dark";
 
@@ -23,7 +24,7 @@ export function Eyebrow({ children, index, tone = "light" }: { children: ReactNo
       ) : (
         <FlagMark tone={tone} />
       )}
-      <span aria-hidden className={`h-px w-8 ${tone === "dark" ? "bg-white/40" : "bg-europe/40"}`} />
+      <span aria-hidden className={`eyebrow-line h-px w-8 ${tone === "dark" ? "bg-white/40" : "bg-europe/40"}`} />
       {children}
     </p>
   );
@@ -56,7 +57,7 @@ export function SectionHeading({
   className = "",
 }: Props) {
   return (
-    <div className={`${align === "center" ? "mx-auto text-center [&_p]:justify-center" : ""} max-w-3xl ${className}`}>
+    <div data-reveal="heading" className={`${align === "center" ? "mx-auto text-center [&_p]:justify-center" : ""} max-w-3xl ${className}`}>
       {eyebrow && (
         <Eyebrow index={index} tone={tone}>
           {eyebrow}
@@ -70,10 +71,10 @@ export function SectionHeading({
           tone === "dark" ? "text-white" : "text-encre"
         }`}
       >
-        {title}
+        <SplitWords>{title}</SplitWords>
       </Tag>
       {description && (
-        <p className={`mt-5 max-w-2xl text-pretty text-lg ${tone === "dark" ? "text-white/80" : "text-muted"}`}>
+        <p className={`heading-desc mt-5 max-w-2xl text-pretty text-lg ${tone === "dark" ? "text-white/80" : "text-muted"}`}>
           {description}
         </p>
       )}

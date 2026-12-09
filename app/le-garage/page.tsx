@@ -5,6 +5,7 @@ import { Container } from "@/components/ui/Container";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { Missing } from "@/components/ui/Marker";
 import { CtaFinal } from "@/components/CtaFinal";
+import { Odometer } from "@/components/motion/Odometer";
 import { site } from "@/data/site";
 import { pageMetadata } from "@/lib/seo";
 
@@ -58,7 +59,9 @@ export default function GaragePage() {
             <div aria-hidden className="checker absolute inset-x-0 top-0 h-2.5" style={{ ["--ck-size" as string]: "10px" }} />
             <div className="bg-nuit-950 p-6 pt-8">
               <dt className="label-mono text-white/60">Création</dt>
-              <dd className="mt-2 font-xwide text-5xl leading-none text-or">{site.foundingYear}</dd>
+              <dd className="mt-2 font-xwide text-5xl leading-none tabular-nums text-or">
+                <Odometer value={String(site.foundingYear)} />
+              </dd>
             </div>
             <div className="bg-nuit-950 p-6 pt-8">
               <dt className="label-mono text-white/60">Statut</dt>
@@ -107,14 +110,14 @@ export default function GaragePage() {
           </div>
           <ul className="mt-10 grid auto-rows-[200px] grid-cols-1 gap-3 sm:auto-rows-[210px] sm:grid-cols-4 lg:auto-rows-[240px]">
             {site.media.garagePhotos.map((photo, i) => (
-              <li key={photo.alt} className={`reveal relative overflow-hidden rounded-2xl ${tile[i] ?? ""}`}>
+              <li key={photo.alt} className={`${photo.src ? "group" : "reveal"} relative overflow-hidden rounded-2xl ${tile[i] ?? ""}`}>
                 {photo.src ? (
                   <Image
                     src={photo.src}
                     alt={photo.alt}
                     fill
                     sizes={i === 0 ? "(min-width: 640px) 50vw, 100vw" : "(min-width: 640px) 25vw, 100vw"}
-                    className="reveal-ck object-cover object-[center_78%] transition-transform duration-700 hover:scale-[1.03]"
+                    className="reveal-ck object-cover object-[center_78%] transition-transform duration-[900ms] ease-[var(--ease-soft)] group-hover:scale-[1.04]"
                   />
                 ) : (
                   // Emplacement stylisé : cadre de visée sur fond nuit, en attendant la photo

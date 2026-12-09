@@ -26,6 +26,7 @@ import { telHref } from "@/components/contact-bits";
 import { getVehicle, vehicles } from "@/data/vehicles";
 import { site } from "@/data/site";
 import { addressLines, formatKm, formatPrice } from "@/lib/format";
+import { Odometer } from "@/components/motion/Odometer";
 import { siteUrl } from "@/lib/seo";
 import type { Vehicle } from "@/lib/types";
 
@@ -294,7 +295,9 @@ export default async function VehiclePage({ params }: Props) {
                 <p className="label-mono text-muted">Prix</p>
                 <GuaranteeBadge garantie={v.garantie} />
               </div>
-              <p className="mt-2 font-xwide text-[2.9rem] leading-none tabular-nums text-europe sm:text-6xl">{formatPrice(v.prix)}</p>
+              <p className="mt-2 font-xwide text-[2.9rem] leading-none tabular-nums text-europe sm:text-6xl">
+                <Odometer value={formatPrice(v.prix)} />
+              </p>
               {v.prixHT !== undefined && <p className="mt-1 text-muted">soit {formatPrice(v.prixHT)} HT</p>}
               <div className="mt-3 space-y-1.5 text-sm">
                 {v.notes?.prix && (
@@ -312,7 +315,9 @@ export default async function VehiclePage({ params }: Props) {
               <dl className="mt-6 grid grid-cols-2 gap-px overflow-hidden rounded-lg bg-ligne ring-1 ring-ligne">
                 <div className="bg-beton p-3">
                   <dt className="label-mono text-[0.68rem] text-muted">Kilométrage</dt>
-                  <dd className="mt-1 font-wide text-xl tabular-nums text-encre">{formatKm(v.kilometrage)}</dd>
+                  <dd className="mt-1 font-wide text-xl tabular-nums text-encre">
+                    <Odometer value={formatKm(v.kilometrage)} />
+                  </dd>
                 </div>
                 <div className="bg-beton p-3">
                   <dt className="label-mono text-[0.68rem] text-muted">Année</dt>

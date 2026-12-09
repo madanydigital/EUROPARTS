@@ -88,7 +88,7 @@ export function Footer() {
       </Container>
 
       {/* Nom en très grand, au trait : la « ligne d'arrivée » du site */}
-      <Container aria-hidden className="relative select-none">
+      <Container aria-hidden data-reveal="draw" className="relative select-none">
         {/* SVG + textLength : le mot occupe exactement la largeur, quel que soit l'écran */}
         <svg viewBox="0 0 1000 132" className="block w-full">
           <text
@@ -99,7 +99,7 @@ export function Footer() {
             fill="none"
             stroke="rgb(255 255 255 / 0.18)"
             strokeWidth="1.2"
-            className="font-xwide uppercase"
+            className="draw-path font-xwide uppercase"
             style={{ fontSize: 160 }}
           >
             EUROPARTS

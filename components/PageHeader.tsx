@@ -3,6 +3,7 @@ import { ChevronRight } from "lucide-react";
 import type { ReactNode } from "react";
 import { Container } from "@/components/ui/Container";
 import { Eyebrow } from "@/components/ui/SectionHeading";
+import { SplitWords } from "@/components/motion/SplitWords";
 
 type Crumb = { href: string; label: string };
 
@@ -34,6 +35,7 @@ export function PageHeader({
       {index && (
         <span
           aria-hidden
+          data-parallax="0.3"
           className="pointer-events-none absolute -right-4 -bottom-10 font-xwide text-[11rem] leading-none text-transparent select-none [-webkit-text-stroke:1.5px_rgb(255_255_255/0.14)] sm:text-[16rem] lg:-bottom-16 lg:text-[22rem]"
         >
           {index}
@@ -69,11 +71,9 @@ export function PageHeader({
           </div>
         )}
         <h1 className="mt-5 max-w-5xl text-balance font-wide text-[2.6rem] uppercase leading-[0.92] sm:text-6xl lg:text-[5.2rem]">
-          <span className="line-mask">
-            <span className="line-in" style={d(120)}>
-              {title}
-            </span>
-          </span>
+          <SplitWords mode="load" delay={120} step={70}>
+            {title}
+          </SplitWords>
         </h1>
         {intro && (
           <p className="hero-in mt-6 max-w-2xl text-pretty text-lg text-white/80 sm:text-xl" style={d(220)}>

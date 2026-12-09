@@ -1,5 +1,6 @@
 import { ArrowRight } from "lucide-react";
 import { Hero } from "@/components/home/Hero";
+import { LightsOut } from "@/components/home/LightsOut";
 import { Ticker } from "@/components/home/Ticker";
 import { Reassurance } from "@/components/home/Reassurance";
 import { Container } from "@/components/ui/Container";
@@ -19,6 +20,9 @@ export default function HomePage() {
 
   return (
     <>
+      {/* 0. Intro « feux de départ » (1re visite de la session) */}
+      <LightsOut />
+
       {/* 1. Hero vidéo + grille de départ */}
       <Hero />
       <Ticker />

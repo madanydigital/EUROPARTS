@@ -15,8 +15,10 @@ export function ServicesGrid({ limit }: { limit?: number }) {
         <li key={title} className="reveal">
           <Link
             href={href}
+            data-spotlight
             className="group relative isolate flex h-full min-h-40 flex-col justify-between gap-6 overflow-hidden rounded-xl bg-white p-4 ring-1 ring-ligne transition-[box-shadow,transform] duration-500 ease-[var(--ease-soft)] before:absolute before:inset-0 before:-z-10 before:origin-bottom before:scale-y-0 before:bg-europe before:transition-transform before:duration-500 before:ease-[var(--ease-snap)] hover:-translate-y-1 hover:shadow-[0_24px_40px_-26px_rgb(31_95_191/0.7)] hover:before:scale-y-100 sm:min-h-48 sm:p-6"
           >
+            <span aria-hidden className="spotlight -z-10" style={{ ["--spot-color" as string]: "rgb(255 255 255 / 0.22)" }} />
             <div className="flex items-start justify-between">
               <span className="flex size-12 items-center justify-center rounded-lg bg-europe-50 text-europe transition-[background-color,color,transform] duration-500 group-hover:-rotate-6 group-hover:bg-white group-hover:text-europe sm:size-14">
                 <Icon aria-hidden className="size-6 sm:size-7" strokeWidth={1.6} />

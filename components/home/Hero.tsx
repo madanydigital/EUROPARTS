@@ -18,19 +18,25 @@ function StartingGrid() {
   const grid = vehicles.filter((v) => v.disponible).slice(0, 3);
   if (grid.length === 0) return null;
   return (
-    <div className="hero-in" style={d(380)}>
-      <p className="label-mono flex items-center gap-3 text-white/70">
+    <div>
+      <p className="hero-in label-mono flex items-center gap-3 text-white/70" style={d(380)}>
         <span className="text-or">Grille de départ</span>
         <span aria-hidden className="h-px w-8 bg-white/30" />
         Au parc en ce moment
       </p>
       <ul className="no-scrollbar -mx-4 mt-4 flex snap-x snap-mandatory gap-3 overflow-x-auto px-4 pb-2 lg:mx-0 lg:block lg:space-y-3 lg:overflow-visible lg:px-0">
         {grid.map((v, i) => (
-          <li key={v.id} className={`w-[78%] shrink-0 snap-start sm:w-[46%] lg:w-auto ${i % 2 === 1 ? "lg:ml-14" : ""}`}>
+          <li
+            key={v.id}
+            className={`hero-in w-[78%] shrink-0 snap-start sm:w-[46%] lg:w-auto ${i % 2 === 1 ? "lg:ml-14" : ""}`}
+            style={d(480 + i * 110)}
+          >
             <Link
               href={`/vehicules/${v.id}`}
-              className="group flex items-stretch gap-4 rounded-xl bg-white/[0.06] p-2.5 ring-1 ring-white/10 backdrop-blur transition-[background-color,transform,box-shadow] duration-300 hover:-translate-y-0.5 hover:bg-white/[0.1] hover:ring-or/70 lg:hover:translate-x-1.5 lg:hover:translate-y-0"
+              data-spotlight
+              className="group relative isolate flex items-stretch gap-4 overflow-hidden rounded-xl bg-white/[0.06] p-2.5 ring-1 ring-white/10 backdrop-blur transition-[background-color,transform,box-shadow] duration-300 hover:-translate-y-0.5 hover:bg-white/[0.1] hover:ring-or/70 lg:hover:translate-x-1.5 lg:hover:translate-y-0"
             >
+              <span aria-hidden className="spotlight -z-10" style={{ ["--spot-color" as string]: "rgb(245 163 0 / 0.16)", ["--spot-size" as string]: "260px" }} />
               <span className="relative aspect-[4/3] w-28 shrink-0 overflow-hidden rounded-lg bg-nuit sm:w-32">
                 {v.photos[0] && (
                   <Image
@@ -41,6 +47,7 @@ function StartingGrid() {
                     className="object-cover transition-transform duration-700 group-hover:scale-110"
                   />
                 )}
+                <span aria-hidden className="sheen" />
                 <span className="absolute top-1.5 left-1.5 rounded-[3px] bg-or px-1.5 py-0.5 font-mono text-[0.65rem] font-semibold text-encre">
                   P{i + 1}
                 </span>
@@ -103,7 +110,7 @@ export function Hero() {
             >
               <span className="line-mask">
                 <span className="line-in" style={d(80)}>
-                  Véhicules d&apos;occasion <span className="text-or">garantis</span>
+                  Véhicules d&apos;occasion <span className="text-shine">garantis</span>
                 </span>
               </span>
               <span className="line-mask">
@@ -123,10 +130,10 @@ export function Hero() {
             </p>
 
             <div className="hero-in mt-9 flex flex-col gap-3 sm:flex-row" style={d(400)}>
-              <ButtonLink href="/vehicules" size="lg" trailingIcon={ArrowRight}>
+              <ButtonLink href="/vehicules" size="lg" trailingIcon={ArrowRight} data-magnetic>
                 Voir nos véhicules
               </ButtonLink>
-              <ButtonLink href={telHref} size="lg" variant="outline-light" icon={Phone}>
+              <ButtonLink href={telHref} size="lg" variant="outline-light" icon={Phone} data-magnetic>
                 Nous appeler
               </ButtonLink>
             </div>

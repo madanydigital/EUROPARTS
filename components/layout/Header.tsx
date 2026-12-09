@@ -33,7 +33,7 @@ export function Header() {
         </div>
       </Container>
       {/* Progression de lecture (navigateurs compatibles) */}
-      <div aria-hidden className="scroll-progress absolute inset-x-0 -bottom-px h-0.5 origin-left scale-x-0 bg-europe" />
+      <div aria-hidden className="scroll-progress absolute inset-x-0 -bottom-px h-0.5 origin-left bg-europe" />
     </header>
   );
 }

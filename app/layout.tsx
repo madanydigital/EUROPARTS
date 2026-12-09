@@ -8,6 +8,9 @@ import { TestBanner } from "@/components/layout/TestBanner";
 import { JsonLd } from "@/components/JsonLd";
 import { isLive, siteUrl } from "@/lib/seo";
 import { vehicles } from "@/data/vehicles";
+import { InlineScript } from "@/components/motion/InlineScript";
+import { MotionRuntime } from "@/components/motion/MotionRuntime";
+import { motionBoot } from "@/lib/motion-runtime";
 
 // Archivo variable : l'axe de largeur (wdth) donne à la fois les titres étendus
 // « livrée de course » et les titres étroits, avec une seule police.
@@ -58,7 +61,11 @@ export const viewport: Viewport = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="fr" className={`${archivo.variable} ${plexMono.variable}`}>
+    // suppressHydrationWarning : le script d'amorce pose data-motion / data-intro sur <html> avant React
+    <html lang="fr" className={`${archivo.variable} ${plexMono.variable}`} suppressHydrationWarning>
+      <head>
+        <InlineScript html={`(${motionBoot.toString()})()`} />
+      </head>
       <body className="flex min-h-dvh flex-col bg-white pb-[calc(4.75rem+env(safe-area-inset-bottom))] font-sans text-anthracite antialiased md:pb-0">
         <a href="#contenu" className="skip-link">
           Aller au contenu
@@ -71,6 +78,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <Footer />
         <MobileCallBar vehicles={vehicles.map(({ id, marque, modele, prix }) => ({ id, marque, modele, prix }))} />
         <JsonLd />
+        <MotionRuntime />
       </body>
     </html>
   );

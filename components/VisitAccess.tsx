@@ -38,7 +38,7 @@ export function VisitAccess({ index }: { index?: string }) {
           <SectionHeading id="acces-titre" index={index} eyebrow="Visite / Accès" title="Venez nous voir" />
 
           {/* Les deux adresses reliées comme les étapes d'un itinéraire */}
-          <ol className="reveal relative mt-10 before:absolute before:top-2 before:bottom-8 before:left-[21px] before:w-0.5 before:bg-[repeating-linear-gradient(to_bottom,var(--color-encre)_0_6px,transparent_6px_12px)]">
+          <ol className="reveal route-draw relative mt-10 before:absolute before:top-2 before:bottom-8 before:left-[21px] before:w-0.5 before:bg-[repeating-linear-gradient(to_bottom,var(--color-encre)_0_6px,transparent_6px_12px)]">
             <Stop icon={MapPin} address={site.showroom} step="Étape 01" />
             <Stop icon={Wrench} address={site.partsStore} step="Étape 02" />
           </ol>

@@ -7,6 +7,7 @@ import { Ticker } from "@/components/home/Ticker";
 import { telHref } from "@/components/contact-bits";
 import { services } from "@/data/services";
 import { pageMetadata } from "@/lib/seo";
+import { Odometer } from "@/components/motion/Odometer";
 
 export const metadata = pageMetadata({
   title: "Nos services",
@@ -25,7 +26,9 @@ export default function ServicesPage() {
         intro="Véhicules d'occasion, pièces détachées et atelier : tout se passe au même endroit, à Saint-Quentin-Fallavier."
       >
         <p className="flex items-baseline gap-3">
-          <span className="font-xwide text-5xl leading-none text-or">{services.length}</span>
+          <span className="font-xwide text-5xl leading-none tabular-nums text-or">
+            <Odometer value={String(services.length)} />
+          </span>
           <span className="label-mono text-white/80">
             services
             <br />

@@ -28,17 +28,21 @@ export function HeroMedia() {
   if (!heroVideo) {
     // Pas encore de vidéo : la photo du garage, sinon des lignes de vitesse discrètes
     if (heroPoster) {
+      // Parallaxe au défilement (moteur JS) + zoom lent à l'ouverture
       return (
-        <Image
-          src={heroPoster}
-          alt=""
-          aria-hidden
-          fill
-          preload
-          sizes="100vw"
-          className="checker-in object-cover object-[75%_88%]"
-          style={{ ["--ck" as string]: "64px" }}
-        />
+        <div aria-hidden className="absolute inset-0 will-change-transform" data-parallax="0.32">
+          <div className="kenburns absolute inset-0">
+            <Image
+              src={heroPoster}
+              alt=""
+              fill
+              preload
+              sizes="100vw"
+              className="checker-in object-cover object-[75%_88%]"
+              style={{ ["--ck" as string]: "64px" }}
+            />
+          </div>
+        </div>
       );
     }
     return (
@@ -53,7 +57,8 @@ export function HeroMedia() {
     <video
       ref={ref}
       aria-hidden
-      className="absolute inset-0 size-full object-cover"
+      data-parallax="0.32"
+      className="absolute inset-0 size-full object-cover will-change-transform"
       src={heroVideo}
       poster={heroPoster ?? undefined}
       muted

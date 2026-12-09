@@ -9,7 +9,12 @@ function Stars({ rating }: { rating: number }) {
   return (
     <span className="flex gap-1" role="img" aria-label={`${rating} étoiles sur 5`}>
       {Array.from({ length: 5 }, (_, i) => (
-        <Star key={i} aria-hidden className={`size-4.5 ${i < rating ? "fill-or text-or" : "text-white/25"}`} strokeWidth={1.5} />
+        <Star
+          key={i}
+          aria-hidden
+          style={{ ["--si" as string]: i }}
+          className={`star-pop size-4.5 ${i < rating ? "fill-or text-or" : "text-white/25"}`}           strokeWidth={1.5}
+        />
       ))}
     </span>
   );
@@ -38,7 +43,12 @@ export function Reviews({ index }: { index?: string }) {
         <ul className="mt-14 grid gap-5 md:grid-cols-3">
           {reviews.map((r, i) => (
             <li key={r.author} className={`reveal ${i === 1 ? "md:-translate-y-6" : ""}`}>
-              <figure className="group relative flex h-full flex-col rounded-2xl bg-white/[0.06] p-6 ring-1 ring-white/12 backdrop-blur transition-[background-color,box-shadow] duration-300 hover:bg-white/[0.09] hover:ring-or/50 sm:p-8">
+              <figure data-spotlight className="group relative isolate flex h-full flex-col rounded-2xl bg-white/[0.06] p-6 ring-1 ring-white/12 backdrop-blur transition-[background-color,box-shadow] duration-300 hover:bg-white/[0.09] hover:ring-or/50 sm:p-8">
+                <span
+                  aria-hidden
+                  className="spotlight -z-10 rounded-2xl"
+                  style={{ ["--spot-color" as string]: "rgb(245 163 0 / 0.13)", ["--spot-size" as string]: "380px" }}
+                />
                 <span aria-hidden className="absolute -top-5 right-6 font-xwide text-7xl leading-none text-or">
                   “
                 </span>

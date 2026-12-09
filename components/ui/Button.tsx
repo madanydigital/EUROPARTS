@@ -11,7 +11,8 @@ const base =
 
 const variants: Record<ButtonVariant, string> = {
   // Or laurier : actions principales, toujours avec texte encre (jamais blanc).
-  primary: "bg-or text-encre before:bg-or-400",
+  primary:
+    "bg-or text-encre before:bg-or-400 after:pointer-events-none after:absolute after:inset-y-0 after:left-0 after:-z-10 after:w-1/2 after:-translate-x-full after:skew-x-[-20deg] after:bg-[linear-gradient(90deg,transparent,rgb(255_255_255/0.6),transparent)] hover:after:translate-x-[260%] hover:after:transition-transform hover:after:duration-700",
   outline: "border-2 border-europe text-europe hover:text-white before:bg-europe",
   "outline-light": "border-2 border-white/70 text-white hover:border-white hover:text-nuit before:bg-white",
   soft: "bg-europe-50 text-europe before:bg-europe-100",
