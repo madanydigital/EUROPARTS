@@ -29,6 +29,8 @@ export function PageHeader({
   children?: ReactNode;
 }) {
   const d = (ms: number) => ({ ["--delay" as string]: `${ms}ms` });
+  // Nombre de lettres du mot le plus long : la taille du titre s'adapte pour ne jamais le couper (globals.css > .page-title)
+  const longestWord = typeof title === "string" ? Math.max(...title.split(/\s+/).map((w) => w.length)) : 10;
   return (
     <section className="on-dark relative overflow-hidden bg-nuit-950 text-white">
       <div aria-hidden className="checker-faint pointer-events-none absolute inset-y-0 right-0 w-2/3 [mask-image:linear-gradient(to_left,#000_10%,transparent)]" />
@@ -70,7 +72,10 @@ export function PageHeader({
             </Eyebrow>
           </div>
         )}
-        <h1 className="mt-5 max-w-5xl text-balance font-wide text-[2.6rem] uppercase leading-[0.92] sm:text-6xl lg:text-[5.2rem]">
+        <h1
+          className="page-title mt-5 max-w-5xl text-balance font-wide uppercase leading-[0.92]"
+          style={{ ["--lw" as string]: longestWord }}
+        >
           <SplitWords mode="load" delay={120} step={70}>
             {title}
           </SplitWords>

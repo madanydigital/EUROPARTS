@@ -57,15 +57,15 @@ export default function GaragePage() {
           {/* Fiche d'identité, façon plaque de châssis */}
           <dl className="reveal on-dark relative grid grid-cols-2 gap-px self-start overflow-hidden rounded-2xl bg-white/10 text-white lg:col-span-5">
             <div aria-hidden className="checker absolute inset-x-0 top-0 h-2.5" style={{ ["--ck-size" as string]: "10px" }} />
-            <div className="bg-nuit-950 p-6 pt-8">
+            <div className="bg-nuit-950 p-4 pt-8 sm:p-6 sm:pt-8">
               <dt className="label-mono text-white/60">Création</dt>
               <dd className="mt-2 font-xwide text-5xl leading-none tabular-nums text-or">
                 <Odometer value={String(site.foundingYear)} />
               </dd>
             </div>
-            <div className="bg-nuit-950 p-6 pt-8">
+            <div className="bg-nuit-950 p-4 pt-8 sm:p-6 sm:pt-8">
               <dt className="label-mono text-white/60">Statut</dt>
-              <dd className="mt-2 font-wide text-lg uppercase leading-tight break-words sm:text-xl">Indépendant</dd>
+              <dd className="mt-2 font-wide text-base uppercase leading-tight break-words sm:text-xl">Indépendant</dd>
             </div>
             <div className="col-span-2 bg-nuit-950 p-6">
               <dt className="label-mono text-white/60">Implantation</dt>

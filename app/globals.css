@@ -546,6 +546,47 @@
   animation: shine 5.5s ease-in-out 1.6s infinite;
 }
 
+/* --- Accueil : le haut de page tient dans la fenêtre ---------------------- */
+/* Titre : la ligne la plus longue (« à Saint-Quentin-Fallavier ») fait
+   ~11,6 em ; la taille suit la largeur disponible et, sur ordinateur, la
+   hauteur de la fenêtre. « Saint-Quentin-Fallavier » n'est jamais coupé. */
+.hero-title {
+  font-size: min(2.9rem, calc((100vw - 2rem) / 11.9));
+}
+@media (min-width: 40rem) {
+  .hero-title {
+    font-size: min(4.5rem, calc((100vw - 3rem) / 11.9));
+  }
+}
+@media (min-width: 64rem) {
+  /* Hauteur = fenêtre − barre d'infos (40 px) − en-tête (80 px + 1) − drapeau (20 px) */
+  .hero-fit {
+    min-height: calc(100vh - 141px);
+    min-height: calc(100svh - 141px);
+  }
+  /* Colonne du texte = conteneur (80rem max − 4rem) − cartes (26rem) − écart (2,5rem) */
+  .hero-title {
+    font-size: clamp(2.5rem, min(calc((min(100vw, 80rem) - 32.5rem) / 11.8), calc((100svh - 27rem) / 2.7)), 4.6rem);
+  }
+}
+
+/* --- Titres des pages intérieures (components/PageHeader.tsx) ------------- */
+/* --lw = lettres du mot le plus long ; ~0,8 em par capitale en largeur 115 :
+   le titre rétrécit plutôt que de couper un mot. */
+.page-title {
+  font-size: min(2.6rem, calc((100vw - 2rem) / (var(--lw, 10) * 0.8)));
+}
+@media (min-width: 40rem) {
+  .page-title {
+    font-size: min(3.75rem, calc((100vw - 3rem) / (var(--lw, 10) * 0.8)));
+  }
+}
+@media (min-width: 64rem) {
+  .page-title {
+    font-size: min(5.2rem, calc((min(100vw, 80rem) - 4rem) / (var(--lw, 10) * 0.8)));
+  }
+}
+
 /* --- En-tête : ombre et jauge de lecture pilotées par le moteur ----------- */
 .header-elevate {
   transition: box-shadow 0.4s ease;

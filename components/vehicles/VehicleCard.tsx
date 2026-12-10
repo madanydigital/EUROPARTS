@@ -107,15 +107,15 @@ export function VehicleCard({ vehicle: v, index = 0, eager = false }: { vehicle:
 
         {/* Prix + kilométrage : les deux chiffres qu'on cherche en premier */}
         <dl className="mt-5 grid grid-cols-2 gap-px overflow-hidden rounded-lg bg-ligne ring-1 ring-ligne">
-          <div className="bg-white p-3">
+          <div className="@container bg-white p-3">
             <dt className="label-mono text-[0.68rem] text-muted">Prix</dt>
-            <dd className="mt-1 font-xwide text-[1.45rem] leading-none tabular-nums text-europe">
+            <dd className="mt-1 font-xwide text-[min(1.45rem,calc(100cqw/5.3))] leading-none whitespace-nowrap tabular-nums text-europe">
               <Odometer value={formatPrice(v.prix)} />
             </dd>
           </div>
-          <div className="bg-white p-3">
+          <div className="@container bg-white p-3">
             <dt className="label-mono text-[0.68rem] text-muted">Kilométrage</dt>
-            <dd className="mt-1 font-xwide text-[1.45rem] leading-none whitespace-nowrap tabular-nums text-encre">
+            <dd className="mt-1 font-xwide text-[min(1.45rem,calc((100cqw_-_1.75rem)/4.9))] leading-none whitespace-nowrap tabular-nums text-encre">
               <Odometer value={formatNumber(v.kilometrage)} />
               <span className="ml-1 font-sans text-sm font-semibold text-muted">km</span>
             </dd>

@@ -129,8 +129,8 @@ export function VehiclesExplorer({ vehicles, initialCategorie }: { vehicles: Veh
 
   return (
     <div>
-      {/* --- Barre de filtres (collante sous l'en-tête) ----------------- */}
-      <div className="sticky top-[4.5rem] z-20 -mx-4 border-b border-ligne bg-beton/90 px-4 py-3 backdrop-blur sm:-mx-6 sm:px-6 lg:top-20 lg:mx-0 lg:rounded-xl lg:border lg:bg-white/95 lg:p-5">
+      {/* --- Barre de filtres (reste en haut de la liste, ne suit pas le défilement) --- */}
+      <div className="relative z-20 -mx-4 border-b border-ligne bg-beton px-4 py-3 sm:-mx-6 sm:px-6 lg:mx-0 lg:rounded-xl lg:border lg:bg-white lg:p-5">
         <div className="flex items-center gap-3">
           <div role="group" aria-label="Catégorie" className="no-scrollbar -my-1 flex flex-1 gap-2 overflow-x-auto py-1">
             {cats.map((c) => (
