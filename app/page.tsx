@@ -16,7 +16,7 @@ import { HOME_SERVICES_COUNT } from "@/data/services";
 import { vehicles } from "@/data/vehicles";
 
 export default function HomePage() {
-  const featured = vehicles.filter((v) => v.disponible).slice(0, 3);
+  const featured = vehicles.filter((v) => v.disponible).slice(0, 6);
 
   return (
     <>

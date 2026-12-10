@@ -3,8 +3,8 @@ import type { Vehicle } from "@/lib/types";
 /**
  * STOCK DE VÉHICULES AFFICHÉ SUR LE SITE
  * ------------------------------------------------------------
- * Importé le 8 décembre 2026 depuis les annonces Leboncoin du dossier
- * « Annonce » (une fiche texte + 3 photos par véhicule).
+ * Importé les 8 et 10 décembre 2026 depuis les annonces Leboncoin du dossier
+ * « Annonce » (6 véhicules : une fiche texte + 3 photos chacun).
  * Règle : uniquement ce qui est écrit dans les fiches. Ce qui est
  * incertain est déclaré dans `notes` et s'affiche en jaune sur le site.
  *
@@ -20,6 +20,21 @@ const PRIX_TTC_HT = {
 } as const;
 
 const ORDRE_PHOTOS = { kind: "missing", text: "ordre d'affichage et photo principale" } as const;
+
+const VIDEO = { kind: "missing", text: "vidéo, si disponible" } as const;
+
+const CT_PARTICULIER = {
+  kind: "verify",
+  text: "un contrôle technique de moins de 6 mois est nécessaire pour vendre à un particulier, à faire avant d'afficher le véhicule comme disponible",
+} as const;
+
+/** Services du garage, tels qu'écrits dans les annonces 3 à 6 */
+const SERVICES_GARAGE = [
+  "Service carte grise sur place",
+  "Possibilité de financement",
+  "Possibilité de souscrire une garantie additionnelle partenaire",
+  "Prise en charge gratuite depuis l'aéroport Lyon Saint-Exupéry jusqu'au parc automobile",
+];
 
 export const vehicles: Vehicle[] = [
   /* ---------------------------------------------------------------- */
@@ -363,6 +378,330 @@ export const vehicles: Vehicle[] = [
       controleTechnique: { kind: "verify", text: "contrôle technique non précisé dans l'annonce" },
       photos: ORDRE_PHOTOS,
       video: { kind: "missing", text: "vidéo, si disponible" },
+    },
+  },
+  /* ---------------------------------------------------------------- */
+  /* Annonce 4 : https://www.leboncoin.fr/ad/utilitaires/3218072059    */
+  /* ---------------------------------------------------------------- */
+  {
+    id: "volkswagen-crafter-2021",
+    marque: "Volkswagen",
+    modele: "Crafter II",
+    version: "2.0 TDI 140 ch VAN 35 Business",
+    finition: "Business",
+    reference: "CRAFTEREP055",
+    carrosserie: "Fourgon, van",
+    annee: 2021,
+    miseEnCirculation: "07/2021",
+    kilometrage: 85750,
+    carburant: "Diesel",
+    boite: "Manuelle",
+    boiteDetail: "Manuelle, 6 rapports",
+    puissance: 140,
+    puissanceFiscale: 7,
+    transmission: "Traction",
+    places: 3,
+    critAir: 2,
+    couleur: "Blanc",
+    interieur: "Cuir noir et gris",
+    // Utilitaire pour les professionnels : prix TTC et prix HT affichés
+    prix: 25489,
+    prixHT: 21241,
+    categorie: "utilitaire",
+    photos: [
+      "/vehicules/volkswagen-crafter-2021/01-avant.jpg",
+      "/vehicules/volkswagen-crafter-2021/02-face.jpg",
+      "/vehicules/volkswagen-crafter-2021/03-chargement.jpg",
+    ],
+    garantie: null,
+    disponible: true,
+    lienLeboncoin: "https://www.leboncoin.fr/ad/utilitaires/3218072059",
+    caracteristiques: [
+      { label: "Volume de chargement", value: "Grand utilitaire (de 9 à 12 m³)" },
+      { label: "PTAC", value: "De 2,4 à 3,5 t" },
+      { label: "Norme", value: "Euro 6" },
+      { label: "TVA récupérable", value: "Oui" },
+      { label: "Soumis à LOA / LLD", value: "Non" },
+    ],
+    historique: ["Révision effectuée", "Double des clés", "Rapport d'historique disponible"],
+    controleTechnique: "Non valide (indiqué par l'annonce)",
+    equipements: [
+      {
+        groupe: "Extérieur",
+        items: [
+          "Double porte arrière de chargement",
+          "Porte latérale droite",
+          "Phares antibrouillard",
+          "Rétroviseurs extérieurs électriques",
+        ],
+      },
+      {
+        groupe: "Intérieur et confort",
+        items: [
+          "Apple CarPlay, Bluetooth, Mirror Link",
+          "Banquette double pour 2 passagers, avec espace de rangement sous les assises",
+          "Climatisation",
+          "Cloison de séparation pleine",
+          "Commandes au volant",
+          "Commande vocale",
+          "GPS cartographique",
+          "Ordinateur de bord avec écran tactile couleur",
+          "Prises USB",
+          "Prise 12 V",
+          "Sièges réglables",
+          "Température extérieure",
+          "Vide-poches avec espaces de rangement en partie haute",
+          "Vitres électriques",
+          "Volant cuir multifonction",
+        ],
+      },
+      {
+        groupe: "Sécurité et conduite",
+        items: [
+          "Aide au stationnement",
+          "Airbags",
+          "Antidémarrage électronique",
+          "Assistance au démarrage en côte",
+          "Caméra de recul",
+          "Direction assistée",
+          "ESP",
+          "Limiteur de vitesse",
+          "Régulateur de vitesse",
+          "Système Park Assist",
+          "Start & Stop",
+          "Verrouillage centralisé à distance",
+        ],
+      },
+    ],
+    servicesAnnonce: [
+      "Service carte grise sur place",
+      "Possibilité de financement",
+      "Possibilité de souscrire une garantie additionnelle partenaire",
+      "Prise en charge gratuite depuis l'aéroport Lyon Saint-Exupéry jusqu'au parc automobile",
+      "D'autres Volkswagen Crafter sont disponibles : contacter le garage",
+    ],
+    notes: {
+      prix: {
+        kind: "verify",
+        text: "25 490 € dans le titre et la description, 25 489 € dans les informations clés",
+      },
+      garantie: { kind: "verify", text: "durée et conditions de la garantie, non précisées" },
+      controleTechnique: CT_PARTICULIER,
+      photos: ORDRE_PHOTOS,
+      video: VIDEO,
+    },
+  },
+
+  /* ---------------------------------------------------------------- */
+  /* Annonce 5 : https://www.leboncoin.fr/ad/voitures/3244648873       */
+  /* ---------------------------------------------------------------- */
+  {
+    id: "renault-megane-2017",
+    marque: "Renault",
+    modele: "Megane IV",
+    version: "1.6 TCe 205 ch Energy GT EDC",
+    finition: "GT",
+    reference: "MEGANEIVGT2017EP",
+    carrosserie: "Berline",
+    annee: 2017,
+    miseEnCirculation: "04/2017",
+    kilometrage: 92000,
+    carburant: "Essence",
+    boite: "Automatique",
+    boiteDetail: "EDC, 7 rapports",
+    puissance: 205,
+    puissanceFiscale: 11,
+    portes: 5,
+    places: 5,
+    critAir: 1,
+    couleur: "Noir étoilé",
+    interieur: "Harmonie carbone foncé, sellerie alcantara GT noire avec surpiqûres bleues",
+    prix: 16990,
+    categorie: "voiture",
+    photos: [
+      "/vehicules/renault-megane-2017/01-avant.jpg",
+      "/vehicules/renault-megane-2017/02-face.jpg",
+      "/vehicules/renault-megane-2017/03-arriere.jpg",
+    ],
+    garantie: null,
+    disponible: true,
+    lienLeboncoin: "https://www.leboncoin.fr/ad/voitures/3244648873",
+    caracteristiques: [
+      { label: "Moteur", value: "À chaîne de distribution" },
+      { label: "Direction", value: "4Control (système 4 roues directrices)" },
+      { label: "Soumis à LOA / LLD", value: "Non" },
+    ],
+    historique: ["Révision effectuée", "Double des clés", "Rapport d'historique disponible"],
+    controleTechnique: "Non valide (indiqué par l'annonce)",
+    equipements: [
+      {
+        groupe: "Extérieur",
+        items: [
+          "Allumage automatique des feux",
+          "Châssis Renault Sport",
+          "Double sortie d'échappement",
+          "Feux de jour à guide de lumière LED, effet 3D",
+          'Jantes alliage 18" Magny-Cours',
+          "Phares antibrouillard",
+          "Projecteurs avant Full LED Pure Vision",
+          "Rétroviseurs extérieurs rabattables électriquement",
+          "Vitres et lunette arrière surteintées",
+        ],
+      },
+      {
+        groupe: "Intérieur et confort",
+        items: [
+          "Appuis-têtes intégrés sport, sièges sport",
+          "Bluetooth, Apple CarPlay / Android Auto, radio multimédia, radio numérique DAB, système audio haut de gamme",
+          "Pré-équipement services connectés",
+          "Climatisation automatique bi-zone",
+          "Commandes au volant",
+          'Compteurs TFT 7" avec matrice couleur',
+          "Console centrale de rangement avec accoudoir",
+          "Frein de parking assisté",
+          "GPS cartographique",
+          "Sièges avant chauffants",
+          "Sièges réglables",
+          "Ordinateur de bord avec écran tactile",
+          "Prise audio auxiliaire",
+          "Prise USB",
+          "Prise 12 V avant et arrière",
+          "Renault Multi-Sense",
+          "Sièges arrière rabattables",
+          "Température extérieure",
+          "Vitres avant et arrière électriques",
+          "Volant cuir Nappa perforé GT, multifonction, réglable en hauteur et en profondeur",
+          "Système d'accès sans clé",
+        ],
+      },
+      {
+        groupe: "Sécurité et conduite",
+        items: [
+          "4Control, système 4 roues directrices",
+          "Aide au démarrage en côte",
+          "Aide au stationnement avant et arrière",
+          "Caméra de recul",
+          "Airbags rideaux avant et arrière, frontaux et latéraux avant",
+          "Alerte de distance de sécurité",
+          "Alerte de franchissement de ligne",
+          "Alerte de survitesse",
+          "Capteurs de pluie et de luminosité, essuie-glaces automatiques",
+          "Contrôle de la pression des pneus",
+          "Direction assistée",
+          "ESP",
+          "Fixations ISOFIX",
+          "Limiteur de vitesse",
+          "Palettes au volant",
+          "Reconnaissance des panneaux de signalisation",
+          "Régulateur de vitesse",
+          "Renault Multi-Sense : choix des modes de conduite",
+          "Système d'ouverture mains libres",
+          "Verrouillage centralisé à distance",
+        ],
+      },
+    ],
+    servicesAnnonce: SERVICES_GARAGE,
+    notes: {
+      prix: PRIX_TTC_HT,
+      garantie: { kind: "verify", text: "durée et conditions de la garantie, non précisées" },
+      controleTechnique: CT_PARTICULIER,
+      photos: ORDRE_PHOTOS,
+      video: VIDEO,
+    },
+  },
+
+  /* ---------------------------------------------------------------- */
+  /* Annonce 6 : https://www.leboncoin.fr/ad/voitures/3312655039       */
+  /* ---------------------------------------------------------------- */
+  {
+    id: "audi-a3-2016",
+    marque: "Audi",
+    modele: "A3 III",
+    version: "2.0 TDI 150 ch FAP Advanced",
+    finition: "Advanced",
+    reference: "AUDIA3EP",
+    carrosserie: "Berline",
+    // La description de l'annonce indique « 2019 » ; la fiche demande d'utiliser 2016 (voir A-COMPLETER.md)
+    annee: 2016,
+    miseEnCirculation: "01/2016",
+    kilometrage: 255450,
+    carburant: "Diesel",
+    boite: "Manuelle",
+    boiteDetail: "Manuelle, 6 rapports",
+    puissance: 150,
+    puissanceFiscale: 7,
+    portes: 3,
+    places: 5,
+    critAir: 2,
+    couleur: "Blanc",
+    interieur: "Sellerie tissu gris et noir",
+    prix: 7990,
+    categorie: "voiture",
+    photos: [
+      "/vehicules/audi-a3-2016/01-avant.jpg",
+      "/vehicules/audi-a3-2016/02-face.jpg",
+      "/vehicules/audi-a3-2016/03-arriere.jpg",
+    ],
+    garantie: null,
+    disponible: true,
+    lienLeboncoin: "https://www.leboncoin.fr/ad/voitures/3312655039",
+    caracteristiques: [{ label: "Soumis à LOA / LLD", value: "Non" }],
+    historique: ["Révision effectuée", "Double des clés", "Rapport d'historique disponible"],
+    controleTechnique: "Non valide (indiqué par l'annonce)",
+    equipements: [
+      {
+        groupe: "Extérieur",
+        items: [
+          "Allumage automatique des feux",
+          "Jantes alliage",
+          "Feu de brouillard arrière",
+          "Projecteurs antibrouillard",
+          "Rétroviseurs extérieurs réglables électriquement",
+        ],
+      },
+      {
+        groupe: "Intérieur et confort",
+        items: [
+          "Bluetooth",
+          "Radio numérique DAB",
+          "Chargeurs USB",
+          "Climatisation automatique",
+          "Commandes au volant",
+          "Console centrale de rangement avec accoudoir",
+          "GPS cartographique",
+          "Sièges réglables, siège réglable en hauteur",
+          "Ordinateur de bord",
+          "Prise 12 V",
+          "Sièges arrière rabattables",
+          "Température extérieure",
+          "Vitres avant électriques",
+          "Volant cuir multifonction, réglable en hauteur et en profondeur",
+        ],
+      },
+      {
+        groupe: "Sécurité et conduite",
+        items: [
+          "Aide au stationnement arrière",
+          "Airbags",
+          "Antidémarrage électronique",
+          "Capteurs de pluie et de luminosité, essuie-glaces automatiques",
+          "Contrôle de la pression des pneus",
+          "Direction assistée Servotronic",
+          "ESP",
+          "Fixations ISOFIX",
+          "Limiteur de vitesse",
+          "Régulateur de vitesse",
+          "Verrouillage centralisé à distance",
+        ],
+      },
+    ],
+    servicesAnnonce: SERVICES_GARAGE,
+    notes: {
+      prix: PRIX_TTC_HT,
+      garantie: { kind: "verify", text: "durée et conditions de la garantie, non précisées" },
+      controleTechnique: CT_PARTICULIER,
+      photos: ORDRE_PHOTOS,
+      video: VIDEO,
     },
   },
 ];

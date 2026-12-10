@@ -108,10 +108,14 @@ export function VehicleCard({ vehicle: v, index = 0, eager = false }: { vehicle:
         {/* Prix + kilométrage : les deux chiffres qu'on cherche en premier */}
         <dl className="mt-5 grid grid-cols-2 gap-px overflow-hidden rounded-lg bg-ligne ring-1 ring-ligne">
           <div className="@container bg-white p-3">
-            <dt className="label-mono text-[0.68rem] text-muted">Prix</dt>
+            <dt className="label-mono text-[0.68rem] text-muted">{v.prixHT !== undefined ? "Prix TTC" : "Prix"}</dt>
             <dd className="mt-1 font-xwide text-[min(1.45rem,calc(100cqw/5.3))] leading-none whitespace-nowrap tabular-nums text-europe">
               <Odometer value={formatPrice(v.prix)} />
             </dd>
+            {/* Utilitaires : prix hors taxe pour les professionnels */}
+            {v.prixHT !== undefined && (
+              <dd className="mt-1.5 text-sm font-semibold tabular-nums text-anthracite">{formatPrice(v.prixHT)} HT</dd>
+            )}
           </div>
           <div className="@container bg-white p-3">
             <dt className="label-mono text-[0.68rem] text-muted">Kilométrage</dt>
@@ -123,7 +127,7 @@ export function VehicleCard({ vehicle: v, index = 0, eager = false }: { vehicle:
         </dl>
         {showMarkers && v.notes?.prix && (
           <p className="relative z-20 mt-2 text-xs">
-            <NoteMarker note={v.notes.prix} short="TTC ou HT" />
+            <NoteMarker note={v.notes.prix} short={v.prixHT !== undefined ? "prix à confirmer" : "TTC ou HT"} />
           </p>
         )}
 

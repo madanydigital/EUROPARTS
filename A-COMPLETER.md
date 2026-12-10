@@ -19,15 +19,20 @@ Dès qu'une donnée est renseignée dans le fichier indiqué, le marqueur dispar
 | **Lien de la page Facebook** | `data/site.ts` → `social.facebook` | Remplacer `null` par l'URL complète. |
 | Horaires du **magasin de pièces** : sont-ils les mêmes que ceux du showroom ? | `data/site.ts` → `hours` | Une seule grille d'horaires est affichée aujourd'hui. Si les horaires diffèrent, le signaler pour adapter l'affichage. |
 
-## 2. Véhicules (importés le 8 décembre 2026 depuis le dossier `Annonce`)
+## 2. Véhicules (importés les 8 et 10 décembre 2026 depuis le dossier `Annonce`)
 
-Les 3 véhicules sont en ligne sur le site de test (`data/vehicles.ts`). Points ouverts, tous affichés en jaune sur les fiches :
+Les 6 véhicules sont en ligne sur le site de test (`data/vehicles.ts`). Points ouverts (marqueurs jaunes, visibles avec `NEXT_PUBLIC_SHOW_MARKERS=true`) :
 
 | Véhicule | Point à régler | Champ dans `data/vehicles.ts` |
 |---|---|---|
-| Les 3 | **Prix TTC ou HT ?** Les annonces ne le précisent pas. | `notes.prix` (retirer la note une fois confirmé ; ajouter `prixHT` si utile) |
-| Les 3 | **Durée et conditions de la garantie**, non précisées. | `garantie` (ex. `"12 mois"`) et `notes.garantie` |
-| Les 3 | **Ordre des photos et photo principale** : ordre provisoire = 3/4 avant, puis les autres vues. | ordre du tableau `photos`, puis retirer `notes.photos` |
+| Tous sauf le Crafter | **Prix TTC ou HT ?** Les annonces ne le précisent pas. | `notes.prix` (retirer la note une fois confirmé ; ajouter `prixHT` si utile) |
+| Les 6 | **Durée et conditions de la garantie**, non précisées. | `garantie` (ex. `"12 mois"`) et `notes.garantie` |
+| Les 6 | **Ordre des photos et photo principale** : ordre provisoire = 3/4 avant, puis les autres vues. | ordre du tableau `photos`, puis retirer `notes.photos` |
+| Crafter, Megane, A3 | **Contrôle technique non valide** (indiqué par l'annonce). Un CT de moins de 6 mois est nécessaire pour vendre à un particulier, **à faire avant d'afficher le véhicule comme disponible**. Les 3 sont pour l'instant affichés disponibles, comme le Macan. | `controleTechnique`, `notes.controleTechnique`, `disponible` |
+| Crafter, Megane, A3 | **Vidéo**, si disponible. | `video` et `notes.video` |
+| Volkswagen Crafter | **Prix : 25 489 €** (informations clés, retenu) **ou 25 490 €** (titre et description) ? Prix HT : 21 241 €. | `prix`, `prixHT` et `notes.prix` |
+| Volkswagen Crafter | **Nombre de portes : 4** (informations clés) **ou 5** (description) ? Non affiché tant que ce n'est pas confirmé. | `portes` |
+| Audi A3 | **Année** : la description de l'annonce indique « 2019 », mais l'année modèle et la 1re mise en circulation sont 2016. **2016 est affiché**, comme demandé par la fiche. | `annee`, `miseEnCirculation` |
 | Porsche Macan | **Contrôle technique non valide** (indiqué par l'annonce). Un véhicule vendu à un particulier doit avoir un CT de moins de 6 mois : **à régler avec Salem avant la publication du site.** | `controleTechnique` et `notes.controleTechnique` |
 | Porsche Macan | **Puissance : 252 ch** (informations clés) **ou 245 ch** (description) ? À confirmer avec la carte grise. | `puissance`, `version` et `notes.puissance` |
 | Porsche Macan | L'annonce Leboncoin compte **10 photos et une vidéo**, le dossier n'en contient que 3. | `photos`, `video`, `notes.photos`, `notes.video` |

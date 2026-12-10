@@ -73,10 +73,10 @@ export const vehicles: Vehicle[] = [
 ];
 ```
 
-Les trois véhicules déjà présents (Skoda Superb, Porsche Macan, Peugeot 208) servent d'exemples complets.
+Les six véhicules déjà présents (Skoda Superb, Porsche Macan, Peugeot 208, Volkswagen Crafter, Renault Megane, Audi A3) servent d'exemples complets ; le Crafter montre un utilitaire avec `prixHT`.
 
 3. Enregistrez, puis publiez (voir ci-dessous). Le véhicule apparaît automatiquement :
-   - sur l'accueil, dans la « grille de départ » du haut de page et dans la section véhicules (les 3 premiers disponibles) ;
+   - sur l'accueil, dans la « grille de départ » du haut de page et dans la section véhicules (les 6 premiers disponibles ; la grille du haut en montre 3) ;
    - sur `/vehicules`, avec les filtres (catégorie, énergie, boîte, prix maximum) et le tri ;
    - sur sa fiche `/vehicules/<id>` : galerie (glisser au doigt, visionneuse plein écran), fiche technique, équipements en onglets, historique, services, boutons « Appeler », « Demander un essai » (pré-remplit le formulaire) et « Voir l'annonce Leboncoin ».
 4. Véhicule vendu : passez `disponible: false`, ou supprimez l'objet. Quand le tableau est vide, la page affiche le message vers Leboncoin.

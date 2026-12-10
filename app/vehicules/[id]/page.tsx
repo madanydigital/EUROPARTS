@@ -292,7 +292,7 @@ export default async function VehiclePage({ params }: Props) {
           <aside aria-label="Prix et contact" className="lg:col-span-5 lg:col-start-8 lg:row-span-4 lg:row-start-1">
             <div className="rounded-2xl bg-white p-6 shadow-[0_40px_80px_-50px_rgb(8_27_58/0.6)] ring-1 ring-ligne sm:p-8 lg:sticky lg:top-28">
               <div className="flex flex-wrap items-center justify-between gap-3">
-                <p className="label-mono text-muted">Prix</p>
+                <p className="label-mono text-muted">{v.prixHT !== undefined ? "Prix TTC" : "Prix"}</p>
                 <GuaranteeBadge garantie={v.garantie} />
               </div>
               <p className="mt-2 font-xwide text-[2.9rem] leading-none tabular-nums text-europe sm:text-6xl">
