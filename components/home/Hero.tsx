@@ -19,10 +19,9 @@ function StartingGrid() {
   if (grid.length === 0) return null;
   return (
     <div>
-      <p className="hero-in label-mono flex flex-wrap items-center gap-x-3 gap-y-1 text-white/70" style={d(380)}>
-        <span className="whitespace-nowrap text-or">Grille de départ</span>
-        <span aria-hidden className="h-px w-8 bg-white/30" />
-        <span className="whitespace-nowrap">Au parc en ce moment</span>
+      <p className="hero-in flex w-fit items-center gap-3 rounded-md bg-nuit-950/75 px-3 py-1.5 font-wide text-[0.85rem] uppercase tracking-[0.06em] text-or backdrop-blur" style={d(380)}>
+        <span aria-hidden className="h-px w-8 bg-or/60" />
+        Au parc en ce moment
       </p>
       {/* Empilées sur mobile, 3 colonnes sur tablette, liste en quinconce sur ordinateur : jamais coupées */}
       <ul className="mt-3 grid gap-2 md:grid-cols-3 md:gap-3 lg:grid-cols-1 lg:gap-2">
@@ -35,7 +34,7 @@ function StartingGrid() {
             <Link
               href={`/vehicules/${v.id}`}
               data-spotlight
-              className="group relative isolate flex h-full items-stretch gap-3.5 overflow-hidden rounded-xl md:flex-col md:gap-2.5 lg:flex-row lg:gap-3.5 bg-white/[0.06] p-2 ring-1 ring-white/10 backdrop-blur transition-[background-color,transform,box-shadow] duration-300 hover:-translate-y-0.5 hover:bg-white/[0.1] hover:ring-or/70 lg:hover:translate-x-1.5 lg:hover:translate-y-0"
+              className="group relative isolate flex h-full items-stretch gap-3.5 overflow-hidden rounded-xl md:flex-col md:gap-2.5 lg:flex-row lg:gap-3.5 bg-nuit-950/65 p-2 ring-1 ring-white/10 backdrop-blur transition-[background-color,transform,box-shadow] duration-300 hover:-translate-y-0.5 hover:bg-nuit-950/80 hover:ring-or/70 lg:hover:translate-x-1.5 lg:hover:translate-y-0"
             >
               <span aria-hidden className="spotlight -z-10" style={{ ["--spot-color" as string]: "rgb(245 163 0 / 0.16)", ["--spot-size" as string]: "260px" }} />
               <span className="relative aspect-[4/3] w-28 shrink-0 overflow-hidden rounded-lg bg-nuit md:aspect-[16/10] md:w-full lg:aspect-[4/3] lg:w-24">
@@ -81,7 +80,7 @@ export function Hero() {
           // Voile bleu nuit : opaque côté texte, plus léger à droite pour laisser voir le parc
           <div
             aria-hidden
-            className="absolute inset-0 bg-[linear-gradient(180deg,rgb(8_27_58/0.82)_0%,rgb(8_27_58/0.9)_60%,rgb(8_27_58/0.78)_100%)] lg:bg-[linear-gradient(90deg,var(--color-nuit-950)_0%,rgb(8_27_58/0.9)_38%,rgb(8_27_58/0.35)_75%,rgb(8_27_58/0.2)_100%)]"
+            className="absolute inset-0 bg-[linear-gradient(180deg,rgb(8_27_58/0.66)_0%,rgb(8_27_58/0.78)_60%,rgb(8_27_58/0.62)_100%)] lg:bg-[linear-gradient(90deg,rgb(8_27_58/0.86)_0%,rgb(8_27_58/0.66)_40%,rgb(8_27_58/0.12)_75%,rgb(8_27_58/0.04)_100%)]"
           />
         )}
         {!site.media.heroPoster && (
@@ -97,10 +96,10 @@ export function Hero() {
 
           <div>
             <div className="hero-in flex flex-wrap items-center gap-x-5 gap-y-3" style={d(0)}>
-              <p className="label-mono flex items-center gap-3 text-white/80">
-                <span className="text-or">Depuis {site.foundingYear}</span>
+              <p className="flex flex-wrap items-center gap-x-3 gap-y-1 font-wide text-[0.72rem] uppercase tracking-[0.05em] text-white/90 sm:text-[0.85rem] sm:tracking-[0.06em]">
+                <span className="whitespace-nowrap text-or">Depuis {site.foundingYear}</span>
                 <span aria-hidden className="h-px w-6 bg-white/40" />
-                {site.city}
+                <span className="whitespace-nowrap">{site.city}</span>
               </p>
               <OpenStatus tone="dark" />
             </div>
