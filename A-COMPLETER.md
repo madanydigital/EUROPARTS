@@ -61,7 +61,6 @@ Les 29 véhicules sont en ligne sur le site de test (`data/vehicles.ts`). Les ma
 | Tous | Durée et conditions de la garantie. Le badge « Garantie » est désactivé partout ; pour l'activer sur une voiture : `badgeGarantie: true`. | `garantie`, `badgeGarantie` |
 | Tous | Ordre des photos à valider ; vidéo si disponible (l'annonce du Macan en contient une, et 10 photos). | `photos`, `video` |
 | Peugeot 208 à 97 000 km | Équipements intérieurs et de sécurité : texte copié avant « Voir plus ». | `equipements` |
-| Crafter 86 500 km | Lien de l'annonce Leboncoin. | `lienLeboncoin` |
 
 > Les photos copiées depuis Leboncoin portent le filigrane « leboncoin ». Pour un rendu plus propre, remplacer par les fichiers d'origine (mêmes noms dans `public/vehicules/<id>/`).
 

@@ -1724,6 +1724,7 @@ export const vehicles: Vehicle[] = [
     badgeGarantie: false,
     garantie: null,
     disponible: true,
+    lienLeboncoin: "https://www.leboncoin.fr/ad/utilitaires/3289168552",
     caracteristiques: [
       { label: "TVA récupérable", value: "Oui" },
       { label: "Soumis à LOA / LLD", value: "Non" },
@@ -1797,7 +1798,6 @@ export const vehicles: Vehicle[] = [
       miseEnCirculation: { kind: "verify", text: "03/2022 dans les informations clés, 07/2021 dans la description" },
       portes: { kind: "verify", text: "4 portes dans les informations clés, 5 dans la description" },
       prix: { kind: "verify", text: "26 388 € en tête de l'annonce, 26 490 € TTC dans la description" },
-      lien: { kind: "missing", text: "lien de l'annonce Leboncoin" },
       garantie: GARANTIE,
       controleTechnique: CT_PARTICULIER,
       photos: ORDRE_PHOTOS,
