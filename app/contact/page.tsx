@@ -5,6 +5,7 @@ import { Container } from "@/components/ui/Container";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { ButtonLink } from "@/components/ui/Button";
 import { ContactForm } from "@/components/contact/ContactForm";
+import { vehicles, vehicleLabel } from "@/data/vehicles";
 import { ContactFormFromUrl } from "@/components/contact/ContactFormFromUrl";
 import { MapEmbed } from "@/components/MapEmbed";
 import { HoursList } from "@/components/HoursList";
@@ -127,7 +128,7 @@ export default function ContactPage() {
               </p>
               <div className="mt-8">
                 <Suspense fallback={<ContactForm />}>
-                  <ContactFormFromUrl />
+                  <ContactFormFromUrl labels={Object.fromEntries(vehicles.map((v) => [v.id, vehicleLabel(v)]))} />
                 </Suspense>
               </div>
             </div>

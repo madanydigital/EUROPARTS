@@ -10,6 +10,8 @@ import { VehiclesExplorerFromUrl } from "@/components/vehicles/VehiclesExplorerF
 import { telHref } from "@/components/contact-bits";
 import { vehicles } from "@/data/vehicles";
 import { site } from "@/data/site";
+import { showMarkers } from "@/components/ui/Marker";
+import type { VehicleSummary } from "@/lib/types";
 import { pageMetadata } from "@/lib/seo";
 
 export const metadata = pageMetadata({
@@ -21,7 +23,17 @@ export const metadata = pageMetadata({
 
 export default function VehiclesPage() {
   const available = vehicles.filter((v) => v.disponible);
-  const hasStock = vehicles.length > 0;
+  const hasStock = available.length > 0;
+  // Seulement ce qu'affichent les cartes : la page reste légère même avec un grand stock
+  const cards = available.map(
+    ({ id, marque, modele, version, annee, kilometrage, carburant, boite, puissance, prix, prixHT, categorie, photos, badgeGarantie, garantie, disponible, carrosserie, notes }): VehicleSummary => ({
+      id, marque, modele, version, annee, kilometrage, carburant, boite, puissance, prix, prixHT, categorie,
+      photos: photos.slice(0, 2),
+      photoCount: photos.length,
+      badgeGarantie, garantie, disponible, carrosserie,
+      notes: showMarkers ? { prix: notes?.prix, puissance: notes?.puissance } : undefined,
+    }),
+  );
 
   return (
     <>
@@ -55,8 +67,8 @@ export default function VehiclesPage() {
         <Container>
           {hasStock ? (
             <>
-              <Suspense fallback={<VehiclesExplorer vehicles={vehicles} />}>
-                <VehiclesExplorerFromUrl vehicles={vehicles} />
+              <Suspense fallback={<VehiclesExplorer vehicles={cards} />}>
+                <VehiclesExplorerFromUrl vehicles={cards} />
               </Suspense>
               <div className="mt-16">
                 <VehiclesEmpty compact />

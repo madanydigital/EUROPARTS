@@ -2,7 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { ViewTransition } from "react";
 import { ArrowUpRight, Camera, Car } from "lucide-react";
-import type { Vehicle } from "@/lib/types";
+import type { VehicleSummary } from "@/lib/types";
 import { formatNumber, formatPrice } from "@/lib/format";
 import { Missing, NoteMarker, showMarkers } from "@/components/ui/Marker";
 import { Odometer } from "@/components/motion/Odometer";
@@ -32,9 +32,21 @@ export function RaceNumber({ n, className = "" }: { n: number; className?: strin
 /**
  * Carte véhicule : grande photo (2e photo au survol), prix et kilométrage
  * en gros, puis les caractéristiques clés. Toute la carte est cliquable.
+ * `compact` (longue liste) : chiffres sans animation et photos chargées au défilement.
  */
-export function VehicleCard({ vehicle: v, index = 0, eager = false }: { vehicle: Vehicle; index?: number; eager?: boolean }) {
+export function VehicleCard({
+  vehicle: v,
+  index = 0,
+  eager = false,
+  compact = false,
+}: {
+  vehicle: VehicleSummary;
+  index?: number;
+  eager?: boolean;
+  compact?: boolean;
+}) {
   const [photo, photo2] = v.photos;
+  const photoCount = v.photoCount ?? v.photos.length;
   const name = `${v.marque} ${v.modele}`;
 
   return (
@@ -49,8 +61,7 @@ export function VehicleCard({ vehicle: v, index = 0, eager = false }: { vehicle:
                 alt={`${name} ${v.version}`}
                 fill
                 preload={eager}
-                // Photo chargée tout de suite (pas de chargement différé ni d'animation d'apparition)
-                loading={eager ? undefined : "eager"}
+                loading={eager ? undefined : compact ? "lazy" : "eager"}
                 sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"
                 className="object-cover transition-transform duration-[900ms] ease-[var(--ease-soft)] group-hover:scale-[1.05]"
               />
@@ -61,7 +72,8 @@ export function VehicleCard({ vehicle: v, index = 0, eager = false }: { vehicle:
                   aria-hidden
                   fill
                   sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"
-                  className="object-cover opacity-0 transition-opacity duration-500 group-hover:opacity-100"
+                  // Écrans tactiles : pas de survol, donc 2e photo non téléchargée
+                  className="hidden object-cover opacity-0 transition-opacity duration-500 group-hover:opacity-100 [@media(hover:hover)]:block"
                 />
               )}
               <span aria-hidden className="sheen" />
@@ -76,12 +88,12 @@ export function VehicleCard({ vehicle: v, index = 0, eager = false }: { vehicle:
 
         <div className="pointer-events-none absolute inset-x-0 top-0 flex items-start justify-between p-3">
           <RaceNumber n={index + 1} />
-          <GuaranteeBadge garantie={v.garantie} />
+          {v.badgeGarantie && <GuaranteeBadge garantie={v.garantie} />}
         </div>
         {v.photos.length > 0 && (
           <span className="pointer-events-none absolute bottom-3 left-3 inline-flex items-center gap-1.5 rounded-[4px] bg-encre/80 px-2 py-1 font-mono text-[0.7rem] font-medium text-white backdrop-blur">
             <Camera aria-hidden className="size-3.5" />
-            {v.photos.length} photo{v.photos.length > 1 ? "s" : ""}
+            {photoCount} photo{photoCount > 1 ? "s" : ""}
           </span>
         )}
         {!v.disponible && (
@@ -98,7 +110,7 @@ export function VehicleCard({ vehicle: v, index = 0, eager = false }: { vehicle:
             <span className="label-mono block text-muted">
               {v.marque} · {v.annee}
             </span>
-            <span className="mt-2 block font-wide text-[1.75rem] uppercase leading-[0.95] text-encre transition-colors group-hover:text-europe">
+            <span className="mt-2 block font-wide text-[1.75rem] uppercase leading-[1.05] text-encre transition-colors group-hover:text-europe">
               {v.modele}
             </span>
           </Link>
@@ -110,7 +122,7 @@ export function VehicleCard({ vehicle: v, index = 0, eager = false }: { vehicle:
           <div className="@container bg-white p-3">
             <dt className="label-mono text-[0.68rem] text-muted">{v.prixHT !== undefined ? "Prix TTC" : "Prix"}</dt>
             <dd className="mt-1 font-xwide text-[min(1.45rem,calc(100cqw/5.3))] leading-none whitespace-nowrap tabular-nums text-europe">
-              <Odometer value={formatPrice(v.prix)} />
+              {compact ? formatPrice(v.prix) : <Odometer value={formatPrice(v.prix)} />}
             </dd>
             {/* Utilitaires : prix hors taxe pour les professionnels */}
             {v.prixHT !== undefined && (
@@ -120,7 +132,7 @@ export function VehicleCard({ vehicle: v, index = 0, eager = false }: { vehicle:
           <div className="@container bg-white p-3">
             <dt className="label-mono text-[0.68rem] text-muted">Kilométrage</dt>
             <dd className="mt-1 font-xwide text-[min(1.45rem,calc((100cqw_-_1.75rem)/4.9))] leading-none whitespace-nowrap tabular-nums text-encre">
-              <Odometer value={formatNumber(v.kilometrage)} />
+              {compact ? formatNumber(v.kilometrage) : <Odometer value={formatNumber(v.kilometrage)} />}
               <span className="ml-1 font-sans text-sm font-semibold text-muted">km</span>
             </dd>
           </div>

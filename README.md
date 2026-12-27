@@ -29,7 +29,14 @@ Autres commandes : `npm run build` (build de production), `npm run start` (lance
 
 Règle : on n'invente rien. Une valeur `null` affiche un marqueur `[MANQUANT]`, et `verified: false` affiche `[À VÉRIFIER]`.
 
-## Ajouter un véhicule
+## Ajouter ou retirer un véhicule avec Claude Code
+
+- `/ajouter-voitures` : importe les véhicules du dossier `Annonce` absents du site (fiche, photos optimisées, plaques floutées), puis publie si le build passe.
+- `/retirer-voiture <véhicule>` : retire un véhicule vendu et le note dans `data/vehicules-vendus.json`.
+
+**Accueil** : les 3 voitures affichées sont choisies par la liste `ACCUEIL`, en bas de `data/vehicles.ts`.
+
+## Ajouter un véhicule à la main
 
 1. Déposez les photos dans `public/vehicules/<identifiant>/`, par exemple `public/vehicules/peugeot-308-2019/1.jpg`, `2.jpg`… Prenez du JPG d'environ 1600 px de large, au format paysage 4:3 de préférence. La première photo sert de vignette.
 2. Ouvrez `data/vehicles.ts` et ajoutez un objet dans le tableau `vehicles`. Le modèle complet est dans `data/vehicles.example.ts`. Ce fichier est fictif et n'est jamais affiché.
@@ -51,8 +58,9 @@ export const vehicles: Vehicle[] = [
     categorie: "voiture",              // voiture | utilitaire
     photos: ["/vehicules/peugeot-308-2019/1.jpg", "/vehicules/peugeot-308-2019/2.jpg"],
     // video: "https://www.youtube.com/watch?v=XXXXXXXXXXX", // facultatif : YouTube ou fichier .mp4 dans /public
-    garantie: "12 mois",               // null si la durée n'est pas connue (badge « Garantie » + marqueur)
-    disponible: true,                  // false = bandeau « Vendu »
+    badgeGarantie: false,              // true = badge « Garantie » affiché sur cette voiture
+    garantie: "12 mois",               // durée ajoutée au badge ; null si elle n'est pas connue
+    disponible: true,                  // false = retiré de l'accueil et de la page Véhicules
     // lienLeboncoin: "https://www.leboncoin.fr/ad/voitures/…", // facultatif
 
     // --- Fiche détaillée (tout est facultatif) ---
@@ -68,15 +76,15 @@ export const vehicles: Vehicle[] = [
     // notes: {
     //   prix: { kind: "verify", text: "l'annonce ne précise pas si le prix est TTC ou HT" },
     //   photos: { kind: "missing", text: "ordre d'affichage et photo principale" },
-    // },  // champs possibles : prix, puissance, garantie, controleTechnique, photos, video
+    // },  // champs possibles : voir VehicleNoteField dans lib/types.ts
   },
 ];
 ```
 
-Les six véhicules déjà présents (Skoda Superb, Porsche Macan, Peugeot 208, Volkswagen Crafter, Renault Megane, Audi A3) servent d'exemples complets ; le Crafter montre un utilitaire avec `prixHT`.
+Les véhicules déjà présents servent d'exemples complets ; les Crafter montrent un utilitaire avec `prixHT`.
 
 3. Enregistrez, puis publiez (voir ci-dessous). Le véhicule apparaît automatiquement :
-   - sur l'accueil, dans la « grille de départ » du haut de page et dans la section véhicules (les 6 premiers disponibles ; la grille du haut en montre 3) ;
+   - sur l'accueil, uniquement si son `id` est dans la liste `ACCUEIL` ;
    - sur `/vehicules`, avec les filtres (catégorie, énergie, boîte, prix maximum) et le tri ;
    - sur sa fiche `/vehicules/<id>` : galerie (glisser au doigt, visionneuse plein écran), fiche technique, équipements en onglets, historique, services, boutons « Appeler », « Demander un essai » (pré-remplit le formulaire) et « Voir l'annonce Leboncoin ».
 4. Véhicule vendu : passez `disponible: false`, ou supprimez l'objet. Quand le tableau est vide, la page affiche le message vers Leboncoin.

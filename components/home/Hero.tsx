@@ -8,14 +8,14 @@ import { HeroMedia } from "@/components/home/HeroMedia";
 import { OpenStatus } from "@/components/layout/OpenStatus";
 import { telHref } from "@/components/contact-bits";
 import { site } from "@/data/site";
-import { vehicles } from "@/data/vehicles";
+import { homeVehicles } from "@/data/vehicles";
 import { formatKm, formatPrice } from "@/lib/format";
 
 const d = (ms: number) => ({ ["--delay" as string]: `${ms}ms` });
 
 /** Les véhicules du moment, placés en quinconce comme sur une grille de départ. */
 function StartingGrid() {
-  const grid = vehicles.filter((v) => v.disponible).slice(0, 3);
+  const grid = homeVehicles;
   if (grid.length === 0) return null;
   return (
     <div>
@@ -56,7 +56,7 @@ function StartingGrid() {
                 <span className="label-mono truncate text-[0.62rem] text-white/60">
                   {v.marque} · {v.annee}
                 </span>
-                <span className="mt-1 truncate font-wide text-lg uppercase leading-none text-white">{v.modele}</span>
+                <span className="mt-1 truncate font-wide text-lg uppercase leading-tight text-white">{v.modele}</span>
                 <span className="mt-1.5 flex flex-wrap items-baseline gap-x-3 gap-y-0.5">
                   <span className="font-wide text-base tabular-nums text-or">{formatPrice(v.prix)}</span>
                   <span className="font-mono text-xs text-white/70">{formatKm(v.kilometrage)}</span>
@@ -105,7 +105,7 @@ export function Hero() {
             </div>
 
             {/* 3 lignes équilibrées ; taille calculée (globals.css > .hero-title) pour tenir en largeur et en hauteur */}
-            <h1 id="hero-titre" className="hero-title mt-6 font-narrow uppercase leading-[0.9] lg:mt-5">
+            <h1 id="hero-titre" className="hero-title mt-6 font-narrow uppercase leading-none lg:mt-5">
               <span className="line-mask">
                 <span className="line-in" style={d(80)}>
                   Véhicules d&apos;occasion
@@ -129,7 +129,7 @@ export function Hero() {
 
             <div className="hero-in mt-8 flex flex-col gap-3 sm:flex-row lg:mt-7" style={d(400)}>
               <ButtonLink href="/vehicules" size="lg" trailingIcon={ArrowRight} data-magnetic>
-                Voir nos véhicules
+                Voir tous nos véhicules
               </ButtonLink>
               <ButtonLink href={telHref} size="lg" variant="outline-light" icon={Phone} data-magnetic>
                 Nous appeler

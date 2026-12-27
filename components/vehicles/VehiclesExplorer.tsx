@@ -2,7 +2,7 @@
 
 import { useMemo, useRef, useState } from "react";
 import { RotateCcw, SlidersHorizontal, X } from "lucide-react";
-import type { Categorie, Vehicle } from "@/lib/types";
+import type { Categorie, VehicleSummary } from "@/lib/types";
 import { formatPrice } from "@/lib/format";
 import { VehicleCard } from "@/components/vehicles/VehicleCard";
 import { buttonClasses } from "@/components/ui/Button";
@@ -24,7 +24,7 @@ const chip = (active: boolean) =>
   }`;
 
 /** Filtres simples : catégorie, carburant, boîte, prix maximum, tri. */
-export function VehiclesExplorer({ vehicles, initialCategorie }: { vehicles: Vehicle[]; initialCategorie?: Categorie }) {
+export function VehiclesExplorer({ vehicles, initialCategorie }: { vehicles: VehicleSummary[]; initialCategorie?: Categorie }) {
   const priceCeil = useMemo(() => Math.ceil(Math.max(...vehicles.map((v) => v.prix), 0) / 1000) * 1000, [vehicles]);
   const fuels = useMemo(() => [...new Set(vehicles.map((v) => v.carburant))].sort(), [vehicles]);
   const gearboxes = useMemo(() => [...new Set(vehicles.map((v) => v.boite))].sort(), [vehicles]);
@@ -48,7 +48,7 @@ export function VehiclesExplorer({ vehicles, initialCategorie }: { vehicles: Veh
     if (sort === "prix-asc") sorted.sort((a, b) => a.prix - b.prix);
     if (sort === "prix-desc") sorted.sort((a, b) => b.prix - a.prix);
     if (sort === "km-asc") sorted.sort((a, b) => a.kilometrage - b.kilometrage);
-    if (sort === "annee-desc") sorted.sort((a, b) => b.annee - a.annee);
+    if (sort === "annee-desc") sorted.sort((a, b) => b.annee - a.annee || a.kilometrage - b.kilometrage);
     return sorted;
   }, [vehicles, cat, carburant, boite, prixMax, sort]);
 
@@ -210,9 +210,9 @@ export function VehiclesExplorer({ vehicles, initialCategorie }: { vehicles: Veh
 
       {filtered.length > 0 ? (
         <ul className="mt-6 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-          {filtered.map((v) => (
+          {filtered.map((v, i) => (
             <li key={v.id} className="fade-in">
-              <VehicleCard vehicle={v} index={vehicles.indexOf(v)} eager={vehicles.indexOf(v) < 2} />
+              <VehicleCard vehicle={v} index={vehicles.indexOf(v)} eager={i < 2} compact />
             </li>
           ))}
         </ul>

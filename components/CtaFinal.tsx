@@ -23,7 +23,7 @@ export function CtaFinal({
       />
       <Container className="relative py-16 sm:py-24">
         <div className="max-w-2xl">
-          <h2 id="cta-titre" className="text-balance font-wide text-[2.2rem] uppercase leading-[0.95] sm:text-6xl">
+          <h2 id="cta-titre" className="text-balance font-wide text-[2.2rem] uppercase leading-[1.05] sm:text-6xl">
             <SplitWords step={45}>{title}</SplitWords>
           </h2>
           <p className="reveal mt-5 text-lg text-white/90">{text}</p>

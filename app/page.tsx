@@ -13,11 +13,9 @@ import { Reviews } from "@/components/Reviews";
 import { VisitAccess } from "@/components/VisitAccess";
 import { CtaFinal } from "@/components/CtaFinal";
 import { HOME_SERVICES_COUNT } from "@/data/services";
-import { vehicles } from "@/data/vehicles";
+import { homeVehicles, vehicles } from "@/data/vehicles";
 
 export default function HomePage() {
-  const featured = vehicles.filter((v) => v.disponible).slice(0, 6);
-
   return (
     <>
       {/* 0. Intro « feux de départ » (1re visite de la session) */}
@@ -33,22 +31,17 @@ export default function HomePage() {
       {/* 3. Véhicules */}
       <section aria-labelledby="vehicules-titre" className="bg-beton py-20 sm:py-28">
         <Container>
-          <div className="flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
-            <SectionHeading
-              id="vehicules-titre"
-              index="01"
-              eyebrow="Nos véhicules"
-              title="Occasions garanties"
-              description="Voitures et utilitaires toutes marques, vendus avec une garantie professionnelle."
-            />
-            <ButtonLink href="/vehicules" variant="dark" trailingIcon={ArrowRight} className="self-start md:self-auto">
-              Voir tous nos véhicules
-            </ButtonLink>
-          </div>
+          <SectionHeading
+            id="vehicules-titre"
+            index="01"
+            eyebrow="Nos véhicules"
+            title="Occasions garanties"
+            description="Voitures et utilitaires toutes marques, vendus avec une garantie professionnelle."
+          />
 
-          {featured.length > 0 ? (
+          {homeVehicles.length > 0 ? (
             <ul className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-              {featured.map((v) => (
+              {homeVehicles.map((v) => (
                 <li key={v.id}>
                   <VehicleCard vehicle={v} index={vehicles.indexOf(v)} />
                 </li>
@@ -71,6 +64,12 @@ export default function HomePage() {
               </div>
             </>
           )}
+
+          <div className="mt-12 flex justify-center">
+            <ButtonLink href="/vehicules" size="lg" trailingIcon={ArrowRight} className="w-full sm:w-auto">
+              Voir tous nos véhicules
+            </ButtonLink>
+          </div>
         </Container>
       </section>
 

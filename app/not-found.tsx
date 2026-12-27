@@ -51,7 +51,7 @@ export default function NotFound() {
             <span aria-hidden className="w-8 bg-europe sm:w-10" />
           </p>
 
-          <h1 className="mt-10 font-wide text-[2.6rem] uppercase leading-[0.95] sm:text-6xl">
+          <h1 className="mt-10 font-wide text-[2.6rem] uppercase leading-[1.05] sm:text-6xl">
             <span className="line-mask">
               <span className="line-in" style={{ ["--delay" as string]: "120ms" }}>
                 Panne sèche&nbsp;!

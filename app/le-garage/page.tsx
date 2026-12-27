@@ -1,5 +1,5 @@
 import Image from "next/image";
-import { Camera, Car, Cog, Wrench } from "lucide-react";
+import { Car, Cog, Wrench } from "lucide-react";
 import { PageHeader } from "@/components/PageHeader";
 import { Container } from "@/components/ui/Container";
 import { SectionHeading } from "@/components/ui/SectionHeading";
@@ -26,8 +26,20 @@ const pillars = [
   { icon: Wrench, title: "Atelier", text: "Mécanique, carrosserie et pneus." },
 ];
 
-// Galerie : une grande photo, puis quatre plus petites.
-const tile = ["sm:col-span-2 sm:row-span-2", "", "", "", ""];
+// Galerie : seules les photos fournies sont affichées (src: null = emplacement masqué).
+const photos = site.media.garagePhotos.flatMap(({ src, alt }) => (src ? [{ src, alt }] : []));
+
+// Une grande photo, puis les autres : la grille reste pleine de 1 à 5 photos.
+const BIG = "sm:col-span-2 sm:row-span-2";
+const WIDE = "sm:col-span-2";
+const layouts: Record<number, string[]> = {
+  1: ["sm:col-span-4 sm:row-span-2"],
+  2: [BIG, BIG],
+  3: [BIG, WIDE, WIDE],
+  4: [BIG, WIDE, "", ""],
+  5: [BIG, "", "", "", ""],
+};
+const tiles = layouts[photos.length] ?? layouts[5];
 
 export default function GaragePage() {
   return (
@@ -109,31 +121,15 @@ export default function GaragePage() {
             )}
           </div>
           <ul className="mt-10 grid auto-rows-[200px] grid-cols-1 gap-3 sm:auto-rows-[210px] sm:grid-cols-4 lg:auto-rows-[240px]">
-            {site.media.garagePhotos.map((photo, i) => (
-              <li key={photo.alt} className={`${photo.src ? "group" : "reveal"} relative overflow-hidden rounded-2xl ${tile[i] ?? ""}`}>
-                {photo.src ? (
-                  <Image
-                    src={photo.src}
-                    alt={photo.alt}
-                    fill
-                    sizes={i === 0 ? "(min-width: 640px) 50vw, 100vw" : "(min-width: 640px) 25vw, 100vw"}
-                    className="reveal-ck object-cover object-[center_78%] transition-transform duration-[900ms] ease-[var(--ease-soft)] group-hover:scale-[1.04]"
-                  />
-                ) : (
-                  // Emplacement stylisé : cadre de visée sur fond nuit, en attendant la photo
-                  <div className="on-dark checker-faint relative flex size-full flex-col items-center justify-center gap-3 bg-nuit p-5 text-center text-white">
-                    <span aria-hidden className="absolute top-4 left-4 size-6 border-t-2 border-l-2 border-or" />
-                    <span aria-hidden className="absolute top-4 right-4 size-6 border-t-2 border-r-2 border-or" />
-                    <span aria-hidden className="absolute bottom-4 left-4 size-6 border-b-2 border-l-2 border-or" />
-                    <span aria-hidden className="absolute right-4 bottom-4 size-6 border-r-2 border-b-2 border-or" />
-                    <span aria-hidden className="label-mono absolute top-5 left-1/2 -translate-x-1/2 text-[0.6rem] text-white/50">
-                      Photo {String(i + 1).padStart(2, "0")} / 05
-                    </span>
-                    <Camera aria-hidden className="size-9 text-white/60" strokeWidth={1.25} />
-                    <span className="font-wide text-sm uppercase">{photo.alt}</span>
-                    <Missing>photo</Missing>
-                  </div>
-                )}
+            {photos.map((photo, i) => (
+              <li key={photo.src} className={`group relative overflow-hidden rounded-2xl ${tiles[i] ?? ""}`}>
+                <Image
+                  src={photo.src}
+                  alt={photo.alt}
+                  fill
+                  sizes={tiles[i] ? "(min-width: 640px) 50vw, 100vw" : "(min-width: 640px) 25vw, 100vw"}
+                  className="reveal-ck object-cover object-[center_78%] transition-transform duration-[900ms] ease-[var(--ease-soft)] group-hover:scale-[1.04]"
+                />
               </li>
             ))}
           </ul>

@@ -99,7 +99,7 @@ export default function MentionsLegalesPage() {
           </p>
 
           <h2>Crédits</h2>
-          <p>Polices Barlow et Barlow Condensed (licence SIL Open Font License). Pictogrammes Lucide (licence ISC).</p>
+          <p>Polices Archivo et IBM Plex Mono (licence SIL Open Font License). Pictogrammes Lucide (licence ISC).</p>
         </div>
       </Container>
     </>

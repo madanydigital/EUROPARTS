@@ -1,4 +1,4 @@
-import type { Address, OpeningDay, TimeSlot } from "@/lib/types";
+import type { Address, OpeningDay, TimeSlot, Vehicle } from "@/lib/types";
 
 const priceFormatter = new Intl.NumberFormat("fr-FR", {
   style: "currency",
@@ -10,6 +10,22 @@ const numberFormatter = new Intl.NumberFormat("fr-FR");
 export const formatPrice = (n: number) => priceFormatter.format(n);
 export const formatKm = (n: number) => `${numberFormatter.format(n)} km`;
 export const formatNumber = (n: number) => numberFormatter.format(n);
+
+/** Boîte de vitesses : "Manuelle, 6 rapports", sans répéter le type s'il figure déjà dans le détail. */
+export function formatBoite(boite: string, detail?: string): string {
+  if (!detail) return boite;
+  return detail.toLowerCase().startsWith(boite.toLowerCase()) ? detail : `${boite}, ${detail}`;
+}
+
+/**
+ * Véhicule de moins de 4 ans : pas encore soumis au contrôle technique.
+ * Calculé au moment du build, d'après `miseEnCirculation` ("MM/AAAA").
+ */
+export function moinsDe4Ans(v: Pick<Vehicle, "miseEnCirculation">, now = new Date()): boolean {
+  const m = v.miseEnCirculation?.match(/^(\d{2})\/(\d{4})$/);
+  if (!m) return false;
+  return (now.getFullYear() - Number(m[2])) * 12 + (now.getMonth() + 1 - Number(m[1])) < 48;
+}
 
 /** "08:30" -> "8h30" */
 export function formatTime(t: string): string {

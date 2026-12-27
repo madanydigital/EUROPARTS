@@ -7,6 +7,7 @@ import {
   ChevronRight,
   CircleCheck,
   FileText,
+  Info,
   MapPin,
   Phone,
   Plane,
@@ -25,7 +26,7 @@ import { OpenStatus } from "@/components/layout/OpenStatus";
 import { telHref } from "@/components/contact-bits";
 import { getVehicle, vehicles } from "@/data/vehicles";
 import { site } from "@/data/site";
-import { addressLines, formatKm, formatPrice } from "@/lib/format";
+import { addressLines, formatBoite, formatKm, formatPrice, moinsDe4Ans } from "@/lib/format";
 import { Odometer } from "@/components/motion/Odometer";
 import { siteUrl } from "@/lib/seo";
 import type { Vehicle } from "@/lib/types";
@@ -115,6 +116,15 @@ function SpecGroup({ title, rows }: { title: string; rows: Row[] }) {
   );
 }
 
+/** Points à vérifier regroupés sous la galerie (les autres s'affichent à côté de leur champ) */
+const GALLERY_NOTES = [
+  "photos", "video", "identite", "modele", "categorie", "kilometrage", "boite",
+  "miseEnCirculation", "portes", "historique", "equipements", "lien",
+] as const;
+
+/** Ligne d'historique à lire avec attention : pas de coche verte */
+const isNotice = (h: string) => /sinistre apparaît|identifiée|détecté \(/i.test(h);
+
 function serviceIcon(s: string) {
   if (/carte grise/i.test(s)) return FileText;
   if (/financement/i.test(s)) return Wallet;
@@ -151,12 +161,18 @@ export default async function VehiclePage({ params }: Props) {
     ...(v.transmission ? [["Transmission", v.transmission] as [string, React.ReactNode]] : []),
   ];
 
+  // Moins de 4 ans : jamais « non valide », le contrôle technique n'est pas encore exigé
+  const recent = moinsDe4Ans(v);
+  const ctText = recent
+    ? "Véhicule de moins de 4 ans, pas encore soumis au contrôle technique"
+    : (v.controleTechnique ?? (v.notes?.controleTechnique ? "Non renseigné" : "—"));
+  const ctNote = recent ? undefined : v.notes?.controleTechnique;
   const controleTechnique = (
     <>
-      {v.controleTechnique ?? (v.notes?.controleTechnique ? "Non renseigné" : "—")}
-      {showMarkers && v.notes?.controleTechnique && (
+      {ctText}
+      {showMarkers && ctNote && (
         <span className="mt-1 block font-normal">
-          <NoteMarker note={v.notes.controleTechnique} />
+          <NoteMarker note={ctNote} />
         </span>
       )}
     </>
@@ -180,7 +196,7 @@ export default async function VehiclePage({ params }: Props) {
         ["Énergie", v.carburant],
         ["Puissance", `${v.puissance} ch`, v.notes?.puissance && <NoteMarker note={v.notes.puissance} />],
         ...(v.puissanceFiscale ? [["Puissance fiscale", `${v.puissanceFiscale} CV`] as [string, string]] : []),
-        ["Boîte de vitesses", v.boiteDetail ? `${v.boite}, ${v.boiteDetail}` : v.boite],
+        ["Boîte de vitesses", formatBoite(v.boite, v.boiteDetail)],
         ...(v.transmission ? [["Transmission", v.transmission] as [string, string]] : []),
       ],
     },
@@ -203,8 +219,8 @@ export default async function VehiclePage({ params }: Props) {
         ["Kilométrage", formatKm(v.kilometrage)],
         [
           "Contrôle technique",
-          v.controleTechnique ?? (v.notes?.controleTechnique ? "Non renseigné" : "—"),
-          v.notes?.controleTechnique && <NoteMarker note={v.notes.controleTechnique} />,
+          ctText,
+          ctNote && <NoteMarker note={ctNote} />,
         ],
       ],
     },
@@ -240,7 +256,7 @@ export default async function VehiclePage({ params }: Props) {
                   {v.reference ? ` · Réf. ${v.reference}` : ""}
                 </Eyebrow>
               </div>
-              <h1 className="mt-4 font-xwide uppercase leading-[0.9]">
+              <h1 className="mt-4 font-xwide uppercase leading-none">
                 <span className="line-mask">
                   <span className="line-in block text-[1.35rem] text-white/70 sm:text-2xl" style={{ ["--delay" as string]: "60ms" }}>
                     {v.marque}
@@ -275,10 +291,11 @@ export default async function VehiclePage({ params }: Props) {
           {/* Galerie */}
           <div className="lg:col-span-7">
             <VehicleGallery photos={v.photos} alt={`${name} ${v.version}`} morphName={`vh-${v.id}`} />
-            {showMarkers && (v.notes?.photos || v.notes?.video) && (
+            {showMarkers && v.notes && (
               <p className="mt-3 flex flex-wrap gap-2 text-sm">
-                <NoteMarker note={v.notes?.photos} />
-                <NoteMarker note={v.notes?.video} />
+                {GALLERY_NOTES.map((k) => (
+                  <NoteMarker key={k} note={v.notes?.[k]} />
+                ))}
               </p>
             )}
             {v.video && (
@@ -293,7 +310,7 @@ export default async function VehiclePage({ params }: Props) {
             <div className="rounded-2xl bg-white p-6 shadow-[0_40px_80px_-50px_rgb(8_27_58/0.6)] ring-1 ring-ligne sm:p-8 lg:sticky lg:top-28">
               <div className="flex flex-wrap items-center justify-between gap-3">
                 <p className="label-mono text-muted">{v.prixHT !== undefined ? "Prix TTC" : "Prix"}</p>
-                <GuaranteeBadge garantie={v.garantie} />
+                {v.badgeGarantie && <GuaranteeBadge garantie={v.garantie} />}
               </div>
               <p className="mt-2 font-xwide text-[2.9rem] leading-none tabular-nums text-europe sm:text-6xl">
                 <Odometer value={formatPrice(v.prix)} />
@@ -406,7 +423,11 @@ export default async function VehiclePage({ params }: Props) {
                 <ul className="mt-6 grid gap-3 sm:grid-cols-2">
                   {v.historique.map((h) => (
                     <li key={h} className="reveal flex items-start gap-3 rounded-xl bg-white p-4 ring-1 ring-ligne">
-                      <CircleCheck aria-hidden className="mt-0.5 size-5 shrink-0 text-ouvert" />
+                      {isNotice(h) ? (
+                        <Info aria-hidden className="mt-0.5 size-5 shrink-0 text-muted" />
+                      ) : (
+                        <CircleCheck aria-hidden className="mt-0.5 size-5 shrink-0 text-ouvert" />
+                      )}
                       <span className="font-medium text-encre">{h}</span>
                     </li>
                   ))}

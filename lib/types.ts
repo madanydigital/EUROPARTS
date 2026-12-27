@@ -76,7 +76,9 @@ export type Vehicle = {
   photos: string[];
   /** URL d'une vidéo (.mp4 dans /public ou lien YouTube) */
   video?: string;
-  /** Durée de garantie, ex. "12 mois". null = durée inconnue (marqueur affiché) */
+  /** true = badge rouge « Garantie » affiché sur ce véhicule. Absent ou false = pas de badge (défaut) */
+  badgeGarantie?: boolean;
+  /** Durée de garantie, ex. "12 mois", ajoutée au texte du badge. null = durée inconnue */
   garantie: string | null;
   disponible: boolean;
   lienLeboncoin?: string;
@@ -89,7 +91,7 @@ export type Vehicle = {
   carrosserie?: string;
   /** Première mise en circulation, ex. "06/2018" */
   miseEnCirculation?: string;
-  /** Détail de la boîte, ex. "DSG, 6 rapports" */
+  /** Détail de la boîte sans répéter « Manuelle » / « Automatique », ex. "DSG, 6 rapports" ou "6 rapports" */
   boiteDetail?: string;
   /** En CV fiscaux */
   puissanceFiscale?: number;
@@ -113,7 +115,31 @@ export type Vehicle = {
   notes?: Partial<Record<VehicleNoteField, VehicleNote>>;
 };
 
-export type VehicleNoteField = "prix" | "puissance" | "garantie" | "controleTechnique" | "photos" | "video";
+export type VehicleNoteField =
+  | "prix"
+  | "puissance"
+  | "garantie"
+  | "controleTechnique"
+  | "photos"
+  | "video"
+  // Regroupés sous la galerie de la fiche
+  | "identite"
+  | "modele"
+  | "categorie"
+  | "kilometrage"
+  | "boite"
+  | "miseEnCirculation"
+  | "portes"
+  | "historique"
+  | "equipements"
+  | "lien";
+
+/** Ce dont une carte a besoin : la fiche complète n'est pas envoyée au navigateur sur /vehicules */
+export type VehicleSummary = Pick<
+  Vehicle,
+  | "id" | "marque" | "modele" | "version" | "annee" | "kilometrage" | "carburant" | "boite" | "puissance"
+  | "prix" | "prixHT" | "categorie" | "photos" | "badgeGarantie" | "garantie" | "disponible" | "carrosserie"
+> & { photoCount?: number; notes?: Pick<NonNullable<Vehicle["notes"]>, "prix" | "puissance"> };
 
 /** "verify" = [À VÉRIFIER : …], "missing" = [À COMPLÉTER : …] */
 export type VehicleNote = { kind: "verify" | "missing"; text: string };

@@ -21,6 +21,7 @@ export const exampleVehicles: Vehicle[] = [
     prix: 12990,
     categorie: "voiture",
     photos: [],
+    badgeGarantie: false,
     garantie: "12 mois",
     disponible: true,
   },

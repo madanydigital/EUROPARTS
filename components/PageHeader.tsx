@@ -73,7 +73,7 @@ export function PageHeader({
           </div>
         )}
         <h1
-          className="page-title mt-5 max-w-5xl text-balance font-wide uppercase leading-[0.92]"
+          className="page-title mt-5 max-w-5xl text-balance font-wide uppercase leading-[1.02]"
           style={{ ["--lw" as string]: longestWord }}
         >
           <SplitWords mode="load" delay={120} step={70}>

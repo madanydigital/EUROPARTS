@@ -65,7 +65,7 @@ export function SectionHeading({
       )}
       <Tag
         id={id}
-        className={`mt-4 text-balance font-wide uppercase leading-[0.95] ${
+        className={`mt-4 text-balance font-wide uppercase leading-[1.05] ${
           compact ? "text-[2rem] sm:text-4xl xl:text-[2.6rem]" : "text-[2.1rem] sm:text-5xl lg:text-[3.6rem]"
         } ${
           tone === "dark" ? "text-white" : "text-encre"

@@ -19,26 +19,49 @@ Dès qu'une donnée est renseignée dans le fichier indiqué, le marqueur dispar
 | **Lien de la page Facebook** | `data/site.ts` → `social.facebook` | Remplacer `null` par l'URL complète. |
 | Horaires du **magasin de pièces** : sont-ils les mêmes que ceux du showroom ? | `data/site.ts` → `hours` | Une seule grille d'horaires est affichée aujourd'hui. Si les horaires diffèrent, le signaler pour adapter l'affichage. |
 
-## 2. Véhicules (importés les 8 et 10 décembre 2026 depuis le dossier `Annonce`)
+## 2. Véhicules (29, importés en décembre 2026 depuis le dossier `Annonce`)
 
-Les 6 véhicules sont en ligne sur le site de test (`data/vehicles.ts`). Points ouverts (marqueurs jaunes, visibles avec `NEXT_PUBLIC_SHOW_MARKERS=true`) :
+Les 29 véhicules sont en ligne sur le site de test (`data/vehicles.ts`). Les marqueurs jaunes sont visibles avec `NEXT_PUBLIC_SHOW_MARKERS=true`.
 
-| Véhicule | Point à régler | Champ dans `data/vehicles.ts` |
+### À régler en premier
+
+| Véhicule | Point à régler | Champ |
 |---|---|---|
-| Tous sauf le Crafter | **Prix TTC ou HT ?** Les annonces ne le précisent pas. | `notes.prix` (retirer la note une fois confirmé ; ajouter `prixHT` si utile) |
-| Les 6 | **Durée et conditions de la garantie**, non précisées. | `garantie` (ex. `"12 mois"`) et `notes.garantie` |
-| Les 6 | **Ordre des photos et photo principale** : ordre provisoire = 3/4 avant, puis les autres vues. | ordre du tableau `photos`, puis retirer `notes.photos` |
-| Crafter, Megane, A3 | **Contrôle technique non valide** (indiqué par l'annonce). Un CT de moins de 6 mois est nécessaire pour vendre à un particulier, **à faire avant d'afficher le véhicule comme disponible**. Les 3 sont pour l'instant affichés disponibles, comme le Macan. | `controleTechnique`, `notes.controleTechnique`, `disponible` |
-| Crafter, Megane, A3 | **Vidéo**, si disponible. | `video` et `notes.video` |
-| Volkswagen Crafter | **Prix : 25 489 €** (informations clés, retenu) **ou 25 490 €** (titre et description) ? Prix HT : 21 241 €. | `prix`, `prixHT` et `notes.prix` |
-| Volkswagen Crafter | **Nombre de portes : 4** (informations clés) **ou 5** (description) ? Non affiché tant que ce n'est pas confirmé. | `portes` |
-| Audi A3 | **Année** : la description de l'annonce indique « 2019 », mais l'année modèle et la 1re mise en circulation sont 2016. **2016 est affiché**, comme demandé par la fiche. | `annee`, `miseEnCirculation` |
-| Porsche Macan | **Contrôle technique non valide** (indiqué par l'annonce). Un véhicule vendu à un particulier doit avoir un CT de moins de 6 mois : **à régler avec Salem avant la publication du site.** | `controleTechnique` et `notes.controleTechnique` |
-| Porsche Macan | **Puissance : 252 ch** (informations clés) **ou 245 ch** (description) ? À confirmer avec la carte grise. | `puissance`, `version` et `notes.puissance` |
-| Porsche Macan | L'annonce Leboncoin compte **10 photos et une vidéo**, le dossier n'en contient que 3. | `photos`, `video`, `notes.photos`, `notes.video` |
-| Peugeot 208 | **Contrôle technique** non précisé dans l'annonce. | `controleTechnique` et `notes.controleTechnique` |
-| Peugeot 208 | **Vidéo**, si disponible. | `video` et `notes.video` |
-| Skoda Superb | **Contrôle technique** non mentionné dans l'annonce. | `controleTechnique` et `notes.controleTechnique` |
+| Crafter 86 500 km (réf. CRAFTEREP403) | **Doublon possible** avec le Crafter 2021 (réf. CRAFTEREP055, 85 750 km) : même date 07/2021 et même intérieur cuir dans la description. Kilométrage, prix et référence diffèrent, il est donc affiché. | `notes.identite` |
+| Dacia Duster, Ford C-MAX, Peugeot Partner 2024 | **Sinistre ou expertise** dans l'historique : nature et réparations ? Pour le C-MAX, aussi l'origine de l'importation. | `historique`, `notes.historique` |
+| Porsche Macan, Crafter 2021, Megane, A3, Partner 2020, Crafter 86 500 km, C-MAX, Superb 2017, Twingo, Superb Scout | **Contrôle technique non valide** (indiqué par l'annonce) : à faire avant une vente à un particulier. | `controleTechnique` |
+| Skoda Superb 2018, 208 (les deux), C3, 508, C3 Aircross, Crafter 92 900 / 97 600 / 95 000 / 149 000 km, Polo, Vito, Duster, Optima, Smart | **Contrôle technique non précisé** dans l'annonce. | `controleTechnique` |
+| Ford Focus, VW Caddy (01/2023), Citroën C4 (02/2023) | **Bientôt 4 ans** : contrôle technique à prévoir. Le site cessera d'afficher « moins de 4 ans » à la première mise à jour qui suit cette date. L'annonce indique « non valide » pour la Focus et la C4. | `controleTechnique` |
+
+### Contradictions dans les annonces
+
+| Véhicule | Contradiction | Affiché | Champ |
+|---|---|---|---|
+| Peugeot 508 | Texte : break (SW). **Photos : berline.** | « 508 II », sans carrosserie | `modele`, `carrosserie` |
+| VW Polo | Boîte DSG 7 (titre, description) ou manuelle (informations clés) | Automatique | `boite` |
+| Ford Focus | Boîte automatique (titre, description) ou manuelle (informations clés) | Automatique | `boite` |
+| Porsche Macan | 252 ch ou 245 ch | 252 ch | `puissance` |
+| Peugeot Partner 2020 et 2024 | 100 ch ou 102 ch | 100 ch | `puissance` |
+| Mercedes Vito | 177 950 km ou 177 350 km | 177 950 km | `kilometrage` |
+| Smart Fortwo | 114 415 km ou 117 415 km | 114 415 km | `kilometrage` |
+| Renault Twingo | 3 950 km pour 2021 : très faible, à confirmer | 3 950 km | `kilometrage` |
+| Crafter 86 500 km | 26 388 € ou 26 490 € ; 03/2022 ou 07/2021 ; 4 ou 5 portes | 26 388 €, 03/2022, portes non affichées | `prix`, `miseEnCirculation`, `portes` |
+| Crafter 95 000 km | 21 000 € HT donne 25 200 € TTC, l'annonce indique 25 490 € | 25 490 € | `prix`, `prixHT` |
+| Crafter 2021 | 25 489 € ou 25 490 € ; 4 ou 5 portes | 25 489 €, portes non affichées | `prix`, `portes` |
+| Audi A3 | 2016 ou « 2019 » dans la description | 2016 | `annee` |
+| Citroën C3 | Version société : bien immatriculée en utilitaire ? | Utilitaire | `categorie` |
+| Citroën C3 Aircross | « III » dans l'annonce, génération à confirmer | « C3 Aircross » | `modele` |
+| Superb Scout, C-MAX | Couleur « gris » dans l'annonce, bleu sur les photos | Gris | `couleur` |
+
+### Informations manquantes
+
+| Véhicule | À fournir | Champ |
+|---|---|---|
+| Tous les véhicules sans prix HT | Prix TTC ou HT ? | `notes.prix` |
+| Tous | Durée et conditions de la garantie. Le badge « Garantie » est désactivé partout ; pour l'activer sur une voiture : `badgeGarantie: true`. | `garantie`, `badgeGarantie` |
+| Tous | Ordre des photos à valider ; vidéo si disponible (l'annonce du Macan en contient une, et 10 photos). | `photos`, `video` |
+| Peugeot 208 à 97 000 km | Équipements intérieurs et de sécurité : texte copié avant « Voir plus ». | `equipements` |
+| Crafter 86 500 km | Lien de l'annonce Leboncoin. | `lienLeboncoin` |
 
 > Les photos copiées depuis Leboncoin portent le filigrane « leboncoin ». Pour un rendu plus propre, remplacer par les fichiers d'origine (mêmes noms dans `public/vehicules/<id>/`).
 
@@ -50,7 +73,7 @@ Les 6 véhicules sont en ligne sur le site de test (`data/vehicles.ts`). Points 
 | **Vidéo d'ambiance du garage** (MP4 H.264, muette, 10 à 20 s, moins de 4 Mo si possible) et une **image de repli** (JPG) | `public/video/` | `data/site.ts` → `media.heroVideo` et `media.heroPoster` |
 | **2 photos manquantes** pour la galerie : atelier et équipe | `public/garage/` | `data/site.ts` → `media.garagePhotos` (champ `src`) |
 
-> **Photos du garage** (dossier `PHOTO`, fournies par Madany le 8 décembre 2026) : copiées dans `public/garage/`. La vue du parc avec l'enseigne sert de fond au haut de la page d'accueil (`media.heroPoster`) et ouvre la galerie « Le garage » avec l'espace d'accueil et le parc. **Restent à fournir : une photo de l'atelier et une photo de l'équipe** (et, si souhaité, du magasin de pièces). Sur la photo de l'enseigne, deux plaques d'immatriculation sont partiellement lisibles : à flouter si vous préférez.
+> **Photos du garage** (dossier `PHOTO`, fournies par Madany le 8 décembre 2026) : copiées dans `public/garage/`. La vue du parc avec l'enseigne sert de fond au haut de la page d'accueil (`media.heroPoster`) et ouvre la galerie « Le garage » avec l'espace d'accueil et le parc. **Restent à fournir : une photo de l'atelier et une photo de l'équipe** (et, si souhaité, du magasin de pièces). Les plaques sont floutées sur les trois photos ; tant qu'une photo manque, son emplacement est masqué.
 
 > Le logo avait été déplacé de `public/` vers `PHOTO/`. Une copie a été remise dans `public/logo-europarts.jpeg` : le site en a besoin à cet endroit.
 
