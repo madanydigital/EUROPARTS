@@ -1,14 +1,13 @@
 import { services } from "@/data/services";
 
-/** Bandeau défilant des activités (décoratif : les services sont listés en clair plus bas). */
+/** Bandeau défilant des activités, chacune avec son pictogramme (décoratif : les services sont listés en clair plus bas). */
 export function Ticker() {
-  const items = services.map((s) => s.title);
   const row = (
     <ul className="flex shrink-0 items-center">
-      {items.map((t) => (
-        <li key={t} className="flex items-center">
-          <span className="px-6 font-wide text-sm uppercase whitespace-nowrap text-white sm:text-base">{t}</span>
-          <span className="checker size-3 shrink-0" style={{ ["--ck-size" as string]: "6px" }} />
+      {services.map(({ title, icon: Icon }) => (
+        <li key={title} className="flex items-center gap-3 px-6 sm:px-7">
+          <Icon className="size-5 shrink-0 text-or sm:size-6" strokeWidth={1.75} />
+          <span className="font-wide text-sm uppercase whitespace-nowrap text-white sm:text-base">{title}</span>
         </li>
       ))}
     </ul>
