@@ -97,6 +97,10 @@ Le logo porte des drapeaux à damier et une couronne de laurier : le site se lit
 - **Damier** : `checker` (bandes), `checker-faint` (trame de fond), `reveal-ck` (photo révélée case par case au défilement), et la transition de page en damier (`app/(site)/template.tsx`).
 - **Mouvement** : tout passe par du CSS (révélations au défilement, bandeau défilant, transitions de page). Rien ne bouge si l'appareil demande moins d'animations (`prefers-reduced-motion`).
 
+## Mascotte
+
+Neuf poses dans `public/mascotte`, affichées par `components/Mascotte.tsx`. Pour en changer sur une page intérieure : `mascotte="…"` dans son `PageHeader`.
+
 ## Formulaire de contact
 
 Les demandes arrivent sur `/api/contact`, qui vérifie à nouveau les champs côté serveur et les envoie par e-mail avec [Resend](https://resend.com), depuis `contact@europartsfrance.fr`. Le bouton « Répondre » de l'e-mail répond directement au client s'il a laissé son adresse.

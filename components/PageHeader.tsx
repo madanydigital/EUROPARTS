@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { ChevronRight } from "lucide-react";
 import type { ReactNode } from "react";
+import { Mascotte, type Pose } from "@/components/Mascotte";
 import { Container } from "@/components/ui/Container";
 import { Eyebrow } from "@/components/ui/SectionHeading";
 import { SplitWords } from "@/components/motion/SplitWords";
@@ -18,6 +19,7 @@ export function PageHeader({
   index,
   intro,
   crumbs = [],
+  mascotte,
   children,
 }: {
   title: ReactNode;
@@ -26,6 +28,8 @@ export function PageHeader({
   index?: string;
   intro?: ReactNode;
   crumbs?: Crumb[];
+  /** Pose de la mascotte, debout sur la bande à damier */
+  mascotte?: Pose;
   children?: ReactNode;
 }) {
   const d = (ms: number) => ({ ["--delay" as string]: `${ms}ms` });
@@ -43,7 +47,7 @@ export function PageHeader({
           {index}
         </span>
       )}
-      <Container className="relative py-12 sm:py-16 lg:py-24">
+      <Container className={`relative py-12 sm:py-16 lg:py-24 ${mascotte ? "max-lg:pb-0 lg:pr-72 xl:pr-96" : ""}`}>
         <nav aria-label="Fil d'Ariane" className="hero-in label-mono mb-8 text-white/70">
           <ol className="flex flex-wrap items-center gap-2">
             <li>
@@ -88,6 +92,11 @@ export function PageHeader({
         {children && (
           <div className="hero-in mt-9" style={d(300)}>
             {children}
+          </div>
+        )}
+        {mascotte && (
+          <div className="hero-in mt-6 flex justify-end lg:absolute lg:right-8 lg:bottom-0 lg:mt-0" style={d(380)}>
+            <Mascotte pose={mascotte} preload className="h-56 sm:h-72 lg:h-88 xl:h-104" />
           </div>
         )}
       </Container>

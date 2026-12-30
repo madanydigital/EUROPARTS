@@ -1,5 +1,6 @@
 import Image from "next/image";
 import { Car, Cog, Wrench } from "lucide-react";
+import { Mascotte } from "@/components/Mascotte";
 import { PageHeader } from "@/components/PageHeader";
 import { Container } from "@/components/ui/Container";
 import { SectionHeading } from "@/components/ui/SectionHeading";
@@ -19,12 +20,13 @@ export const metadata = pageMetadata({
 const pillars = [
   {
     icon: Car,
+    pose: "voiture",
     title: "Véhicules d'occasion",
     text: "Particuliers et utilitaires toutes marques, vendus avec une garantie professionnelle.",
   },
-  { icon: Cog, title: "Pièces détachées", text: "Pièces neuves et d'occasion." },
-  { icon: Wrench, title: "Atelier", text: "Mécanique, carrosserie et pneus." },
-];
+  { icon: Cog, pose: "carton", title: "Pièces détachées", text: "Pièces neuves et d'occasion." },
+  { icon: Wrench, pose: "tablette", title: "Atelier", text: "Mécanique, carrosserie et pneus." },
+] as const;
 
 // Galerie : seules les photos fournies sont affichées (src: null = emplacement masqué).
 const photos = site.media.garagePhotos.flatMap(({ src, alt }) => (src ? [{ src, alt }] : []));
@@ -47,6 +49,7 @@ export default function GaragePage() {
       <PageHeader
         index="03"
         eyebrow="Le garage"
+        mascotte="bras-croises"
         title="Indépendant depuis 2004"
         intro={`Europarts France accueille ses clients à ${site.city}, en Isère.`}
       />
@@ -91,8 +94,8 @@ export default function GaragePage() {
         <Container>
           <SectionHeading id="metiers-titre" eyebrow="Nos métiers" title="Trois activités, un seul interlocuteur" />
           <ol className="mt-12 grid gap-5 md:grid-cols-3">
-            {pillars.map(({ icon: Icon, title, text }, i) => (
-              <li key={title} className="reveal group relative overflow-hidden rounded-2xl bg-white p-7 ring-1 ring-ligne sm:p-8">
+            {pillars.map(({ icon: Icon, pose, title, text }, i) => (
+              <li key={title} className="reveal group relative flex flex-col overflow-hidden rounded-2xl bg-white p-7 pb-0 ring-1 ring-ligne sm:p-8 sm:pb-0">
                 <span
                   aria-hidden
                   className="pointer-events-none absolute -top-6 -right-2 font-xwide text-[8rem] leading-none text-transparent transition-colors duration-500 [-webkit-text-stroke:1.5px_var(--color-ligne)] group-hover:[-webkit-text-stroke-color:var(--color-europe-100)]"
@@ -104,6 +107,10 @@ export default function GaragePage() {
                 </span>
                 <h3 className="relative mt-7 font-wide text-xl uppercase text-encre">{title}</h3>
                 <p className="relative mt-2 text-muted">{text}</p>
+                {/* Les trois poses ont la même hauteur et le même sol */}
+                <div className="relative -mx-7 mt-auto flex justify-center border-b-4 border-or pt-7 sm:-mx-8">
+                  <Mascotte pose={pose} className="h-60 lg:h-72" />
+                </div>
               </li>
             ))}
           </ol>

@@ -71,6 +71,7 @@ export default async function ContactPage() {
       <PageHeader
         index="04"
         eyebrow="Contact"
+        mascotte="telephone"
         title="Contact et accès"
         intro="Une question sur un véhicule, une pièce ou l'atelier ? Appelez-nous ou envoyez votre demande, nous vous répondons."
       >

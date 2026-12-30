@@ -1,4 +1,5 @@
 import { ExternalLink, Star } from "lucide-react";
+import { Mascotte } from "@/components/Mascotte";
 import { Container } from "@/components/ui/Container";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { ButtonLink } from "@/components/ui/Button";
@@ -35,9 +36,12 @@ export function Reviews({ index }: { index?: string }) {
             description="Extraits d'avis publiés par nos clients sur Google."
             tone="dark"
           />
-          <ButtonLink href={site.googleReviewsUrl} variant="outline-light" trailingIcon={ExternalLink} className="self-start md:self-auto">
-            Voir tous les avis sur Google
-          </ButtonLink>
+          <div className="flex shrink-0 items-end justify-between gap-4 md:flex-col md:items-center">
+            <ButtonLink href={site.googleReviewsUrl} variant="outline-light" trailingIcon={ExternalLink} className="max-md:mb-6 md:order-2">
+              Voir tous les avis sur Google
+            </ButtonLink>
+            <Mascotte pose="coeur" className="h-44 md:h-56" />
+          </div>
         </div>
 
         <ul className="mt-14 grid gap-5 md:grid-cols-3">

@@ -38,6 +38,7 @@ export default async function VehiclesPage() {
       <PageHeader
         index="01"
         eyebrow="Véhicules"
+        mascotte="loupe"
         title="Au parc en ce moment"
         intro="Particuliers et utilitaires toutes marques, vendus avec une garantie professionnelle. Prix et kilométrage affichés, fiche complète pour chaque véhicule."
       >

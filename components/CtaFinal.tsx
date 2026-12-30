@@ -1,4 +1,5 @@
 import { ArrowRight, Phone } from "lucide-react";
+import { Mascotte } from "@/components/Mascotte";
 import { Container } from "@/components/ui/Container";
 import { ButtonLink } from "@/components/ui/Button";
 import { telHref } from "@/components/contact-bits";
@@ -21,7 +22,7 @@ export function CtaFinal({
         className="checker pointer-events-none absolute top-1/2 -right-40 hidden h-[140%] w-[30rem] -translate-y-1/2 rotate-[14deg] opacity-90 lg:block [mask-image:linear-gradient(to_right,transparent,#000_45%)]"
         style={{ ["--ck-size" as string]: "56px" }}
       />
-      <Container className="relative py-16 sm:py-24">
+      <Container className="relative py-16 max-lg:pb-0 sm:py-24">
         <div className="max-w-2xl">
           <h2 id="cta-titre" className="text-balance font-wide text-[2.2rem] uppercase leading-[1.05] sm:text-6xl">
             <SplitWords step={45}>{title}</SplitWords>
@@ -35,6 +36,9 @@ export function CtaFinal({
               Écrire
             </ButtonLink>
           </div>
+        </div>
+        <div className="reveal mt-8 flex justify-end lg:absolute lg:right-8 lg:bottom-0 lg:mt-0">
+          <Mascotte pose="pouce" className="h-56 sm:h-72 lg:h-88 xl:h-104" />
         </div>
       </Container>
     </section>

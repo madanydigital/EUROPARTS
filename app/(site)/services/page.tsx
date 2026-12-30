@@ -22,6 +22,7 @@ export default function ServicesPage() {
       <PageHeader
         index="02"
         eyebrow="Services"
+        mascotte="pneu"
         title="Nos services"
         intro="Véhicules d'occasion, pièces détachées et atelier : tout se passe au même endroit, à Saint-Quentin-Fallavier."
       >
