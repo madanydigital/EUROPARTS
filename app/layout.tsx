@@ -43,7 +43,10 @@ export const metadata: Metadata = {
     description: defaultDescription,
     url: "/",
   },
-  icons: { icon: "/logo-europarts.jpeg", apple: "/logo-europarts.jpeg" },
+  // apple : écran d'accueil iPhone (app/apple-icon.png). À déclarer ici, car « icons » remplace l'ajout automatique de Next
+  icons: { icon: "/logo-europarts.jpeg", apple: { url: "/apple-icon.png", sizes: "180x180", type: "image/png" } },
+  // Nom sous l'icône ; capable: false garde l'ouverture normale dans Safari
+  appleWebApp: { capable: false, title: "Europarts" },
   alternates: { canonical: "/" },
 };
 
