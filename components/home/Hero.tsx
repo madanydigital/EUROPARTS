@@ -103,7 +103,7 @@ export function Hero({ vehicles }: { vehicles: Vehicle[] }) {
               <OpenStatus tone="dark" />
             </div>
 
-            {/* 3 lignes équilibrées ; taille calculée (globals.css > .hero-title) pour tenir en largeur et en hauteur */}
+            {/* 2 lignes ; taille calculée (globals.css > .hero-title) pour tenir en largeur et en hauteur */}
             <h1 id="hero-titre" className="hero-title mt-6 font-narrow uppercase leading-none lg:mt-5">
               <span className="line-mask">
                 <span className="line-in" style={d(80)}>
@@ -113,11 +113,6 @@ export function Hero({ vehicles }: { vehicles: Vehicle[] }) {
               <span className="line-mask">
                 <span className="line-in" style={d(170)}>
                   <span className="text-shine">garantis</span> et pièces auto
-                </span>
-              </span>
-              <span className="line-mask">
-                <span className="line-in text-white/90" style={d(260)}>
-                  à <span className="whitespace-nowrap">Saint-Quentin-Fallavier</span>
                 </span>
               </span>
             </h1>
