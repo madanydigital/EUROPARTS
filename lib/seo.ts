@@ -4,12 +4,7 @@ import type { Metadata } from "next";
 export const isLive = process.env.NEXT_PUBLIC_SITE_LIVE === "true";
 
 /** URL publique du site (balises canoniques, Open Graph, sitemap). */
-export const siteUrl = (
-  process.env.NEXT_PUBLIC_SITE_URL ||
-  (process.env.VERCEL_PROJECT_PRODUCTION_URL
-    ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`
-    : "http://localhost:3000")
-).replace(/\/$/, "");
+export const siteUrl = "https://www.europartsfrance.fr";
 
 /** Métadonnées d'une page : titre, description, URL canonique et Open Graph. */
 export function pageMetadata({

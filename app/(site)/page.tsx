@@ -13,16 +13,17 @@ import { Reviews } from "@/components/Reviews";
 import { VisitAccess } from "@/components/VisitAccess";
 import { CtaFinal } from "@/components/CtaFinal";
 import { HOME_SERVICES_COUNT } from "@/data/services";
-import { homeVehicles, vehicles } from "@/data/vehicles";
+import { lireAccueil, lireStock } from "@/lib/stock";
 
-export default function HomePage() {
+export default async function HomePage() {
+  const [homeVehicles, vehicles] = await Promise.all([lireAccueil(), lireStock()]);
   return (
     <>
       {/* 0. Intro « feux de départ » (1re visite de la session) */}
       <LightsOut />
 
       {/* 1. Hero vidéo + grille de départ */}
-      <Hero />
+      <Hero vehicles={homeVehicles} />
       <Ticker />
 
       {/* 2. Réassurance */}
@@ -43,7 +44,7 @@ export default function HomePage() {
             <ul className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
               {homeVehicles.map((v) => (
                 <li key={v.id}>
-                  <VehicleCard vehicle={v} index={vehicles.indexOf(v)} />
+                  <VehicleCard vehicle={v} index={vehicles.findIndex((x) => x.id === v.id)} />
                 </li>
               ))}
             </ul>

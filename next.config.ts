@@ -1,4 +1,5 @@
 import type { NextConfig } from "next";
+import { supabaseUrl } from "./lib/supabase";
 
 const isLive = process.env.NEXT_PUBLIC_SITE_LIVE === "true";
 
@@ -14,6 +15,8 @@ const nextConfig: NextConfig = {
   },
   images: {
     formats: ["image/avif", "image/webp"],
+    // Photos déposées depuis /admin
+    remotePatterns: [new URL(`${supabaseUrl}/storage/v1/object/public/vehicules/**`)],
   },
   async headers() {
     const headers = [
@@ -23,7 +26,17 @@ const nextConfig: NextConfig = {
     ];
     // Phase de test : on demande aussi aux robots de ne rien indexer via l'en-tête HTTP.
     if (!isLive) headers.push({ key: "X-Robots-Tag", value: "noindex, nofollow" });
-    return [{ source: "/:path*", headers }];
+    return [
+      { source: "/:path*", headers },
+      // Espace administrateur : jamais indexé, même après le lancement, ni affiché dans un autre site
+      {
+        source: "/admin/:path*",
+        headers: [
+          { key: "X-Robots-Tag", value: "noindex, nofollow" },
+          { key: "Content-Security-Policy", value: "frame-ancestors 'none'" },
+        ],
+      },
+    ];
   },
 };
 

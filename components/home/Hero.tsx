@@ -8,14 +8,13 @@ import { HeroMedia } from "@/components/home/HeroMedia";
 import { OpenStatus } from "@/components/layout/OpenStatus";
 import { telHref } from "@/components/contact-bits";
 import { site } from "@/data/site";
-import { homeVehicles } from "@/data/vehicles";
 import { formatKm, formatPrice } from "@/lib/format";
+import type { Vehicle } from "@/lib/types";
 
 const d = (ms: number) => ({ ["--delay" as string]: `${ms}ms` });
 
 /** Les véhicules du moment, placés en quinconce comme sur une grille de départ. */
-function StartingGrid() {
-  const grid = homeVehicles;
+function StartingGrid({ grid }: { grid: Vehicle[] }) {
   if (grid.length === 0) return null;
   return (
     <div>
@@ -71,7 +70,7 @@ function StartingGrid() {
   );
 }
 
-export function Hero() {
+export function Hero({ vehicles }: { vehicles: Vehicle[] }) {
   return (
     <>
       <section aria-labelledby="hero-titre" className="hero-fit on-dark relative isolate flex flex-col justify-center overflow-hidden bg-nuit-950 text-white">
@@ -138,7 +137,7 @@ export function Hero() {
           </div>
 
           <div>
-            <StartingGrid />
+            <StartingGrid grid={vehicles} />
           </div>
         </Container>
       </section>

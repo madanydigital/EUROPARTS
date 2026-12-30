@@ -50,29 +50,32 @@ export type Photo = {
 /* Véhicules                                                           */
 /* ------------------------------------------------------------------ */
 
-export type Carburant = "Essence" | "Diesel" | "Hybride" | "Hybride rechargeable" | "Électrique" | "GPL";
-export type Boite = "Manuelle" | "Automatique";
-export type Categorie = "voiture" | "utilitaire";
+export const carburants = ["Essence", "Diesel", "Hybride", "Hybride rechargeable", "Électrique", "GPL"] as const;
+export const boites = ["Manuelle", "Automatique"] as const;
+export const categories = ["voiture", "utilitaire"] as const;
+export type Carburant = (typeof carburants)[number];
+export type Boite = (typeof boites)[number];
+export type Categorie = (typeof categories)[number];
 
 export type Vehicle = {
   /** Identifiant unique, utilisé dans l'URL : /vehicules/[id] (minuscules, tirets) */
   id: string;
   marque: string;
   modele: string;
-  version: string;
+  version?: string;
   annee: number;
   /** En km */
   kilometrage: number;
   carburant: Carburant;
   boite: Boite;
   /** Puissance en chevaux (ch) */
-  puissance: number;
-  /** Prix affiché en euros (TTC si connu : voir `notes.prix`) */
+  puissance?: number;
+  /** Prix affiché en euros */
   prix: number;
   /** Prix hors taxe, utile pour les utilitaires vendus aux professionnels */
   prixHT?: number;
   categorie: Categorie;
-  /** Chemins dans /public, la première photo sert de vignette */
+  /** Adresses des photos, la première sert de vignette */
   photos: string[];
   /** URL d'une vidéo (.mp4 dans /public ou lien YouTube) */
   video?: string;
@@ -105,13 +108,13 @@ export type Vehicle = {
   caracteristiques?: { label: string; value: string }[];
   /** Lignes « état et historique » telles qu'écrites dans l'annonce */
   historique?: string[];
-  /** Ex. "Non valide (indiqué par l'annonce)". Absent = non renseigné (voir `notes.controleTechnique`) */
+  /** Ex. "Non valide (indiqué par l'annonce)". Absent = affiché « Non renseigné » */
   controleTechnique?: string;
   /** Équipements, par groupe (Extérieur, Intérieur et confort, Sécurité et conduite…) */
   equipements?: { groupe: string; items: string[] }[];
   /** Services du garage mentionnés dans l'annonce */
   servicesAnnonce?: string[];
-  /** Points incertains, affichés sous forme de marqueurs jaunes à côté du champ concerné */
+  /** Points incertains, visibles seulement dans l'espace administrateur */
   notes?: Partial<Record<VehicleNoteField, VehicleNote>>;
 };
 
@@ -122,7 +125,6 @@ export type VehicleNoteField =
   | "controleTechnique"
   | "photos"
   | "video"
-  // Regroupés sous la galerie de la fiche
   | "identite"
   | "modele"
   | "categorie"
@@ -139,9 +141,9 @@ export type VehicleSummary = Pick<
   Vehicle,
   | "id" | "marque" | "modele" | "version" | "annee" | "kilometrage" | "carburant" | "boite" | "puissance"
   | "prix" | "prixHT" | "categorie" | "photos" | "badgeGarantie" | "garantie" | "disponible" | "carrosserie"
-> & { photoCount?: number; notes?: Pick<NonNullable<Vehicle["notes"]>, "prix" | "puissance"> };
+> & { photoCount?: number };
 
-/** "verify" = [À VÉRIFIER : …], "missing" = [À COMPLÉTER : …] */
+/** "verify" = à vérifier, "missing" = à compléter */
 export type VehicleNote = { kind: "verify" | "missing"; text: string };
 
 /* ------------------------------------------------------------------ */

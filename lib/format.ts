@@ -11,6 +11,10 @@ export const formatPrice = (n: number) => priceFormatter.format(n);
 export const formatKm = (n: number) => `${numberFormatter.format(n)} km`;
 export const formatNumber = (n: number) => numberFormatter.format(n);
 
+/** « Peugeot 208 II 1.2 PureTech 100 ch » (la version est facultative) */
+export const vehicleName = (v: Pick<Vehicle, "marque" | "modele" | "version">) => [v.marque, v.modele, v.version].filter(Boolean).join(" ");
+export const vehicleLabel = (v: Vehicle) => `${vehicleName(v)} (${v.annee})`;
+
 /** Boîte de vitesses : "Manuelle, 6 rapports", sans répéter le type s'il figure déjà dans le détail. */
 export function formatBoite(boite: string, detail?: string): string {
   if (!detail) return boite;
@@ -19,7 +23,7 @@ export function formatBoite(boite: string, detail?: string): string {
 
 /**
  * Véhicule de moins de 4 ans : pas encore soumis au contrôle technique.
- * Calculé au moment du build, d'après `miseEnCirculation` ("MM/AAAA").
+ * Calculé quand la page est refaite, d'après `miseEnCirculation` ("MM/AAAA").
  */
 export function moinsDe4Ans(v: Pick<Vehicle, "miseEnCirculation">, now = new Date()): boolean {
   const m = v.miseEnCirculation?.match(/^(\d{2})\/(\d{4})$/);

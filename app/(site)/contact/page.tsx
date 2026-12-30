@@ -5,7 +5,6 @@ import { Container } from "@/components/ui/Container";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { ButtonLink } from "@/components/ui/Button";
 import { ContactForm } from "@/components/contact/ContactForm";
-import { vehicles, vehicleLabel } from "@/data/vehicles";
 import { ContactFormFromUrl } from "@/components/contact/ContactFormFromUrl";
 import { MapEmbed } from "@/components/MapEmbed";
 import { HoursList } from "@/components/HoursList";
@@ -15,8 +14,9 @@ import { SocialLinks } from "@/components/SocialLinks";
 import { EmailLink, PhoneLink, telHref } from "@/components/contact-bits";
 import { site } from "@/data/site";
 import { showMarkers } from "@/components/ui/Marker";
-import { addressLines, mapsDirectionsUrl } from "@/lib/format";
+import { addressLines, mapsDirectionsUrl, vehicleLabel } from "@/lib/format";
 import { pageMetadata } from "@/lib/seo";
+import { lireStock } from "@/lib/stock";
 import type { Address } from "@/lib/types";
 
 export const metadata = pageMetadata({
@@ -64,7 +64,8 @@ function AddressBlock({ address }: { address: Address }) {
   );
 }
 
-export default function ContactPage() {
+export default async function ContactPage() {
+  const vehicles = await lireStock();
   return (
     <>
       <PageHeader

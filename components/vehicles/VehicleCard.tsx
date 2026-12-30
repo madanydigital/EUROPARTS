@@ -3,8 +3,8 @@ import Link from "next/link";
 import { ViewTransition } from "react";
 import { ArrowUpRight, Camera, Car } from "lucide-react";
 import type { VehicleSummary } from "@/lib/types";
-import { formatNumber, formatPrice } from "@/lib/format";
-import { Missing, NoteMarker, showMarkers } from "@/components/ui/Marker";
+import { formatNumber, formatPrice, vehicleName } from "@/lib/format";
+import { Missing } from "@/components/ui/Marker";
 import { Odometer } from "@/components/motion/Odometer";
 
 export function GuaranteeBadge({ garantie, className = "" }: { garantie: string | null; className?: string }) {
@@ -47,7 +47,6 @@ export function VehicleCard({
 }) {
   const [photo, photo2] = v.photos;
   const photoCount = v.photoCount ?? v.photos.length;
-  const name = `${v.marque} ${v.modele}`;
 
   return (
     <article className="group relative flex h-full flex-col overflow-hidden rounded-xl bg-white ring-1 ring-ligne transition-[box-shadow,transform] duration-500 ease-[var(--ease-soft)] hover:-translate-y-1.5 hover:shadow-[0_30px_60px_-30px_rgb(8_27_58/0.55)] hover:ring-europe/50">
@@ -58,7 +57,7 @@ export function VehicleCard({
             <div className="absolute inset-0">
               <Image
                 src={photo}
-                alt={`${name} ${v.version}`}
+                alt={vehicleName(v)}
                 fill
                 preload={eager}
                 loading={eager ? undefined : compact ? "lazy" : "eager"}
@@ -115,7 +114,7 @@ export function VehicleCard({
             </span>
           </Link>
         </h3>
-        <p className="mt-2 line-clamp-2 text-[0.95rem] leading-snug text-muted">{v.version}</p>
+        {v.version && <p className="mt-2 line-clamp-2 text-[0.95rem] leading-snug text-muted">{v.version}</p>}
 
         {/* Prix + kilométrage : les deux chiffres qu'on cherche en premier */}
         <dl className="mt-5 grid grid-cols-2 gap-px overflow-hidden rounded-lg bg-ligne ring-1 ring-ligne">
@@ -137,19 +136,11 @@ export function VehicleCard({
             </dd>
           </div>
         </dl>
-        {showMarkers && v.notes?.prix && (
-          <p className="relative z-20 mt-2 text-xs">
-            <NoteMarker note={v.notes.prix} short={v.prixHT !== undefined ? "prix à confirmer" : "TTC ou HT"} />
-          </p>
-        )}
 
         <ul className="mt-4 flex flex-wrap gap-1.5 text-sm">
-          {[v.carburant, v.boite, `${v.puissance} ch`, v.carrosserie].filter(Boolean).map((chip) => (
+          {[v.carburant, v.boite, v.puissance && `${v.puissance} ch`, v.carrosserie].filter(Boolean).map((chip) => (
             <li key={chip} className="rounded-full bg-beton px-2.5 py-1 font-medium text-anthracite">
               {chip}
-              {chip === `${v.puissance} ch` && v.notes?.puissance && (
-                <NoteMarker note={v.notes.puissance} short="puissance" className="ml-1.5 !text-[0.68rem]" />
-              )}
             </li>
           ))}
         </ul>

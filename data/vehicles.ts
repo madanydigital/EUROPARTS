@@ -1,19 +1,16 @@
 import type { Vehicle } from "@/lib/types";
 
 /**
- * STOCK DE VÉHICULES AFFICHÉ SUR LE SITE
+ * STOCK DE DÉPART, importé dans Supabase par supabase/installation.sql
  * ------------------------------------------------------------
- * Importé en décembre 2026 depuis les annonces Leboncoin du dossier « Annonce »
+ * Le stock se gère maintenant dans l'espace administrateur (/admin) : une fois
+ * la base installée, modifier ce fichier ne change plus rien sur le site.
+ * Il sert encore à préparer un import (scripts/vehicules-sql.mjs).
+ *
+ * Rempli en décembre 2026 depuis les annonces Leboncoin du dossier « Annonce »
  * (29 véhicules : une fiche texte et 2 ou 3 photos chacun).
  * Règle : uniquement ce qui est écrit dans les fiches. Ce qui est
- * incertain est déclaré dans `notes` et s'affiche en jaune sur le site.
- *
- * Badge « Garantie » : passez `badgeGarantie` à true sur le véhicule concerné.
- *
- * Pour ajouter un véhicule : copiez un bloc ci-dessous (ou le modèle de
- * `data/vehicles.example.ts`) et remplacez chaque valeur (voir README.md).
- * Quand le tableau est vide, la page /vehicules affiche un état vide
- * qui renvoie vers Leboncoin et le téléphone.
+ * incertain est déclaré dans `notes`, visible seulement dans /admin.
  */
 
 const PRIX_TTC_HT = {
@@ -3274,15 +3271,7 @@ export const vehicles: Vehicle[] = [
   },
 ];
 
-/** Les seuls véhicules affichés sur l'accueil, dans cet ordre (`id` des fiches). Un véhicule vendu est retiré tout seul. */
+/** Véhicules de l'accueil au départ, dans cet ordre (`id` des fiches). Ensuite, le choix se fait dans /admin. */
 const ACCUEIL = ["porsche-macan-2018", "peugeot-208-2022", "renault-megane-2017"];
 
 export const homeVehicles: Vehicle[] = ACCUEIL.flatMap((id) => vehicles.filter((v) => v.id === id && v.disponible));
-
-export function getVehicle(id: string): Vehicle | undefined {
-  return vehicles.find((v) => v.id === id);
-}
-
-export function vehicleLabel(v: Vehicle): string {
-  return `${v.marque} ${v.modele} ${v.version} (${v.annee})`;
-}

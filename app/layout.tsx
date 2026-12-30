@@ -1,16 +1,8 @@
 import type { Metadata, Viewport } from "next";
 import { Archivo, IBM_Plex_Mono } from "next/font/google";
 import "./globals.css";
-import { Header } from "@/components/layout/Header";
-import { Footer } from "@/components/layout/Footer";
-import { MobileCallBar } from "@/components/layout/MobileCallBar";
-import { TestBanner } from "@/components/layout/TestBanner";
-import { showMarkers } from "@/components/ui/Marker";
-import { JsonLd } from "@/components/JsonLd";
 import { isLive, siteUrl } from "@/lib/seo";
-import { vehicles } from "@/data/vehicles";
 import { InlineScript } from "@/components/motion/InlineScript";
-import { MotionRuntime } from "@/components/motion/MotionRuntime";
 import { motionBoot } from "@/lib/motion-runtime";
 
 // Archivo variable : l'axe de largeur (wdth) donne à la fois les titres étendus
@@ -67,20 +59,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       <head>
         <InlineScript html={`(${motionBoot.toString()})()`} />
       </head>
-      <body className="flex min-h-dvh flex-col bg-white pb-[calc(4.75rem+env(safe-area-inset-bottom))] font-sans text-anthracite antialiased md:pb-0">
-        <a href="#contenu" className="skip-link">
-          Aller au contenu
-        </a>
-        {!isLive && showMarkers && <TestBanner />}
-        <Header />
-        <main id="contenu" className="flex-1" tabIndex={-1}>
-          {children}
-        </main>
-        <Footer />
-        <MobileCallBar vehicles={vehicles.map(({ id, marque, modele, prix }) => ({ id, marque, modele, prix }))} />
-        <JsonLd />
-        <MotionRuntime />
-      </body>
+      <body className="bg-white font-sans text-anthracite antialiased">{children}</body>
     </html>
   );
 }

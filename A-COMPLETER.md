@@ -1,6 +1,6 @@
 # À compléter avec Salem avant la mise en ligne
 
-Chaque élément manquant est visible sur le site, surligné en **jaune** :
+Chaque élément manquant est surligné en **jaune** sur le site quand `NEXT_PUBLIC_SHOW_MARKERS=true` (sauf les véhicules, voir la section 2) :
 
 - `[MANQUANT : …]` : information absente ;
 - `[À VÉRIFIER : …]` : information trouvée en ligne ou dans une annonce, pas encore confirmée ;
@@ -21,47 +21,47 @@ Dès qu'une donnée est renseignée dans le fichier indiqué, le marqueur dispar
 
 ## 2. Véhicules (29, importés en décembre 2026 depuis le dossier `Annonce`)
 
-Les 29 véhicules sont en ligne sur le site de test (`data/vehicles.ts`). Les marqueurs jaunes sont visibles avec `NEXT_PUBLIC_SHOW_MARKERS=true`.
+Ces points se corrigent dans l'espace administrateur (`/admin`) : ouvrez la fiche, dépliez « points à vérifier », corrigez le champ indiqué ci-dessous, touchez « C'est réglé », puis enregistrez. Ils ne s'affichent pas sur le site.
 
 ### À régler en premier
 
 | Véhicule | Point à régler | Champ |
 |---|---|---|
-| Crafter 86 500 km (réf. CRAFTEREP403) | **Doublon possible** avec le Crafter 2021 (réf. CRAFTEREP055, 85 750 km) : même date 07/2021 et même intérieur cuir dans la description. Kilométrage, prix et référence diffèrent, il est donc affiché. | `notes.identite` |
-| Dacia Duster, Ford C-MAX, Peugeot Partner 2024 | **Sinistre ou expertise** dans l'historique : nature et réparations ? Pour le C-MAX, aussi l'origine de l'importation. | `historique`, `notes.historique` |
-| Porsche Macan, Crafter 2021, Megane, A3, Partner 2020, Crafter 86 500 km, C-MAX, Superb 2017, Twingo, Superb Scout | **Contrôle technique non valide** (indiqué par l'annonce) : à faire avant une vente à un particulier. | `controleTechnique` |
-| Skoda Superb 2018, 208 (les deux), C3, 508, C3 Aircross, Crafter 92 900 / 97 600 / 95 000 / 149 000 km, Polo, Vito, Duster, Optima, Smart | **Contrôle technique non précisé** dans l'annonce. | `controleTechnique` |
-| Ford Focus, VW Caddy (01/2023), Citroën C4 (02/2023) | **Bientôt 4 ans** : contrôle technique à prévoir. Le site cessera d'afficher « moins de 4 ans » à la première mise à jour qui suit cette date. L'annonce indique « non valide » pour la Focus et la C4. | `controleTechnique` |
+| Crafter 86 500 km (réf. CRAFTEREP403) | **Doublon possible** avec le Crafter 2021 (réf. CRAFTEREP055, 85 750 km) : même date 07/2021 et même intérieur cuir dans la description. Kilométrage, prix et référence diffèrent, il est donc affiché. | Points à vérifier, « Véhicule » |
+| Dacia Duster, Ford C-MAX, Peugeot Partner 2024 | **Sinistre ou expertise** dans l'historique : nature et réparations ? Pour le C-MAX, aussi l'origine de l'importation. | État et historique |
+| Porsche Macan, Crafter 2021, Megane, A3, Partner 2020, Crafter 86 500 km, C-MAX, Superb 2017, Twingo, Superb Scout | **Contrôle technique non valide** (indiqué par l'annonce) : à faire avant une vente à un particulier. | Contrôle technique |
+| Skoda Superb 2018, 208 (les deux), C3, 508, C3 Aircross, Crafter 92 900 / 97 600 / 95 000 / 149 000 km, Polo, Vito, Duster, Optima, Smart | **Contrôle technique non précisé** dans l'annonce. | Contrôle technique |
+| Ford Focus, VW Caddy (01/2023), Citroën C4 (02/2023) | **Bientôt 4 ans** : contrôle technique à prévoir. Le site cessera tout seul d'afficher « moins de 4 ans » à cette date. L'annonce indique « non valide » pour la Focus et la C4. | Contrôle technique |
 
 ### Contradictions dans les annonces
 
 | Véhicule | Contradiction | Affiché | Champ |
 |---|---|---|---|
-| Peugeot 508 | Texte : break (SW). **Photos : berline.** | « 508 II », sans carrosserie | `modele`, `carrosserie` |
-| VW Polo | Boîte DSG 7 (titre, description) ou manuelle (informations clés) | Automatique | `boite` |
-| Ford Focus | Boîte automatique (titre, description) ou manuelle (informations clés) | Automatique | `boite` |
-| Porsche Macan | 252 ch ou 245 ch | 252 ch | `puissance` |
-| Peugeot Partner 2020 et 2024 | 100 ch ou 102 ch | 100 ch | `puissance` |
-| Mercedes Vito | 177 950 km ou 177 350 km | 177 950 km | `kilometrage` |
-| Smart Fortwo | 114 415 km ou 117 415 km | 114 415 km | `kilometrage` |
-| Renault Twingo | 3 950 km pour 2021 : très faible, à confirmer | 3 950 km | `kilometrage` |
-| Crafter 86 500 km | 26 388 € ou 26 490 € ; 03/2022 ou 07/2021 ; 4 ou 5 portes | 26 388 €, 03/2022, portes non affichées | `prix`, `miseEnCirculation`, `portes` |
-| Crafter 95 000 km | 21 000 € HT donne 25 200 € TTC, l'annonce indique 25 490 € | 25 490 € | `prix`, `prixHT` |
-| Crafter 2021 | 25 489 € ou 25 490 € ; 4 ou 5 portes | 25 489 €, portes non affichées | `prix`, `portes` |
-| Audi A3 | 2016 ou « 2019 » dans la description | 2016 | `annee` |
-| Citroën C3 | Version société : bien immatriculée en utilitaire ? | Utilitaire | `categorie` |
-| Citroën C3 Aircross | « III » dans l'annonce, génération à confirmer | « C3 Aircross » | `modele` |
-| Superb Scout, C-MAX | Couleur « gris » dans l'annonce, bleu sur les photos | Gris | `couleur` |
+| Peugeot 508 | Texte : break (SW). **Photos : berline.** | « 508 II », sans carrosserie | Modèle, Carrosserie |
+| VW Polo | Boîte DSG 7 (titre, description) ou manuelle (informations clés) | Automatique | Boîte de vitesses |
+| Ford Focus | Boîte automatique (titre, description) ou manuelle (informations clés) | Automatique | Boîte de vitesses |
+| Porsche Macan | 252 ch ou 245 ch | 252 ch | Puissance |
+| Peugeot Partner 2020 et 2024 | 100 ch ou 102 ch | 100 ch | Puissance |
+| Mercedes Vito | 177 950 km ou 177 350 km | 177 950 km | Kilométrage |
+| Smart Fortwo | 114 415 km ou 117 415 km | 114 415 km | Kilométrage |
+| Renault Twingo | 3 950 km pour 2021 : très faible, à confirmer | 3 950 km | Kilométrage |
+| Crafter 86 500 km | 26 388 € ou 26 490 € ; 03/2022 ou 07/2021 ; 4 ou 5 portes | 26 388 €, 03/2022, portes non affichées | Prix, 1re mise en circulation, Portes |
+| Crafter 95 000 km | 21 000 € HT donne 25 200 € TTC, l'annonce indique 25 490 € | 25 490 € | Prix, Prix hors taxes |
+| Crafter 2021 | 25 489 € ou 25 490 € ; 4 ou 5 portes | 25 489 €, portes non affichées | Prix, Portes |
+| Audi A3 | 2016 ou « 2019 » dans la description | 2016 | Année |
+| Citroën C3 | Version société : bien immatriculée en utilitaire ? | Utilitaire | Type |
+| Citroën C3 Aircross | « III » dans l'annonce, génération à confirmer | « C3 Aircross » | Modèle |
+| Superb Scout, C-MAX | Couleur « gris » dans l'annonce, bleu sur les photos | Gris | Couleur |
 
 ### Informations manquantes
 
 | Véhicule | À fournir | Champ |
 |---|---|---|
-| Tous les véhicules sans prix HT | Prix TTC ou HT ? | `notes.prix` |
-| Tous | Durée et conditions de la garantie. Le badge « Garantie » est désactivé partout ; pour l'activer sur une voiture : `badgeGarantie: true`. | `garantie`, `badgeGarantie` |
-| Tous | Ordre des photos à valider ; vidéo si disponible (l'annonce du Macan en contient une, et 10 photos). | `photos`, `video` |
+| Tous les véhicules sans prix HT | Prix TTC ou HT ? | Prix |
+| Tous | Durée et conditions de la garantie. Le badge « Garantie » est désactivé partout ; pour l'activer sur une voiture : « Plus de détails », puis la case tout en bas. | Badge et durée de la garantie |
+| Tous | Ordre des photos à valider ; vidéo si disponible (l'annonce du Macan en contient une, et 10 photos). | Photos, Vidéo YouTube |
 
-> Les photos copiées depuis Leboncoin portent le filigrane « leboncoin ». Pour un rendu plus propre, remplacer par les fichiers d'origine (mêmes noms dans `public/vehicules/<id>/`).
+> Les photos copiées depuis Leboncoin portent le filigrane « leboncoin ». Pour un rendu plus propre, les remplacer par les photos d'origine dans `/admin`.
 
 ## 3. Visuels
 
@@ -85,14 +85,14 @@ Les 29 véhicules sont en ligne sur le site de test (`data/vehicles.ts`). Les ma
 
 | À décider ou vérifier | Où |
 |---|---|
-| **Nom de domaine** (par exemple europarts-france.fr) | Vercel → Settings → Domains, puis variable `NEXT_PUBLIC_SITE_URL` |
 | **Hébergeur** réellement utilisé (Vercel Inc. pressenti) | `data/site.ts` → `legal.host` (passer `verified: true` une fois confirmé) |
-| **Politique de confidentialité** : texte à valider, en particulier la durée de conservation (3 ans proposés), les prestataires (Vercel, Resend) et les garanties de transfert hors UE | `app/confidentialite/page.tsx` (retirer les marqueurs `ToVerify` une fois validé) |
+| **Politique de confidentialité** : texte à valider, en particulier la durée de conservation (3 ans proposés), les prestataires (Vercel, Resend) et les garanties de transfert hors UE | `app/(site)/confidentialite/page.tsx` (retirer les marqueurs `ToVerify` une fois validé) |
 | **Envoi des e-mails du formulaire** : créer un compte Resend, vérifier le domaine d'envoi | Variables `RESEND_API_KEY`, `CONTACT_TO_EMAIL`, `CONTACT_FROM_EMAIL` |
 | **Passage en ligne** : retirer le noindex | Variable `NEXT_PUBLIC_SITE_LIVE=true` |
 
 ## 6. Déjà vérifié (pour information)
 
+- Adresse du site : https://www.europartsfrance.fr (`lib/seo.ts`).
 - Liens officiels carte grise, contrôlés le 7 décembre 2026 (`data/documents.ts`) :
   - Cerfa 15776 → https://www.service-public.gouv.fr/particuliers/vosdroits/R20300
   - Cerfa 13750 → https://www.service-public.gouv.fr/particuliers/vosdroits/R13567
@@ -104,4 +104,4 @@ Les 29 véhicules sont en ligne sur le site de test (`data/vehicles.ts`). Les ma
 
 ## 7. Reprise du travail
 
-La refonte visuelle (« grille de départ ») et l'import des véhicules sont **terminés** et commités. Rien n'est en cours.
+La refonte visuelle (« grille de départ »), l'import des véhicules et l'espace administrateur sont **terminés**. Installation de la base et comptes : voir [README.md](README.md#espace-administrateur).

@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useId, useRef, useState, type ReactNode } from "react";
+import { useEffect, useId, useRef, useState } from "react";
 import { CircleAlert, CircleCheck, LoaderCircle, Phone, RotateCcw, Send, X } from "lucide-react";
 import { requestTypes, type RequestType } from "@/data/contact";
 import {
@@ -13,66 +13,10 @@ import {
   type ContactInput,
 } from "@/lib/contact-validation";
 import { buttonClasses } from "@/components/ui/Button";
+import { describedBy, Field, inputClass } from "@/components/ui/Field";
 import { telHref } from "@/components/contact-bits";
 
 type Status = "idle" | "sending" | "success" | "error";
-
-const inputBase =
-  "block w-full rounded-lg border bg-white px-4 py-3 text-base text-anthracite placeholder:text-muted/80 transition-[border-color,box-shadow] duration-200 focus:border-europe focus:ring-[3px] focus:ring-europe/25 focus-visible:outline-none";
-
-function inputClass(error?: string) {
-  return `${inputBase} ${error ? "border-rouge" : "border-ligne hover:border-europe/50"}`;
-}
-
-function Field({
-  id,
-  label,
-  required,
-  optionalNote,
-  error,
-  hint,
-  children,
-  className = "",
-}: {
-  id: string;
-  label: string;
-  required?: boolean;
-  optionalNote?: string;
-  error?: string;
-  hint?: string;
-  children: ReactNode;
-  className?: string;
-}) {
-  return (
-    <div className={className}>
-      <label htmlFor={id} className="mb-1.5 flex items-baseline gap-1.5 font-semibold text-nuit">
-        {label}
-        {required ? (
-          <span aria-hidden className="text-rouge">
-            *
-          </span>
-        ) : (
-          <span className="text-sm font-normal text-muted">{optionalNote ?? "(facultatif)"}</span>
-        )}
-      </label>
-      {children}
-      {hint && !error && (
-        <p id={`${id}-hint`} className="mt-1.5 text-sm text-muted">
-          {hint}
-        </p>
-      )}
-      {error && (
-        <p id={`${id}-error`} className="mt-1.5 flex items-start gap-1.5 text-sm font-medium text-rouge">
-          <CircleAlert aria-hidden className="mt-0.5 size-4 shrink-0" />
-          {error}
-        </p>
-      )}
-    </div>
-  );
-}
-
-const describedBy = (id: string, error?: string, hint?: string) =>
-  error ? `${id}-error` : hint ? `${id}-hint` : undefined;
 
 export function ContactForm({
   initialType,

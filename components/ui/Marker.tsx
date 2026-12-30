@@ -1,5 +1,4 @@
 import type { ReactNode } from "react";
-import type { VehicleNote } from "@/lib/types";
 
 /**
  * Marqueurs jaunes de la phase de test ([MANQUANT], [À VÉRIFIER], [À COMPLÉTER])
@@ -26,15 +25,4 @@ export function ToVerify({ children, className = "" }: { children?: ReactNode; c
 export function ToComplete({ children, className = "" }: { children: ReactNode; className?: string }) {
   if (!showMarkers) return null;
   return <span className={`marker ${className}`}>[À COMPLÉTER : {children}]</span>;
-}
-
-/** Marqueur issu de `notes` d'un véhicule. `short` remplace le texte (cartes compactes). */
-export function NoteMarker({ note, short, className = "" }: { note?: VehicleNote; short?: string; className?: string }) {
-  if (!note || !showMarkers) return null;
-  const text = short ?? note.text;
-  return note.kind === "verify" ? (
-    <ToVerify className={className}>{text}</ToVerify>
-  ) : (
-    <ToComplete className={className}>{text}</ToComplete>
-  );
 }

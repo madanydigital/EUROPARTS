@@ -2,7 +2,7 @@ import Link from "next/link";
 import type { LucideIcon } from "lucide-react";
 import type { ComponentPropsWithoutRef, ReactNode } from "react";
 
-export type ButtonVariant = "primary" | "outline" | "outline-light" | "soft" | "dark";
+export type ButtonVariant = "primary" | "outline" | "outline-light" | "soft" | "dark" | "danger";
 type Size = "md" | "lg";
 
 /* Le fond « remplit » le bouton au survol par le bas, comme une jauge. */
@@ -17,6 +17,7 @@ const variants: Record<ButtonVariant, string> = {
   "outline-light": "border-2 border-white/70 text-white hover:border-white hover:text-nuit before:bg-white",
   soft: "bg-europe-50 text-europe before:bg-europe-100",
   dark: "bg-encre text-white before:bg-nuit",
+  danger: "bg-rouge text-white before:bg-encre",
 };
 
 const sizes: Record<Size, string> = {

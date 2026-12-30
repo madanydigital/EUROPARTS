@@ -8,11 +8,10 @@ import { VehicleSlot } from "@/components/vehicles/VehicleCard";
 import { VehiclesExplorer } from "@/components/vehicles/VehiclesExplorer";
 import { VehiclesExplorerFromUrl } from "@/components/vehicles/VehiclesExplorerFromUrl";
 import { telHref } from "@/components/contact-bits";
-import { vehicles } from "@/data/vehicles";
 import { site } from "@/data/site";
-import { showMarkers } from "@/components/ui/Marker";
 import type { VehicleSummary } from "@/lib/types";
 import { pageMetadata } from "@/lib/seo";
+import { lireStock } from "@/lib/stock";
 
 export const metadata = pageMetadata({
   title: "Véhicules d'occasion garantis",
@@ -21,17 +20,16 @@ export const metadata = pageMetadata({
   path: "/vehicules",
 });
 
-export default function VehiclesPage() {
-  const available = vehicles.filter((v) => v.disponible);
+export default async function VehiclesPage() {
+  const available = await lireStock();
   const hasStock = available.length > 0;
   // Seulement ce qu'affichent les cartes : la page reste légère même avec un grand stock
   const cards = available.map(
-    ({ id, marque, modele, version, annee, kilometrage, carburant, boite, puissance, prix, prixHT, categorie, photos, badgeGarantie, garantie, disponible, carrosserie, notes }): VehicleSummary => ({
+    ({ id, marque, modele, version, annee, kilometrage, carburant, boite, puissance, prix, prixHT, categorie, photos, badgeGarantie, garantie, disponible, carrosserie }): VehicleSummary => ({
       id, marque, modele, version, annee, kilometrage, carburant, boite, puissance, prix, prixHT, categorie,
       photos: photos.slice(0, 2),
       photoCount: photos.length,
       badgeGarantie, garantie, disponible, carrosserie,
-      notes: showMarkers ? { prix: notes?.prix, puissance: notes?.puissance } : undefined,
     }),
   );
 

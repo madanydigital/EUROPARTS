@@ -8,7 +8,6 @@ import { MobileMenu } from "@/components/layout/MobileMenu";
 import { OpenStatus } from "@/components/layout/OpenStatus";
 import { telHref } from "@/components/contact-bits";
 import { site } from "@/data/site";
-import { vehicles } from "@/data/vehicles";
 import { addressLines, mapsDirectionsUrl } from "@/lib/format";
 
 /**
@@ -54,8 +53,8 @@ function TopBar() {
   );
 }
 
-export function Header() {
-  const available = vehicles.filter((v) => v.disponible).length;
+/** `available` : nombre de véhicules en ligne, affiché dans le menu */
+export function Header({ available }: { available: number }) {
   return (
     <header className="header-elevate sticky top-0 z-40 border-b border-ligne bg-white/95 backdrop-blur supports-[backdrop-filter]:bg-white/85">
       <TopBar />

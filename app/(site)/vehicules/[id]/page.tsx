@@ -18,33 +18,31 @@ import {
 import { Container } from "@/components/ui/Container";
 import { ButtonLink } from "@/components/ui/Button";
 import { Eyebrow } from "@/components/ui/SectionHeading";
-import { NoteMarker, ToComplete, ToVerify, showMarkers } from "@/components/ui/Marker";
+import { ToComplete } from "@/components/ui/Marker";
 import { VehicleGallery } from "@/components/vehicles/VehicleGallery";
 import { EquipmentTabs } from "@/components/vehicles/EquipmentTabs";
 import { GuaranteeBadge, VehicleCard } from "@/components/vehicles/VehicleCard";
 import { OpenStatus } from "@/components/layout/OpenStatus";
 import { telHref } from "@/components/contact-bits";
-import { getVehicle, vehicles } from "@/data/vehicles";
 import { site } from "@/data/site";
-import { addressLines, formatBoite, formatKm, formatPrice, moinsDe4Ans } from "@/lib/format";
+import { addressLines, formatBoite, formatKm, formatPrice, moinsDe4Ans, vehicleLabel, vehicleName } from "@/lib/format";
 import { Odometer } from "@/components/motion/Odometer";
 import { siteUrl } from "@/lib/seo";
+import { lireStock } from "@/lib/stock";
 import type { Vehicle } from "@/lib/types";
 
 type Props = { params: Promise<{ id: string }> };
 
-// Seuls les véhicules présents dans data/vehicles.ts ont une fiche.
-export const dynamicParams = false;
-
-export function generateStaticParams() {
-  return vehicles.map((v) => ({ id: v.id }));
+// La fiche d'un véhicule ajouté plus tard est créée à sa première visite
+export async function generateStaticParams() {
+  return (await lireStock()).map((v) => ({ id: v.id }));
 }
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { id } = await params;
-  const v = getVehicle(id);
+  const v = (await lireStock()).find((x) => x.id === id);
   if (!v) return {};
-  const title = `${v.marque} ${v.modele} ${v.version} (${v.annee})`;
+  const title = vehicleLabel(v);
   const description = `${v.marque} ${v.modele} ${v.annee}, ${formatKm(v.kilometrage)}, ${v.carburant.toLowerCase()}, boîte ${v.boite.toLowerCase()}, ${formatPrice(v.prix)}. Europarts France, Saint-Quentin-Fallavier.`;
   return {
     title,
@@ -67,7 +65,7 @@ function CarJsonLd({ v }: { v: Vehicle }) {
   const data = {
     "@context": "https://schema.org",
     "@type": "Car",
-    name: `${v.marque} ${v.modele} ${v.version}`,
+    name: vehicleName(v),
     brand: { "@type": "Brand", name: v.marque },
     model: v.modele,
     vehicleModelDate: String(v.annee),
@@ -78,7 +76,7 @@ function CarJsonLd({ v }: { v: Vehicle }) {
     ...(v.portes ? { numberOfDoors: v.portes } : {}),
     ...(v.places ? { seatingCapacity: v.places } : {}),
     ...(v.carrosserie ? { bodyType: v.carrosserie } : {}),
-    image: v.photos.map((p) => `${siteUrl}${p}`),
+    image: v.photos.map((p) => new URL(p, siteUrl).href),
     offers: {
       "@type": "Offer",
       price: v.prix,
@@ -93,8 +91,8 @@ function CarJsonLd({ v }: { v: Vehicle }) {
   );
 }
 
-/** Ligne de fiche : [libellé, valeur, marqueur éventuel affiché en pleine largeur dessous] */
-type Row = [string, React.ReactNode, React.ReactNode?];
+/** Ligne de fiche : [libellé, valeur] */
+type Row = [string, React.ReactNode];
 
 function SpecGroup({ title, rows }: { title: string; rows: Row[] }) {
   return (
@@ -104,23 +102,16 @@ function SpecGroup({ title, rows }: { title: string; rows: Row[] }) {
         {title}
       </h3>
       <dl className="mt-3">
-        {rows.map(([k, val, note]) => (
+        {rows.map(([k, val]) => (
           <div key={k} className="grid grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)] gap-x-4 gap-y-2 border-b border-ligne py-3">
             <dt className="text-muted">{k}</dt>
             <dd className="text-right font-semibold text-encre">{val}</dd>
-            {note && <dd className="col-span-2 text-sm leading-relaxed">{note}</dd>}
           </div>
         ))}
       </dl>
     </div>
   );
 }
-
-/** Points à vérifier regroupés sous la galerie (les autres s'affichent à côté de leur champ) */
-const GALLERY_NOTES = [
-  "photos", "video", "identite", "modele", "categorie", "kilometrage", "boite",
-  "miseEnCirculation", "portes", "historique", "equipements", "lien",
-] as const;
 
 /** Ligne d'historique à lire avec attention : pas de coche verte */
 const isNotice = (h: string) => /sinistre apparaît|identifiée|détecté \(/i.test(h);
@@ -135,48 +126,28 @@ function serviceIcon(s: string) {
 
 export default async function VehiclePage({ params }: Props) {
   const { id } = await params;
-  const v = getVehicle(id);
+  const vehicles = await lireStock();
+  const v = vehicles.find((x) => x.id === id);
   if (!v) notFound();
 
   const name = `${v.marque} ${v.modele}`;
   const n = vehicles.indexOf(v) + 1;
-  const others = vehicles.filter((o) => o.id !== v.id && o.disponible);
+  const others = vehicles.filter((o) => o !== v);
 
   const keyStats: [string, React.ReactNode][] = [
     ["Année", v.annee],
     ["Kilométrage", formatKm(v.kilometrage)],
     ["Énergie", v.carburant],
     ["Boîte", v.boite],
-    [
-      "Puissance",
-      <>
-        {v.puissance} ch
-        {showMarkers && v.notes?.puissance && (
-          <span className="mt-1 block">
-            <ToVerify />
-          </span>
-        )}
-      </>,
-    ],
+    ...(v.puissance ? [["Puissance", `${v.puissance} ch`] as [string, React.ReactNode]] : []),
     ...(v.transmission ? [["Transmission", v.transmission] as [string, React.ReactNode]] : []),
   ];
 
   // Moins de 4 ans : jamais « non valide », le contrôle technique n'est pas encore exigé
   const recent = moinsDe4Ans(v);
-  const ctText = recent
+  const controleTechnique = recent
     ? "Véhicule de moins de 4 ans, pas encore soumis au contrôle technique"
-    : (v.controleTechnique ?? (v.notes?.controleTechnique ? "Non renseigné" : "—"));
-  const ctNote = recent ? undefined : v.notes?.controleTechnique;
-  const controleTechnique = (
-    <>
-      {ctText}
-      {showMarkers && ctNote && (
-        <span className="mt-1 block font-normal">
-          <NoteMarker note={ctNote} />
-        </span>
-      )}
-    </>
-  );
+    : (v.controleTechnique ?? "Non renseigné");
 
   const groups: { title: string; rows: Row[] }[] = [
     {
@@ -184,7 +155,7 @@ export default async function VehiclePage({ params }: Props) {
       rows: [
         ["Marque", v.marque],
         ["Modèle", v.modele],
-        ["Version", v.version],
+        ...(v.version ? [["Version", v.version] as [string, string]] : []),
         ...(v.finition ? [["Finition", v.finition] as [string, string]] : []),
         ...(v.carrosserie ? [["Carrosserie", v.carrosserie] as [string, string]] : []),
         ...(v.reference ? [["Référence", <span key="r" className="font-mono text-sm">{v.reference}</span>] as [string, React.ReactNode]] : []),
@@ -194,7 +165,7 @@ export default async function VehiclePage({ params }: Props) {
       title: "Moteur et transmission",
       rows: [
         ["Énergie", v.carburant],
-        ["Puissance", `${v.puissance} ch`, v.notes?.puissance && <NoteMarker note={v.notes.puissance} />],
+        ...(v.puissance ? [["Puissance", `${v.puissance} ch`] as [string, string]] : []),
         ...(v.puissanceFiscale ? [["Puissance fiscale", `${v.puissanceFiscale} CV`] as [string, string]] : []),
         ["Boîte de vitesses", formatBoite(v.boite, v.boiteDetail)],
         ...(v.transmission ? [["Transmission", v.transmission] as [string, string]] : []),
@@ -207,7 +178,7 @@ export default async function VehiclePage({ params }: Props) {
         ...(v.places ? [["Places", String(v.places)] as [string, string]] : []),
         ...(v.couleur ? [["Couleur extérieure", v.couleur] as [string, string]] : []),
         ...(v.interieur ? [["Intérieur", v.interieur] as [string, string]] : []),
-        ...(v.critAir ? [["Vignette Crit'Air", String(v.critAir)] as [string, string]] : []),
+        ...(v.critAir !== undefined ? [["Vignette Crit'Air", String(v.critAir)] as [string, string]] : []),
         ...(v.caracteristiques ?? []).map((c) => [c.label, c.value] as [string, string]),
       ],
     },
@@ -217,11 +188,7 @@ export default async function VehiclePage({ params }: Props) {
         ["Année modèle", String(v.annee)],
         ...(v.miseEnCirculation ? [["1re mise en circulation", v.miseEnCirculation] as [string, string]] : []),
         ["Kilométrage", formatKm(v.kilometrage)],
-        [
-          "Contrôle technique",
-          ctText,
-          ctNote && <NoteMarker note={ctNote} />,
-        ],
+        ["Contrôle technique", controleTechnique],
       ],
     },
   ];
@@ -268,9 +235,11 @@ export default async function VehiclePage({ params }: Props) {
                   </span>
                 </span>
               </h1>
-              <p className="hero-in mt-4 max-w-2xl text-lg text-white/80" style={{ ["--delay" as string]: "240ms" }}>
-                {v.version}
-              </p>
+              {v.version && (
+                <p className="hero-in mt-4 max-w-2xl text-lg text-white/80" style={{ ["--delay" as string]: "240ms" }}>
+                  {v.version}
+                </p>
+              )}
             </div>
             <Link
               href="/vehicules"
@@ -290,14 +259,7 @@ export default async function VehiclePage({ params }: Props) {
         <Container className="grid grid-cols-[minmax(0,1fr)] gap-x-12 gap-y-10 lg:grid-cols-12">
           {/* Galerie */}
           <div className="lg:col-span-7">
-            <VehicleGallery photos={v.photos} alt={`${name} ${v.version}`} morphName={`vh-${v.id}`} />
-            {showMarkers && v.notes && (
-              <p className="mt-3 flex flex-wrap gap-2 text-sm">
-                {GALLERY_NOTES.map((k) => (
-                  <NoteMarker key={k} note={v.notes?.[k]} />
-                ))}
-              </p>
-            )}
+            <VehicleGallery photos={v.photos} alt={vehicleName(v)} morphName={`vh-${v.id}`} />
             {v.video && (
               <div className="mt-6">
                 <VideoBlock src={v.video} title={name} />
@@ -316,18 +278,6 @@ export default async function VehiclePage({ params }: Props) {
                 <Odometer value={formatPrice(v.prix)} />
               </p>
               {v.prixHT !== undefined && <p className="mt-1 text-muted">soit {formatPrice(v.prixHT)} HT</p>}
-              <div className="mt-3 space-y-1.5 text-sm">
-                {v.notes?.prix && (
-                  <p>
-                    <NoteMarker note={v.notes.prix} />
-                  </p>
-                )}
-                {v.notes?.garantie && (
-                  <p>
-                    <NoteMarker note={v.notes.garantie} />
-                  </p>
-                )}
-              </div>
 
               <dl className="mt-6 grid grid-cols-2 gap-px overflow-hidden rounded-lg bg-ligne ring-1 ring-ligne">
                 <div className="bg-beton p-3">
