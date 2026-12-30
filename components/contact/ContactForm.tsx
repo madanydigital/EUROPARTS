@@ -44,8 +44,14 @@ export function ContactForm({
   const [status, setStatus] = useState<Status>("idle");
   const [serverMessage, setServerMessage] = useState<string | null>(null);
   const honeypot = useRef<HTMLInputElement>(null);
+  // Moment où le formulaire s'affiche : un robot le remplit en un éclair
+  const debut = useRef(0);
   const successRef = useRef<HTMLHeadingElement>(null);
   const summaryRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    debut.current = performance.now();
+  }, []);
 
   useEffect(() => {
     if (status === "success") successRef.current?.focus();
@@ -77,7 +83,7 @@ export function ContactForm({
       const res = await fetch("/api/contact", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ ...values, website: honeypot.current?.value ?? "" }),
+        body: JSON.stringify({ ...values, website: honeypot.current?.value ?? "", duree: performance.now() - debut.current }),
       });
       const json = (await res.json().catch(() => ({}))) as { ok?: boolean; errors?: ContactErrors; message?: string };
       if (!res.ok || !json.ok) {

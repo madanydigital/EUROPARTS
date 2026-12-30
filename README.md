@@ -99,16 +99,11 @@ Le logo porte des drapeaux à damier et une couronne de laurier : le site se lit
 
 ## Formulaire de contact
 
-Les demandes arrivent sur `/api/contact`, qui vérifie à nouveau les champs côté serveur et contient un piège anti-robots.
+Les demandes arrivent sur `/api/contact`, qui vérifie à nouveau les champs côté serveur et les envoie par e-mail avec [Resend](https://resend.com), depuis `contact@europartsfrance.fr`. Le bouton « Répondre » de l'e-mail répond directement au client s'il a laissé son adresse.
 
-- **Sans configuration**, chaque demande est écrite dans les logs du serveur (Vercel → projet → Logs) et le visiteur voit la confirmation.
-- **Pour recevoir les demandes par e-mail** avec [Resend](https://resend.com) :
-  1. Créez un compte et vérifiez votre domaine d'envoi (par exemple `europartsfrance.fr`).
-  2. Renseignez dans Vercel :
-     - `RESEND_API_KEY` : la clé d'API ;
-     - `CONTACT_TO_EMAIL` : l'adresse qui reçoit les demandes ;
-     - `CONTACT_FROM_EMAIL` : l'expéditeur, par exemple `Site Europarts <site@europartsfrance.fr>`.
-  3. Redéployez. Le bouton « Répondre » de l'e-mail répond directement au client s'il a laissé son adresse.
+- **Variables dans Vercel** (puis redéployer) : `RESEND_API_KEY`, la clé d'API, et `CONTACT_EMAIL`, l'adresse qui reçoit les demandes.
+- **Sans ces variables ou si Resend refuse**, le visiteur voit un message d'erreur qui l'invite à appeler ; la raison est dans Vercel → projet → Logs.
+- **Anti-spam invisible** : champ piège, délai minimal de 3 secondes, demandes acceptées seulement depuis les pages du site.
 
 ## Mettre le site en ligne (Vercel)
 

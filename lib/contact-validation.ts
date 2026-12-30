@@ -48,7 +48,11 @@ const LIMITS: Partial<Record<ContactField, number>> = {
   vehicule: 200,
 };
 
-const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+/** Temps minimal pour remplir le formulaire, en millisecondes : plus vite, c'est un robot. */
+export const DUREE_MIN = 3000;
+
+// Sans accents ni ponctuation étrangère : Resend refuserait l'envoi entier à cause de l'adresse de réponse
+const EMAIL_RE = /^[\w.!#$%&'*+/=?^`{|}~-]+@([a-z0-9]([a-z0-9-]*[a-z0-9])?\.)+[a-z]{2,}$/i;
 // Numéros français (0X XX XX XX XX, +33…) ou étrangers : 8 à 15 chiffres.
 const PHONE_RE = /^\+?[\d\s.\-()]{8,20}$/;
 // AB-123-CD, AB123CD, ou ancien format 1234 AB 38.
@@ -58,7 +62,9 @@ const PLATE_RE = /^([A-Z]{2}[\s-]?\d{3}[\s-]?[A-Z]{2}|\d{1,4}[\s-]?[A-Z]{1,3}[\s
 export function normalizeContact(raw: unknown): ContactInput {
   const r = (raw && typeof raw === "object" ? raw : {}) as Record<string, unknown>;
   const str = (k: ContactField) => {
-    const v = typeof r[k] === "string" ? (r[k] as string).trim() : "";
+    let v = typeof r[k] === "string" ? (r[k] as string).trim() : "";
+    // Seul le message garde ses retours à la ligne
+    if (k !== "message") v = v.replace(/\s+/g, " ");
     const max = LIMITS[k];
     return max ? v.slice(0, max) : v;
   };

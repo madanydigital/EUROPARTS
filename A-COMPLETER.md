@@ -87,7 +87,6 @@ Ces points se corrigent dans l'espace administrateur (`/admin`) : ouvrez la fich
 |---|---|
 | **Hébergeur** réellement utilisé (Vercel Inc. pressenti) | `data/site.ts` → `legal.host` (passer `verified: true` une fois confirmé) |
 | **Politique de confidentialité** : texte à valider, en particulier la durée de conservation (3 ans proposés), les prestataires (Vercel, Resend) et les garanties de transfert hors UE | `app/(site)/confidentialite/page.tsx` (retirer les marqueurs `ToVerify` une fois validé) |
-| **Envoi des e-mails du formulaire** : créer un compte Resend, vérifier le domaine d'envoi | Variables `RESEND_API_KEY`, `CONTACT_TO_EMAIL`, `CONTACT_FROM_EMAIL` |
 | **Passage en ligne** : retirer le noindex | Variable `NEXT_PUBLIC_SITE_LIVE=true` |
 
 ## 6. Déjà vérifié (pour information)

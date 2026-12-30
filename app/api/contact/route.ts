@@ -1,5 +1,16 @@
 import { requestTypeLabel } from "@/data/contact";
-import { normalizeContact, validateContact, type ContactInput } from "@/lib/contact-validation";
+import { DUREE_MIN, normalizeContact, validateContact, type ContactInput } from "@/lib/contact-validation";
+
+/** Domaine vérifié dans Resend. La clé et le destinataire restent dans Vercel : RESEND_API_KEY et CONTACT_EMAIL. */
+const EXPEDITEUR = "Europarts France <contact@europartsfrance.fr>";
+const ECHEC = "L'envoi n'a pas abouti. Réessayez dans un instant ou appelez-nous directement.";
+const refus = (status: number, message: string) => Response.json({ ok: false, message }, { status });
+
+/** Vrai si la demande part bien d'une page du site. */
+function vientDuSite(request: Request) {
+  const origine = request.headers.get("origin");
+  return origine !== null && URL.canParse(origine) && new URL(origine).host === request.headers.get("host");
+}
 
 function buildText(d: ContactInput): string {
   const lines: [string, string][] = [
@@ -30,16 +41,24 @@ function buildText(d: ContactInput): string {
 }
 
 export async function POST(request: Request) {
-  let raw: unknown;
+  if (!vientDuSite(request)) return refus(403, "Demande refusée. Utilisez le formulaire du site.");
+
+  let raw: { website?: unknown; duree?: unknown } | null;
   try {
     raw = await request.json();
   } catch {
-    return Response.json({ ok: false, message: "Requête invalide." }, { status: 400 });
+    return refus(400, "Requête invalide.");
   }
 
   // Piège à robots rempli : on répond « ok » sans rien faire.
-  if (raw && typeof raw === "object" && typeof (raw as Record<string, unknown>).website === "string" && (raw as Record<string, string>).website.trim()) {
-    return Response.json({ ok: true });
+  if (typeof raw?.website === "string" && raw.website.trim()) return Response.json({ ok: true });
+  // Rempli en un éclair : un robot, ou une personne très rapide, qui peut alors réessayer.
+  if (typeof raw?.duree !== "number" || raw.duree < DUREE_MIN) return refus(429, "Envoi trop rapide. Patientez quelques secondes, puis réessayez.");
+
+  const { RESEND_API_KEY, CONTACT_EMAIL } = process.env;
+  if (!RESEND_API_KEY || !CONTACT_EMAIL) {
+    console.error("[contact] RESEND_API_KEY ou CONTACT_EMAIL absente : aucune demande ne peut partir.");
+    return refus(503, "L'envoi est momentanément indisponible. Appelez-nous directement.");
   }
 
   const data = normalizeContact(raw);
@@ -50,40 +69,28 @@ export async function POST(request: Request) {
 
   const text = buildText(data);
   const subject = `[Site] ${data.type ? requestTypeLabel(data.type) : "Demande"} · ${data.nom}`;
-  const { RESEND_API_KEY, CONTACT_TO_EMAIL, CONTACT_FROM_EMAIL } = process.env;
-
-  // E-mail pas encore configuré : on journalise et on confirme quand même au visiteur.
-  if (!RESEND_API_KEY || !CONTACT_TO_EMAIL || !CONTACT_FROM_EMAIL) {
-    console.info(`[contact] Envoi e-mail non configuré. Demande reçue :\n${subject}\n${text}`);
-    return Response.json({ ok: true, delivered: false });
-  }
 
   try {
     const res = await fetch("https://api.resend.com/emails", {
       method: "POST",
       headers: { Authorization: `Bearer ${RESEND_API_KEY}`, "Content-Type": "application/json" },
       body: JSON.stringify({
-        from: CONTACT_FROM_EMAIL,
-        to: [CONTACT_TO_EMAIL],
+        from: EXPEDITEUR,
+        to: [CONTACT_EMAIL.trim()],
         subject,
         text,
         ...(data.email ? { reply_to: data.email } : {}),
       }),
+      signal: AbortSignal.timeout(10_000),
     });
     if (!res.ok) {
       console.error(`[contact] Échec Resend (${res.status}) : ${await res.text()}`);
-      return Response.json(
-        { ok: false, message: "L'envoi n'a pas abouti. Réessayez dans un instant ou appelez-nous directement." },
-        { status: 502 },
-      );
+      return refus(502, ECHEC);
     }
   } catch (err) {
     console.error("[contact] Erreur réseau vers Resend", err);
-    return Response.json(
-      { ok: false, message: "L'envoi n'a pas abouti. Réessayez dans un instant ou appelez-nous directement." },
-      { status: 502 },
-    );
+    return refus(502, ECHEC);
   }
 
-  return Response.json({ ok: true, delivered: true });
+  return Response.json({ ok: true });
 }
