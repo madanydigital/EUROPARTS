@@ -12,7 +12,7 @@ import { Odometer } from "@/components/motion/Odometer";
 export const metadata = pageMetadata({
   title: "Nos services",
   description:
-    "Vente de véhicules d'occasion et utilitaires, reprise, dépôt-vente, financement, extension de garantie, livraison, carte grise, pièces détachées, mécanique, carrosserie et pneus à Saint-Quentin-Fallavier.",
+    "Vente de véhicules d'occasion et utilitaires, reprise, financement, extension de garantie, livraison, carte grise, pièces détachées, mécanique et pneus à Saint-Quentin-Fallavier.",
   path: "/services",
 });
 

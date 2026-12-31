@@ -25,7 +25,7 @@ const pillars = [
     text: "Particuliers et utilitaires toutes marques, vendus avec une garantie professionnelle.",
   },
   { icon: Cog, pose: "carton", title: "Pièces détachées", text: "Pièces neuves et d'occasion." },
-  { icon: Wrench, pose: "tablette", title: "Atelier", text: "Mécanique, carrosserie et pneus." },
+  { icon: Wrench, pose: "tablette", title: "Atelier", text: "Mécanique et pneus." },
 ] as const;
 
 // Galerie : seules les photos fournies sont affichées (src: null = emplacement masqué).

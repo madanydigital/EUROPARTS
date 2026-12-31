@@ -24,7 +24,7 @@ const plexMono = IBM_Plex_Mono({
 
 const defaultTitle = "Europarts France · Véhicules d'occasion garantis et pièces auto à Saint-Quentin-Fallavier";
 const defaultDescription =
-  "Véhicules d'occasion garantis, particuliers et utilitaires toutes marques, pièces détachées neuves et d'occasion, mécanique, carrosserie et pneus à Saint-Quentin-Fallavier (38) depuis 2004.";
+  "Véhicules d'occasion garantis, particuliers et utilitaires toutes marques, pièces détachées neuves et d'occasion, mécanique et pneus à Saint-Quentin-Fallavier (38) depuis 2004.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
